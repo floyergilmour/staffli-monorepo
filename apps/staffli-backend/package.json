@@ -1,0 +1,16 @@
+{
+  "name": "@staffli/staffli-backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "vercel dev",
+    "deploy": "vercel",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "hono": "^4.6.20"
+  },
+  "devDependencies": {
+    "vercel": "^32.4.1"
+  }
+}
