@@ -1,26 +1,21 @@
-# Hono + React / Vite + Cloudflare + pnpm workspaces monorepo
+# The staffli monorepo
 
-A monorepo setup using pnpm workspaces with a Hono API and React / vite client deployed to Cloudflare Workers / Static Assets / D1.
+A monorepo setup using pnpm workspaces with a Hono API and React / vite client deployed to Vercel
 
 Features:
 
-- Run tasks in parallel across apps / packages with pnpm
-- Hono API [proxied with vite](./apps/web/vite.config.ts) during development
-- Hono [RPC client](packages/api-client/src/index.ts) built during development for faster inference
+- Shared Shadcn components
 - Shared Zod validators with drizzle-zod
 - Shared eslint config
 - Shared tsconfig
 
 Tech Stack:
 
-- api
+- staffli-backend
   - hono
-  - hono openapi
-  - authjs
-  - stoker
   - drizzle
   - drizzle-zod
-- web
+- staffli-web
   - react
   - vite
   - react-hook-form
@@ -48,20 +43,6 @@ Tour:
 pnpm i
 ```
 
-### Create / Update Cloudflare D1 Database id
-
-```sh
-pnpm dlx wrangler create d1 replace-with-your-database-name-here
-```
-
-Update `database_name` and `database_id` in [apps/api/wrangler.toml](./apps/api/wrangler.toml) with the output from wrangler.
-
-### Run DB migrations locally
-
-```sh
-pnpm run -r db:migrate:local
-```
-
 ### Start Apps
 
 ```sh
@@ -70,21 +51,9 @@ pnpm run dev
 
 Visit [http://localhost:5173](http://localhost:5173)
 
-All requests to `/api` will be proxied to the hono server running on [http://localhost:8787](http://localhost:8787)
+All requests to `/api` will be proxied to the hono server running on [http://localhost:3000](http://localhost:3000)
 
 ## Production Setup
-
-### Run DB migrations on Cloudflare D1
-
-```sh
-pnpm run -r db:migrate:remote
-```
-
-### Deploy
-
-```sh
-pnpm run deploy
-```
 
 ## Tasks
 
