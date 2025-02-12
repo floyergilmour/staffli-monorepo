@@ -2,11 +2,20 @@
   "name": "tasks-app",
   "version": "1.0.0",
   "license": "MIT",
+  "workspaces": ["packages/*"],
   "scripts": {
     "dev": "pnpm run -r --parallel --aggregate-output dev",
     "build": "pnpm run -r build",
     "test": "pnpm run -r --parallel test",
     "lint": "pnpm run -r --parallel lint",
-    "deploy": "pnpm build && pnpm run -r deploy"
+    "deploy": "pnpm build && pnpm run -r deploy",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "ui:add": "pnpm --filter @tasks-app/ui ui:add"
+  },
+
+  "devDependencies": {
+    "@tasks-app/eslint-config": "workspace:*",
+    "@tasks-app/typescript-config": "workspace:*",
+    "prettier": "^3.3.1"
   }
 }

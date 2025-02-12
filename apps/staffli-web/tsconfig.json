@@ -1,8 +1,10 @@
 {
   "compilerOptions": {
     "paths": {
-      "@/web/*": ["./src/*"]
-    }
+      "@/web/*": ["./src/*"],
+      "@tasks-apps/ui": ["../../packages/ui/src/*"]
+    },
+    "baseUrl": "."
   },
   "files": [],
   "references": [
