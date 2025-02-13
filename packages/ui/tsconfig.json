@@ -24,8 +24,8 @@
   "noUncheckedIndexedAccess": true,
   "noImplicitOverride": true,
 
-  /*if NOT transpiling with TypeScript*/
+  /* if NOT transpiling with TypeScript */
   "moduleResolution": "Bundler",
   "module": "EsNext",
-  "noEmit": true,
+  "noEmit": true
 }

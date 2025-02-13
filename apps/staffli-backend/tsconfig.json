@@ -1,14 +1,14 @@
 {
   "compilerOptions": {
-    "paths": {
-      "@/api/*": ["./src/*"],
-      "@/staffli-web/*": ["./../staffli-web/src/*"],
-    },
     "target": "ESNext",
     "module": "ESNext",
     "moduleResolution": "node",
-    "esModuleInterop": true,
-    "skipLibCheck": true,
+    "paths": {
+      "@/api/*": ["./src/*"],
+      "@/staffli-web/*": ["./../staffli-web/src/*"]
+    },
     "strict": true,
-  },
+    "esModuleInterop": true,
+    "skipLibCheck": true
+  }
 }
