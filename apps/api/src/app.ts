@@ -1,9 +1,9 @@
-import createApp from "@/api/lib/create-app";
-import { registerRoutes } from "@/api/routes";
+import createApp from "@/api/lib/create-app"
+import { registerRoutes } from "@/api/routes"
 
-import configureOpenAPI from "./lib/configure-open-api";
+import configureOpenAPI from "./lib/configure-open-api"
 
-const app = registerRoutes(createApp());
-configureOpenAPI(app);
+const app = registerRoutes(createApp())
+configureOpenAPI(app)
 
-export default app;
+export default app

@@ -1,5 +1,5 @@
 {
-  "name": "@tasks-app/eslint-config",
+  "name": "@staffli/eslint-config",
   "type": "module",
   "version": "1.0.0",
   "exports": {

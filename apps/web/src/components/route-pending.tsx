@@ -3,5 +3,5 @@ export default function RoutePending() {
     <article>
       <progress />
     </article>
-  );
+  )
 }

@@ -1,5 +1,5 @@
 {
-  "name": "@tasks-app/api",
+  "name": "@staffli/api",
   "type": "module",
   "version": "1.0.0",
   "private": true,
@@ -27,7 +27,7 @@
     "@libsql/client": "^0.14.0",
     "@logtape/logtape": "^0.8.0",
     "@scalar/hono-api-reference": "^0.5.164",
-    "@tasks-app/eslint-config": "workspace:^",
+    "@staffli/eslint-config": "workspace:^",
     "drizzle-orm": "^0.38.2",
     "drizzle-zod": "^0.6.0",
     "hono": "^4.6.13",

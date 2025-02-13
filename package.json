@@ -1,8 +1,10 @@
 {
-  "name": "tasks-app",
+  "name": "staffli-monorepo",
   "version": "1.0.0",
   "license": "MIT",
-  "workspaces": ["packages/*"],
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "dev": "pnpm run -r --parallel --aggregate-output dev",
     "build": "pnpm run -r build",
@@ -10,12 +12,12 @@
     "lint": "pnpm run -r --parallel lint",
     "deploy": "pnpm build && pnpm run -r deploy",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "ui:add": "pnpm --filter @tasks-app/ui ui:add"
+    "ui:add": "pnpm --filter @staffli/ui ui:add"
   },
-
   "devDependencies": {
-    "@tasks-app/eslint-config": "workspace:*",
-    "@tasks-app/typescript-config": "workspace:*",
+    "@staffli/eslint-config": "workspace:*",
+    "@staffli/typescript-config": "workspace:*",
+    "eslint-config-prettier": "^10.0.1",
     "prettier": "^3.3.1"
   }
 }

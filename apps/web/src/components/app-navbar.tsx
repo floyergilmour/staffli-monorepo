@@ -1,13 +1,15 @@
-import { signOut, useSession } from "@hono/auth-js/react";
-import { Link, useLocation } from "@tanstack/react-router";
+import { signOut, useSession } from "@hono/auth-js/react"
+import { Link, useLocation } from "@tanstack/react-router"
 
 export default function AppNavbar() {
-  const location = useLocation();
-  const session = useSession();
+  const location = useLocation()
+  const session = useSession()
   return (
     <nav className="container">
       <ul>
-        <li><strong>Tasks App</strong></li>
+        <li>
+          <strong>Tasks App</strong>
+        </li>
       </ul>
       <ul>
         {location.pathname !== "/" && (
@@ -34,5 +36,5 @@ export default function AppNavbar() {
         )}
       </ul>
     </nav>
-  );
+  )
 }

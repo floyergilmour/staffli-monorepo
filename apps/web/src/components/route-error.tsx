@@ -1,7 +1,3 @@
 export default function RouteError({ error }: { error: Error }) {
-  return (
-    <article className="error">
-      {error.message}
-    </article>
-  );
+  return <article className="error">{error.message}</article>
 }

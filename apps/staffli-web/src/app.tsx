@@ -1,24 +1,25 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import {Button} from "@tasks-app/ui/components/button";
+import { Button } from "@staffli/ui/components/button"
+import { useState } from "react"
 
+import reactLogo from "./assets/react.svg"
+import "./app.css"
+
+import viteLogo from "/vite.svg"
 
 function App() {
   const [count, setCount] = useState(0)
   const [data, setData] = useState("")
 
-    const fetchData = async () => {
-        try {
-            const response = await fetch('/api/hello')
-            const result = await response.json()
-            setData(result.message)
-        } catch (error) {
-            console.error('Error fetching data:', error)
-        }
+  const fetchData = async () => {
+    try {
+      const response = await fetch("/api/hello")
+      const result = await response.json()
+      setData(result.message)
+    } catch (error) {
+      console.error("Error fetching data:", error)
     }
-    return (
+  }
+  return (
     <>
       <div>
         <a href="https://vite.dev" target="_blank">
@@ -33,9 +34,7 @@ function App() {
         <button onClick={() => setCount((count) => count + 1)}>
           count is {count}
         </button>
-          <Button onClick={() => fetchData()}>
-          count is {count}
-        </Button>
+        <Button onClick={() => fetchData()}>count is {count}</Button>
 
         <p>
           Edit <code>src/App.tsx</code> and save to test HMR
@@ -44,7 +43,7 @@ function App() {
       <p className="read-the-docs">
         Click on the Vite and React logos to learn more
       </p>
-        {data}
+      {data}
     </>
   )
 }
