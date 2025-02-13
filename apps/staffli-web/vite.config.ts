@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@staffli/ui": path.resolve(__dirname, "../../packages/ui/src/*")
+      "@staffli/ui": path.resolve(__dirname, "../../packages/ui/src/")
     }
   },
   server: {
