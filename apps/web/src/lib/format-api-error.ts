@@ -1,4 +1,4 @@
-import type { ErrorSchema } from "@tasks-app/api-client"
+import type { ErrorSchema } from "@staffli/api-client"
 
 export default function formatApiError(apiError: ErrorSchema) {
   return apiError.error.issues.reduce(

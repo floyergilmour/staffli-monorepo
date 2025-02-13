@@ -1,5 +1,5 @@
 {
-  "extends": "@tasks-app/typescript-config/react-library.json",
+  "extends": "@staffli/typescript-config/react-library.json",
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {

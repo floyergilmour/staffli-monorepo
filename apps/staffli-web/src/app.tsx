@@ -1,4 +1,4 @@
-import { Button } from "@tasks-app/ui/components/button"
+import { Button } from "@staffli/ui/components/button"
 import { useState } from "react"
 
 import reactLogo from "./assets/react.svg"

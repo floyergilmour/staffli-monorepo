@@ -8,10 +8,10 @@ importers:
 
   .:
     devDependencies:
-      '@tasks-app/eslint-config':
+      '@staffli/eslint-config':
         specifier: workspace:*
         version: link:packages/eslint-config
-      '@tasks-app/typescript-config':
+      '@staffli/typescript-config':
         specifier: workspace:*
         version: link:packages/typescript-config
       eslint-config-prettier:
@@ -47,7 +47,7 @@ importers:
       '@scalar/hono-api-reference':
         specifier: ^0.5.164
         version: 0.5.172(hono@4.7.0)
-      '@tasks-app/eslint-config':
+      '@staffli/eslint-config':
         specifier: workspace:^
         version: link:../../packages/eslint-config
       drizzle-orm:
@@ -133,7 +133,7 @@ importers:
 
   apps/staffli-web:
     dependencies:
-      '@tasks-app/ui':
+      '@staffli/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -191,21 +191,21 @@ importers:
       '@hookform/resolvers':
         specifier: ^3.9.1
         version: 3.10.0(react-hook-form@7.54.2)
+      '@staffli/api':
+        specifier: workspace:^
+        version: link:../api
+      '@staffli/api-client':
+        specifier: workspace:^
+        version: link:../../packages/api-client
+      '@staffli/eslint-config':
+        specifier: workspace:^
+        version: link:../../packages/eslint-config
       '@tanstack/react-query':
         specifier: ^5.62.7
         version: 5.66.0(react@19.0.0)
       '@tanstack/react-router':
         specifier: ^1.90.0
         version: 1.102.5(react-dom@19.0.0)(react@19.0.0)
-      '@tasks-app/api':
-        specifier: workspace:^
-        version: link:../api
-      '@tasks-app/api-client':
-        specifier: workspace:^
-        version: link:../../packages/api-client
-      '@tasks-app/eslint-config':
-        specifier: workspace:^
-        version: link:../../packages/eslint-config
       '@types/node':
         specifier: ^22.10.2
         version: 22.13.1
@@ -276,10 +276,10 @@ importers:
 
   packages/api-client:
     dependencies:
-      '@tasks-app/api':
+      '@staffli/api':
         specifier: workspace:^
         version: link:../../apps/api
-      '@tasks-app/eslint-config':
+      '@staffli/eslint-config':
         specifier: workspace:^
         version: link:../eslint-config
       '@types/node':
@@ -460,10 +460,10 @@ importers:
         specifier: ^3.22.4
         version: 3.24.2
     devDependencies:
-      '@tasks-app/eslint-config':
+      '@staffli/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@tasks-app/typescript-config':
+      '@staffli/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       '@types/node':

@@ -1,4 +1,4 @@
-import type { selectTasksSchema } from "@tasks-app/api/schema"
+import type { selectTasksSchema } from "@staffli/api/schema"
 
 import Task from "./task"
 

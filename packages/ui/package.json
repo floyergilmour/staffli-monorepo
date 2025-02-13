@@ -1,5 +1,5 @@
 {
-  "name": "@tasks-app/ui",
+  "name": "@staffli/ui",
   "version": "0.0.0",
   "private": true,
   "exports": {
@@ -65,8 +65,8 @@
     "zod": "^3.22.4"
   },
   "devDependencies": {
-    "@tasks-app/eslint-config": "workspace:*",
-    "@tasks-app/typescript-config": "workspace:*",
+    "@staffli/eslint-config": "workspace:*",
+    "@staffli/typescript-config": "workspace:*",
     "@types/node": "^20.10.6",
     "@types/react": "^18.2.46",
     "autoprefixer": "^10.4.17",
