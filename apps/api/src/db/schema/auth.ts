@@ -1,6 +1,6 @@
-import type { AdapterAccountType } from "@auth/core/adapters";
+import type { AdapterAccountType } from "@auth/core/adapters"
 
-import { integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core"
 
 export const users = sqliteTable("user", {
   id: text()
@@ -9,8 +9,8 @@ export const users = sqliteTable("user", {
   name: text(),
   email: text().unique(),
   emailVerified: integer({ mode: "timestamp_ms" }),
-  image: text(),
-});
+  image: text()
+})
 
 export const accounts = sqliteTable(
   "account",
@@ -27,36 +27,36 @@ export const accounts = sqliteTable(
     token_type: text("token_type"),
     scope: text("scope"),
     id_token: text("id_token"),
-    session_state: text("session_state"),
+    session_state: text("session_state")
   },
-  account => ({
+  (account) => ({
     compoundKey: primaryKey({
-      columns: [account.provider, account.providerAccountId],
-    }),
-  }),
-);
+      columns: [account.provider, account.providerAccountId]
+    })
+  })
+)
 
 export const sessions = sqliteTable("session", {
   sessionToken: text("sessionToken").primaryKey(),
   userId: text("userId")
     .notNull()
     .references(() => users.id, { onDelete: "cascade" }),
-  expires: integer("expires", { mode: "timestamp_ms" }).notNull(),
-});
+  expires: integer("expires", { mode: "timestamp_ms" }).notNull()
+})
 
 export const verificationTokens = sqliteTable(
   "verificationToken",
   {
     identifier: text("identifier").notNull(),
     token: text("token").notNull(),
-    expires: integer("expires", { mode: "timestamp_ms" }).notNull(),
+    expires: integer("expires", { mode: "timestamp_ms" }).notNull()
   },
-  verificationToken => ({
+  (verificationToken) => ({
     compositePk: primaryKey({
-      columns: [verificationToken.identifier, verificationToken.token],
-    }),
-  }),
-);
+      columns: [verificationToken.identifier, verificationToken.token]
+    })
+  })
+)
 
 export const authenticators = sqliteTable(
   "authenticator",
@@ -70,13 +70,13 @@ export const authenticators = sqliteTable(
     counter: integer("counter").notNull(),
     credentialDeviceType: text("credentialDeviceType").notNull(),
     credentialBackedUp: integer("credentialBackedUp", {
-      mode: "boolean",
+      mode: "boolean"
     }).notNull(),
-    transports: text("transports"),
+    transports: text("transports")
   },
-  authenticator => ({
+  (authenticator) => ({
     compositePK: primaryKey({
-      columns: [authenticator.userId, authenticator.credentialID],
-    }),
-  }),
-);
+      columns: [authenticator.userId, authenticator.credentialID]
+    })
+  })
+)

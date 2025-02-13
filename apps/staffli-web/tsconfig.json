@@ -2,13 +2,21 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/web/*": ["./src/*"],
-      "@tasks-apps/ui": ["../../packages/ui/src/*"]
+      "@/web/*": [
+        "./src/*"
+      ],
+      "@tasks-apps/ui": [
+        "../../packages/ui/src/*"
+      ]
     }
   },
   "references": [
-    { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" }
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.node.json"
+    }
   ],
   "files": []
 }

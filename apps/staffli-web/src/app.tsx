@@ -1,25 +1,24 @@
-import { Button } from "@tasks-app/ui/components/button";
-import { useState } from "react";
+import { Button } from "@tasks-app/ui/components/button"
+import { useState } from "react"
 
-import reactLogo from "./assets/react.svg";
-import "./app.css";
+import reactLogo from "./assets/react.svg"
+import "./app.css"
 
-import viteLogo from "/vite.svg";
+import viteLogo from "/vite.svg"
 
 function App() {
-  const [count, setCount] = useState(0);
-  const [data, setData] = useState("");
+  const [count, setCount] = useState(0)
+  const [data, setData] = useState("")
 
   const fetchData = async () => {
     try {
-      const response = await fetch("/api/hello");
-      const result = await response.json();
-      setData(result.message);
+      const response = await fetch("/api/hello")
+      const result = await response.json()
+      setData(result.message)
+    } catch (error) {
+      console.error("Error fetching data:", error)
     }
-    catch (error) {
-      console.error("Error fetching data:", error);
-    }
-  };
+  }
   return (
     <>
       <div>
@@ -32,23 +31,13 @@ function App() {
       </div>
       <h1>Vite + React</h1>
       <div className="card">
-        <button onClick={() => setCount(count => count + 1)}>
-          count is
-          {" "}
-          {count}
+        <button onClick={() => setCount((count) => count + 1)}>
+          count is {count}
         </button>
-        <Button onClick={() => fetchData()}>
-          count is
-          {" "}
-          {count}
-        </Button>
+        <Button onClick={() => fetchData()}>count is {count}</Button>
 
         <p>
-          Edit
-          {" "}
-          <code>src/App.tsx</code>
-          {" "}
-          and save to test HMR
+          Edit <code>src/App.tsx</code> and save to test HMR
         </p>
       </div>
       <p className="read-the-docs">
@@ -56,7 +45,7 @@ function App() {
       </p>
       {data}
     </>
-  );
+  )
 }
 
-export default App;
+export default App

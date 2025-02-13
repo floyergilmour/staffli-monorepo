@@ -1,39 +1,39 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { insertTasksSchema } from "@tasks-app/api/schema";
-import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { insertTasksSchema } from "@tasks-app/api/schema"
+import { useForm } from "react-hook-form"
 
-import { createTask, queryKeys } from "@/web/lib/queries";
+import { createTask, queryKeys } from "@/web/lib/queries"
 
 export default function TaskForm() {
-  const queryClient = useQueryClient();
+  const queryClient = useQueryClient()
 
   const {
     register,
     handleSubmit,
     reset,
     setFocus,
-    formState: { errors },
+    formState: { errors }
   } = useForm<insertTasksSchema>({
     defaultValues: {
       name: "",
-      done: false,
+      done: false
     },
-    resolver: zodResolver(insertTasksSchema),
-  });
+    resolver: zodResolver(insertTasksSchema)
+  })
 
   const createMutation = useMutation({
     mutationFn: createTask,
     onSuccess: () => {
-      reset();
-      queryClient.invalidateQueries(queryKeys.LIST_TASKS);
+      reset()
+      queryClient.invalidateQueries(queryKeys.LIST_TASKS)
     },
     onSettled: () => {
       setTimeout(() => {
-        setFocus("name");
-      });
-    },
-  });
+        setFocus("name")
+      })
+    }
+  })
 
   return (
     <>
@@ -42,18 +42,18 @@ export default function TaskForm() {
           {createMutation.error.message}
         </article>
       )}
-      <form
-        onSubmit={handleSubmit(data => createMutation.mutate(data))}
-      >
+      <form onSubmit={handleSubmit((data) => createMutation.mutate(data))}>
         <label>
           Name
           <input {...register("name")} disabled={createMutation.isPending} />
           <p className="error">{errors.name?.message}</p>
         </label>
 
-        <button type="submit" disabled={createMutation.isPending}>Create</button>
+        <button type="submit" disabled={createMutation.isPending}>
+          Create
+        </button>
       </form>
       {createMutation.isPending && <progress />}
     </>
-  );
+  )
 }

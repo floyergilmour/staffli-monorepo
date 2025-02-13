@@ -8,53 +8,53 @@
 
 // Import Routes
 
-import { Route as rootRoute } from './routes/~__root'
-import { Route as IndexImport } from './routes/~index'
-import { Route as TaskIdEditImport } from './routes/~task/~$id/~edit'
-import { Route as TaskIdIndexImport } from './routes/~task/~$id/~index'
+import { Route as rootRoute } from "./routes/~__root"
+import { Route as IndexImport } from "./routes/~index"
+import { Route as TaskIdEditImport } from "./routes/~task/~$id/~edit"
+import { Route as TaskIdIndexImport } from "./routes/~task/~$id/~index"
 
 // Create/Update Routes
 
 const IndexRoute = IndexImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRoute,
+  id: "/",
+  path: "/",
+  getParentRoute: () => rootRoute
 } as any)
 
 const TaskIdEditRoute = TaskIdEditImport.update({
-  id: '/task/$id/edit',
-  path: '/task/$id/edit',
-  getParentRoute: () => rootRoute,
+  id: "/task/$id/edit",
+  path: "/task/$id/edit",
+  getParentRoute: () => rootRoute
 } as any)
 
 const TaskIdIndexRoute = TaskIdIndexImport.update({
-  id: '/task/$id/',
-  path: '/task/$id/',
-  getParentRoute: () => rootRoute,
+  id: "/task/$id/",
+  path: "/task/$id/",
+  getParentRoute: () => rootRoute
 } as any)
 
 // Populate the FileRoutesByPath interface
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
+    "/": {
+      id: "/"
+      path: "/"
+      fullPath: "/"
       preLoaderRoute: typeof IndexImport
       parentRoute: typeof rootRoute
     }
-    '/task/$id/': {
-      id: '/task/$id/'
-      path: '/task/$id'
-      fullPath: '/task/$id'
+    "/task/$id/": {
+      id: "/task/$id/"
+      path: "/task/$id"
+      fullPath: "/task/$id"
       preLoaderRoute: typeof TaskIdIndexImport
       parentRoute: typeof rootRoute
     }
-    '/task/$id/edit': {
-      id: '/task/$id/edit'
-      path: '/task/$id/edit'
-      fullPath: '/task/$id/edit'
+    "/task/$id/edit": {
+      id: "/task/$id/edit"
+      path: "/task/$id/edit"
+      fullPath: "/task/$id/edit"
       preLoaderRoute: typeof TaskIdEditImport
       parentRoute: typeof rootRoute
     }
@@ -64,30 +64,30 @@ declare module '@tanstack/react-router' {
 // Create and export the route tree
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/task/$id': typeof TaskIdIndexRoute
-  '/task/$id/edit': typeof TaskIdEditRoute
+  "/": typeof IndexRoute
+  "/task/$id": typeof TaskIdIndexRoute
+  "/task/$id/edit": typeof TaskIdEditRoute
 }
 
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/task/$id': typeof TaskIdIndexRoute
-  '/task/$id/edit': typeof TaskIdEditRoute
+  "/": typeof IndexRoute
+  "/task/$id": typeof TaskIdIndexRoute
+  "/task/$id/edit": typeof TaskIdEditRoute
 }
 
 export interface FileRoutesById {
   __root__: typeof rootRoute
-  '/': typeof IndexRoute
-  '/task/$id/': typeof TaskIdIndexRoute
-  '/task/$id/edit': typeof TaskIdEditRoute
+  "/": typeof IndexRoute
+  "/task/$id/": typeof TaskIdIndexRoute
+  "/task/$id/edit": typeof TaskIdEditRoute
 }
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/task/$id' | '/task/$id/edit'
+  fullPaths: "/" | "/task/$id" | "/task/$id/edit"
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/task/$id' | '/task/$id/edit'
-  id: '__root__' | '/' | '/task/$id/' | '/task/$id/edit'
+  to: "/" | "/task/$id" | "/task/$id/edit"
+  id: "__root__" | "/" | "/task/$id/" | "/task/$id/edit"
   fileRoutesById: FileRoutesById
 }
 
@@ -100,7 +100,7 @@ export interface RootRouteChildren {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   TaskIdIndexRoute: TaskIdIndexRoute,
-  TaskIdEditRoute: TaskIdEditRoute,
+  TaskIdEditRoute: TaskIdEditRoute
 }
 
 export const routeTree = rootRoute

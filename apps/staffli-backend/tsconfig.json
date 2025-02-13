@@ -4,8 +4,12 @@
     "module": "ESNext",
     "moduleResolution": "node",
     "paths": {
-      "@/api/*": ["./src/*"],
-      "@/staffli-web/*": ["./../staffli-web/src/*"]
+      "@/api/*": [
+        "./src/*"
+      ],
+      "@/staffli-web/*": [
+        "./../staffli-web/src/*"
+      ]
     },
     "strict": true,
     "esModuleInterop": true,

@@ -1,21 +1,27 @@
-import pluginQuery from "@tanstack/eslint-plugin-query";
-import createConfig from "@tasks-app/eslint-config/create-config";
-import drizzle from "eslint-plugin-drizzle";
+import pluginQuery from "@tanstack/eslint-plugin-query"
+import createConfig from "@tasks-app/eslint-config/create-config"
+import drizzle from "eslint-plugin-drizzle"
 
-export default createConfig({
-  react: true,
-}, {
-  plugins: {
-    "@tanstack/query": pluginQuery,
-    drizzle,
+export default createConfig(
+  {
+    react: true
   },
-  rules: {
-    ...drizzle.configs.recommended.rules,
-    "antfu/top-level-function": "off",
-    "@tanstack/query/exhaustive-deps": "error",
-    "unicorn/filename-case": ["error", {
-      case: "kebabCase",
-      ignore: ["README.md", "~__root.tsx"],
-    }],
-  },
-});
+  {
+    plugins: {
+      "@tanstack/query": pluginQuery,
+      drizzle
+    },
+    rules: {
+      ...drizzle.configs.recommended.rules,
+      "antfu/top-level-function": "off",
+      "@tanstack/query/exhaustive-deps": "error",
+      "unicorn/filename-case": [
+        "error",
+        {
+          case: "kebabCase",
+          ignore: ["README.md", "~__root.tsx"]
+        }
+      ]
+    }
+  }
+)

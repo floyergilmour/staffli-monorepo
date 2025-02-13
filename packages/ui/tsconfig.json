@@ -3,12 +3,17 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@ui/*": ["./src/*"]
+      "@ui/*": [
+        "./src/*"
+      ]
     }
   },
-  "include": ["src"],
-  "exclude": ["node_modules"],
-
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "node_modules"
+  ],
   /* Base Options: */
   "esModuleInterop": true,
   "skipLibCheck": true,
@@ -18,12 +23,10 @@
   "moduleDetection": "force",
   "isolatedModules": true,
   "verbatimModuleSyntax": true,
-
   /* Strictness */
   "strict": true,
   "noUncheckedIndexedAccess": true,
   "noImplicitOverride": true,
-
   /* if NOT transpiling with TypeScript */
   "moduleResolution": "Bundler",
   "module": "EsNext",

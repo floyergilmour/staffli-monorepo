@@ -1,13 +1,13 @@
-import { TanStackRouterVite } from "@tanstack/router-plugin/vite";
-import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
-import tsconfigPaths from "vite-tsconfig-paths";
+import { TanStackRouterVite } from "@tanstack/router-plugin/vite"
+import react from "@vitejs/plugin-react"
+import { defineConfig } from "vite"
+import tsconfigPaths from "vite-tsconfig-paths"
 
 // https://vite.dev/config/
 export default defineConfig({
   build: {
     outDir: "../api/public",
-    emptyOutDir: true,
+    emptyOutDir: true
   },
   plugins: [
     tsconfigPaths(),
@@ -15,16 +15,15 @@ export default defineConfig({
       routeFilePrefix: "~",
       routeTreeFileHeader: [
         "/* eslint-disable eslint-comments/no-unlimited-disable */",
-        "/* eslint-disable */",
+        "/* eslint-disable */"
       ],
-      generatedRouteTree: "./src/route-tree.gen.ts",
-
+      generatedRouteTree: "./src/route-tree.gen.ts"
     }),
-    react(),
+    react()
   ],
   server: {
     proxy: {
-      "/api": "http://localhost:8787",
-    },
-  },
-});
+      "/api": "http://localhost:8787"
+    }
+  }
+})

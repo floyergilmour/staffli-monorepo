@@ -12,26 +12,26 @@ Features:
 Tech Stack:
 
 - staffli-backend
-  - hono
-  - drizzle
-  - drizzle-zod
+    - hono
+    - drizzle
+    - drizzle-zod
 - staffli-web
-  - react
-  - vite
-  - react-hook-form
-  - tanstack router
+    - react
+    - vite
+    - react-hook-form
+    - tanstack router
 - dev tooling
-  - typescript
-  - eslint with `@antfu/eslint-config`
+    - typescript
+    - eslint with `@antfu/eslint-config`
 
 Tour:
 
 - Base [tsconfig.json](./tsconfig.json) with default settings lives in the root
 - Shared packages live in [/packages] directory
-  - Base [eslint.config.js](./packages/eslint-config/eslint.config.js) with default settings
+    - Base [eslint.config.js](./packages/eslint-config/eslint.config.js) with default settings
 - Applications live in [/apps] directory
-  - Use any cli to create new apps in here
-  - If cloning a git repo in here be sure to delete the `.git` folder so it is not treated as a submodule
+    - Use any cli to create new apps in here
+    - If cloning a git repo in here be sure to delete the `.git` folder so it is not treated as a submodule
 
 > All pnpm commands are run from the root of the repo.
 

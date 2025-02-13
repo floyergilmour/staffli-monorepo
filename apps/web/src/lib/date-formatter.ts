@@ -3,5 +3,5 @@ export default new Intl.DateTimeFormat(navigator.language, {
   day: "numeric",
   year: "numeric",
   hour: "numeric",
-  minute: "2-digit",
-});
+  minute: "2-digit"
+})
