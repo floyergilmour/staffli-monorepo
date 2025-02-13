@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@tasks-apps/ui": path.resolve(__dirname, "../../packages/ui/src/*")
+      "@tasks-app/ui": path.resolve(__dirname, "../../packages/ui/src/*")
     }
   },
   server: {

@@ -5,7 +5,7 @@
       "@/web/*": [
         "./src/*"
       ],
-      "@tasks-apps/ui": [
+      "@tasks-app/ui": [
         "../../packages/ui/src/*"
       ]
     }
