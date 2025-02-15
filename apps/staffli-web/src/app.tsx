@@ -12,7 +12,7 @@ function App() {
 
   const fetchData = async () => {
     try {
-      const response = await fetch("/api/hello")
+      const response = await fetch(`${import.meta.env.VITE_BASE_API_URL}/api/hello`)
       const result = await response.json()
       setData(result.message)
     } catch (error) {
@@ -35,7 +35,6 @@ function App() {
           count is {count}
         </button>
         <Button onClick={() => fetchData()}>count is {count}</Button>
-
         <p>
           Edit <code>src/App.tsx</code> and save to test HMR
         </p>
@@ -43,6 +42,8 @@ function App() {
       <p className="read-the-docs">
         Click on the Vite and React logos to learn more
       </p>
+      <span>{`Vite mode: ${import.meta.env.MODE}`}</span>
+      <span>{`VITE_BASE_API_URL: ${import.meta.env.VITE_BASE_API_URL}`}</span>
       {data}
     </>
   )
