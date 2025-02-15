@@ -12,7 +12,7 @@ app.get("/", (c) => {
 })
 
 app.get("/hello", (c) => {
-  return c.json({ message: "Hello Hono!" })
+  return c.json({ message: `Hello Hono! ${new Date()}` })
 })
 
 export default handle(app)
