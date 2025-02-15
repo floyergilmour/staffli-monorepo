@@ -15,10 +15,21 @@ export default defineConfig(({ mode }) => {
       "@staffli/ui": path.resolve(__dirname, "../../packages/ui/src/")
     }
   },
+    build: {
+      outDir: 'dist',    // Explicitly set output directory
+      emptyOutDir: true  // Clear the directory before each build
+    },
   server: {
     proxy: {
       "/api": proxyTarget
     }
-  }
+  },
+    preview: {
+      proxy: {
+        "/api": {
+          target: proxyTarget
+        }
+      }
+    }
   }
 })
