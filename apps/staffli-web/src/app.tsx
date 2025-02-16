@@ -1,5 +1,6 @@
-import { Button } from "@staffli/ui/components/button"
 import { useState } from "react"
+import { Button } from "@staffli/ui/components/button"
+import About from "./pages/about/about.tsx"
 
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
     <>
       <Button onClick={() => fetchData()}>count is {count}</Button>
       <div>{data}</div>
+      <About/>
     </>
   )
 }
