@@ -22,14 +22,13 @@ const app = new Hono().basePath("/api")
 
 app.use('/*', cors({
   origin: (origin, c) => {
-    // Allow both the main domain and any subdomains
     return isEligibleDomain(origin)
       ? origin
-      : null  // Return null instead of a default domain for better security
+      : null
   },
-  credentials: true, // Important if you're using cookies/authentication
+  credentials: true,
   exposeHeaders: ['Content-Length', 'X-Requested-With'],
-  maxAge: 86400, // 24 hours - helps reduce preflight requests
+  maxAge: 86400,
   allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowHeaders: ['Content-Type', 'Authorization', 'Accept']
 }))
