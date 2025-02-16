@@ -173,9 +173,6 @@ importers:
       '@eslint/js':
         specifier: ^9.19.0
         version: 9.20.0
-      '@tailwindcss/typography':
-        specifier: ^0.5.16
-        version: 0.5.16(tailwindcss@3.4.17)
       '@types/node':
         specifier: ^22.13.4
         version: 22.13.4
@@ -2714,7 +2711,7 @@ packages:
     peerDependencies:
       react-hook-form: ^7.0.0
     dependencies:
-      react-hook-form: 7.54.2(react@18.3.1)
+      react-hook-form: 7.54.2(react@19.0.0)
     dev: false
 
   /@humanfs/core@0.19.1:
