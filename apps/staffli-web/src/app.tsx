@@ -14,7 +14,7 @@ function App() {
     try {
       const response = await fetch(`${import.meta.env.VITE_BASE_API_URL}/api/hello`)
       const result = await response.json()
-      setData(result.message)
+      setData(JSON.stringify(result))
     } catch (error) {
       console.error("Error fetching data:", error)
     }
