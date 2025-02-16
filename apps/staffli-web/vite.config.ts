@@ -2,6 +2,7 @@ import react from "@vitejs/plugin-react"
 import path from "node:path"
 import { defineConfig } from "vite"
 import mdx from "@mdx-js/rollup"
+import { TanStackRouterVite } from "@tanstack/router-plugin/vite"
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -11,8 +12,9 @@ export default defineConfig(({ mode }) => {
 
   return {
   plugins: [
+    TanStackRouterVite({ autoCodeSplitting: true }),
     react({ include: /\.(jsx|js|tsx|ts)$/ }),
-    {enforce: 'pre', ...mdx({/* jsxImportSource: …, otherOptions… */})}
+    {enforce: 'pre', ...mdx({/* jsxImportSource: …, otherOptions… */})},
   ],
   resolve: {
     alias: {
