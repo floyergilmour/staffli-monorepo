@@ -15,6 +15,7 @@
     "module": "ESNext",
     /* Bundler mode */
     "moduleResolution": "bundler",
+    "baseUrl": ".",
     "paths": {
       "@/web/*": [
         "./src/*"
