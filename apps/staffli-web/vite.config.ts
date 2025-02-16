@@ -1,6 +1,7 @@
 import react from "@vitejs/plugin-react"
 import path from "node:path"
 import { defineConfig } from "vite"
+import mdx from "@mdx-js/rollup"
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -9,7 +10,10 @@ export default defineConfig(({ mode }) => {
     : 'http://localhost:3000'
 
   return {
-  plugins: [react()],
+  plugins: [
+    react({ include: /\.(jsx|js|tsx|ts)$/ }),
+    {enforce: 'pre', ...mdx({/* jsxImportSource: …, otherOptions… */})}
+  ],
   resolve: {
     alias: {
       "@staffli/ui": path.resolve(__dirname, "../../packages/ui/src")

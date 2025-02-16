@@ -67,6 +67,7 @@
   "devDependencies": {
     "@staffli/eslint-config": "workspace:*",
     "@staffli/typescript-config": "workspace:*",
+    "@tailwindcss/typography": "^0.5.16",
     "@types/node": "^20.10.6",
     "@types/react": "^18.2.46",
     "autoprefixer": "^10.4.17",
