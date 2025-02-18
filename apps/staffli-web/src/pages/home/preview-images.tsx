@@ -1,0 +1,46 @@
+import { Card, CardContent } from "@staffli/ui/components/card"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious
+} from "@staffli/ui/components/carousel"
+import { AspectRatio } from "@staffli/ui/components/aspect-ratio"
+import { ImageGenerationResponse } from "@staffli/commons/schemas/image-generation-response"
+
+export function PreviewImages(props: {images: ImageGenerationResponse[]}) {
+  const { images } = props
+  return (
+    <Card className="bg-card backdrop-blur mt-6">
+      <CardContent className="p-6">
+        <h2 className="text-xl font-bold text-center mb-6">
+          Exempelsidor
+        </h2>
+
+        <Carousel className="w-full max-w-xl mx-auto">
+          <CarouselContent>
+            {images.map((image, index) => (
+              <CarouselItem key={index}>
+                <div className="p-1">
+                  <AspectRatio ratio={1}>
+                    <img
+                      src={image.url}
+                      alt={`Coloring page ${index + 1}`}
+                      className="rounded-lg object-cover w-full h-full"
+                    />
+                  </AspectRatio>
+                  <p className="text-sm text-center mt-2 text-gray-600">
+                    Sida {index + 1} / {images.length}
+                  </p>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
+      </CardContent>
+    </Card>
+  )
+}
