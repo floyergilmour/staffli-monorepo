@@ -1,0 +1,195 @@
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage
+} from "@staffli/ui/components/form"
+import { Input } from "@staffli/ui/components/input"
+import { Button } from "@staffli/ui/components/button"
+import { ShoppingBag, Wand2 } from "lucide-react"
+import { isTestEnv } from "../../lib/utils"
+import { Preferences, PreferencesSchema } from "@staffli/commons/schemas/preference"
+import useCartStore, { CartItem } from "../../stores/cart-store"
+import { toast } from "sonner"
+import useGenerateImage from "./use-generate-image"
+import { useState } from "react"
+
+export default function CreateBookForm() {
+  const { addToCart } = useCartStore()
+  const [quantity, setQuantity] = useState<number>(1)
+  const form = useForm<Preferences>({
+    resolver: zodResolver(PreferencesSchema),
+    defaultValues: isTestEnv()
+      ? {
+          theme: isTestEnv() ? "Rymden" : "",
+          characters: isTestEnv() ? "Enhörningar" : "",
+          style: isTestEnv() ? "simple and fun" : "",
+          number_of_images: isTestEnv()
+            ? Number(import.meta.env.VITE_NUMBER_OF_IMAGES)
+            : 24
+        }
+      : {}
+  })
+
+  const { mutate, isPending } = useGenerateImage()
+
+  async function handleSubmit() {
+    const preferences = PreferencesSchema.safeParse(form.getValues())
+    if (!preferences.success) {
+      toast.error(
+        <div className="prose">
+          <h3>Information saknas</h3>
+          <span>Vänligen fyll i alla fält</span>
+        </div>
+      )
+      return
+    }
+    mutate(preferences.data)
+  }
+
+  const handleQuantityChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value
+    if (val === "") {
+      setQuantity(1)
+    } else {
+      const num = parseInt(val)
+      if (!isNaN(num) && num > 0) {
+        setQuantity(num)
+      }
+    }
+  }
+
+  const handleAddToCart = () => {
+    const preferences = PreferencesSchema.safeParse(form.getValues())
+    if (!preferences.success) {
+      toast.error(
+        <div className="prose">
+          <h3>Information saknas</h3>
+          <span>Vänligen fyll i alla fält</span>
+        </div>
+      )
+      return
+    }
+
+    const cartItem: CartItem = {
+      price: 29900,
+      currency: "SEK",
+      quantity: quantity,
+      preferences: preferences.data,
+      product_name: "Målarbok",
+      product_id: "0"
+    }
+
+    addToCart(cartItem)
+    toast.success(
+      <div className="prose">
+        <h3>Tillagt i varukorgen</h3>
+        <span>`${quantity} st målarbok om ${preferences.data.characters} i ${preferences.data.theme} tillagd i varukorgen`</span>
+      </div>
+    )
+  }
+
+  return (
+    <Form {...form}>
+      <form
+        onSubmit={form.handleSubmit(handleSubmit)}
+        className="space-y-8 max-w-3xl mx-auto"
+      >
+        <FormMessage></FormMessage>
+        <FormField
+          control={form.control}
+          name="theme"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Miljö</FormLabel>
+              <FormControl>
+                <Input
+                  disabled={isPending}
+                  placeholder=""
+                  type="text"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="characters"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Karaktärer</FormLabel>
+              <FormControl>
+                <Input
+                  disabled={isPending}
+                  placeholder=""
+                  type="text"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <div className="flex items-center gap-4 mt-6 p-4">
+          <FormField
+            control={form.control}
+            name="number_of_images"
+            render={({ field }) => (
+              <FormItem>
+                <div className="flex gap-x-3 items-center">
+                  <FormLabel>Antal böcker</FormLabel>
+                  <FormControl>
+                    <Input
+                      disabled={isPending}
+                      placeholder="1"
+                      type="number"
+                      {...field}
+                      value={quantity.toString()}
+                      onChange={handleQuantityChange}
+                      className="max-w-20"
+                    />
+                  </FormControl>
+                </div>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <Button
+            type="button"
+            onClick={handleAddToCart}
+            disabled={isPending}
+            className="ml-auto"
+          >
+            <ShoppingBag className="mr-2 h-4 w-4" />
+            Lägg i varukorgen
+          </Button>
+        </div>
+        <Button type="submit" className="w-full" disabled={isPending}>
+          {isPending ? (
+            <div className="py-4">
+              <div className="lab-beaker">
+                <div className="lab-liquid">
+                  <div className="lab-bubbles"></div>
+                  <div className="lab-bubbles"></div>
+                  <div className="lab-bubbles"></div>
+                </div>
+              </div>
+              <p className="text-center mt-4">Blandar färger...</p>
+            </div>
+          ) : (
+            <>
+              <Wand2 className="mr-2 h-4 w-4" />
+              Förhandsgranska
+            </>
+          )}
+        </Button>
+      </form>
+    </Form>
+  )
+}

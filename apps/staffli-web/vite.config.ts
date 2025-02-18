@@ -18,7 +18,8 @@ export default defineConfig(({ mode }) => {
   ],
   resolve: {
     alias: {
-      "@staffli/ui": path.resolve(__dirname, "../../packages/ui/src")
+      "@staffli/ui": path.resolve(__dirname, "../../packages/ui/src"),
+      "@staffli/commons": path.resolve(__dirname, "../../packages/commons/src")
     }
   },
     build: {
