@@ -22,6 +22,9 @@
       ],
       "@staffli/ui": [
         "../../packages/ui/src/*"
+      ],
+      "@staffli/commons": [
+        "../../packages/commons/src/*"
       ]
     },
     "allowImportingTsExtensions": true,

@@ -1,0 +1,34 @@
+{
+  "extends": "@staffli/typescript-config/react-library.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@commons/*": [
+        "./src/*"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "node_modules"
+  ],
+  /* Base Options: */
+  "esModuleInterop": true,
+  "skipLibCheck": true,
+  "target": "es2022",
+  "allowJs": true,
+  "resolveJsonModule": true,
+  "moduleDetection": "force",
+  "isolatedModules": true,
+  "verbatimModuleSyntax": true,
+  /* Strictness */
+  "strict": true,
+  "noUncheckedIndexedAccess": true,
+  "noImplicitOverride": true,
+  /* if NOT transpiling with TypeScript */
+  "moduleResolution": "Bundler",
+  "module": "EsNext",
+  "noEmit": true
+}
