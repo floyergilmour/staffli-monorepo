@@ -1,8 +1,8 @@
 import react from "@vitejs/plugin-react"
-import path from "node:path"
 import { defineConfig } from "vite"
 import mdx from "@mdx-js/rollup"
 import { TanStackRouterVite } from "@tanstack/router-plugin/vite"
+import tsconfigPaths from 'vite-tsconfig-paths'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -15,13 +15,8 @@ export default defineConfig(({ mode }) => {
     TanStackRouterVite({ autoCodeSplitting: true }),
     react({ include: /\.(jsx|js|tsx|ts)$/ }),
     {enforce: 'pre', ...mdx({/* jsxImportSource: …, otherOptions… */})},
+    tsconfigPaths()
   ],
-  resolve: {
-    alias: {
-      "@staffli/ui": path.resolve(__dirname, "../../packages/ui/src"),
-      "@staffli/commons": path.resolve(__dirname, "../../packages/commons/src")
-    }
-  },
     build: {
       outDir: 'dist',    // Explicitly set output directory
       emptyOutDir: true  // Clear the directory before each build
