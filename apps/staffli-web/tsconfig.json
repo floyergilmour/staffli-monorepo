@@ -2,15 +2,6 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/web/*": [
-        "./src/*"
-      ],
-      "@staffli/ui": [
-        "../../packages/ui/src/*"
-      ],
-      "@staffli/commons/*": [
-        "../../packages/commons/src/*"
-      ]
     }
   },
   "references": [

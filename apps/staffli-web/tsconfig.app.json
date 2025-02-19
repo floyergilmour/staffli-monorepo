@@ -16,17 +16,6 @@
     /* Bundler mode */
     "moduleResolution": "bundler",
     "baseUrl": ".",
-    "paths": {
-      "@/web/*": [
-        "./src/*"
-      ],
-      "@staffli/ui": [
-        "../../packages/ui/src/*"
-      ],
-      "@staffli/commons": [
-        "../../packages/commons/src/*"
-      ]
-    },
     "allowImportingTsExtensions": true,
     /* Linting */
     "strict": true,
