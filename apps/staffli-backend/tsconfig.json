@@ -2,6 +2,7 @@
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",
+    "jsx": "react",
     "moduleResolution": "node",
     "paths": {
       "@/api/*": [
@@ -9,6 +10,9 @@
       ],
       "@/staffli-web/*": [
         "./../staffli-web/src/*"
+      ],
+      "@/staffli/commons/*": [
+        "./../../packages/commons/src/*"
       ]
     },
     "strict": true,
