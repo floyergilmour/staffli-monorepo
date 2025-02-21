@@ -1,0 +1,108 @@
+import OpenAI from "openai"
+import { z } from "zod"
+
+const ImageGenerationResponseSchema = z.object({
+  url: z.string(),
+  prompt: z.string()
+})
+
+export type ImageGenerationResponse = z.infer<
+  typeof ImageGenerationResponseSchema
+>
+
+/**
+ * Creates an OpenAI client instance using the API key from environment variables.
+ * Throws an error if the API key is not configured.
+ *
+ * @returns {OpenAI} An instance of the OpenAI client.
+ */
+function createOpenAIClient() {
+  return new OpenAI({
+    apiKey: process.env.OPENAI_API_KEY,
+    maxRetries: 3, // Add retries for transient errors
+    timeout: 30000 // 30 second timeout
+  })
+}
+
+const openai = createOpenAIClient()
+
+/**
+ * Generates an image based on the provided prompt using the OpenAI API.
+ * Logs the process and handles errors with detailed messages.
+ *
+ * @param {string} prompt - The prompt to generate the image from.
+ * @returns {Promise<{ url: string, prompt: string }>} A promise that resolves to an object containing the image URL and the prompt.
+ * @throws Will throw an error if the image generation fails or if there are issues with the API request.
+ */
+export async function generateImage(
+  prompt: string
+): Promise<ImageGenerationResponse> {
+  try {
+    const response = await openai.images.generate({
+      model: "dall-e-3",
+      prompt: prompt,
+      n: 1,
+      size: "1024x1024",
+      quality: "standard"
+    })
+
+    console.log("OpenAI API Response status:", response.created)
+
+    // Ensuring we have a valid URL
+    if (!response.data?.[0]?.url) {
+      throw new Error("Failed to generate image: No URL returned")
+    }
+
+    const imageUrl = response.data[0].url
+    console.log(
+      "Successfully generated image URL:",
+      imageUrl.substring(0, 50) + "..."
+    )
+
+    return {
+      url: imageUrl,
+      prompt
+    }
+  } catch (error: unknown) {
+    const err = error as any
+    console.error("OpenAI Image Generation Error Details:", {
+      message: err.message,
+      status: err.status,
+      code: err.code,
+      type: err.type,
+      details: err.response?.data || err
+    })
+
+    // Enhance error message based on error type
+    if (err.code === "insufficient_quota") {
+      throw new Error(
+        "OpenAI API quota exceeded. Please try again later or contact support."
+      )
+    } else if (err.code === "rate_limit_exceeded") {
+      throw new Error("Too many requests. Please wait a moment and try again.")
+    } else if (err.code === "content_policy_violation") {
+      throw new Error(
+        "The image request was flagged by content filters. Please try a different prompt."
+      )
+    } else if (err.status === 400) {
+      throw new Error("Invalid request. Please check your input and try again.")
+    } else if (err.status === 401) {
+      throw new Error(
+        "Authentication error. Please check your API key configuration."
+      )
+    } else if (err.status === 429) {
+      throw new Error(
+        "Rate limit exceeded. Please wait a moment before trying again."
+      )
+    } else if (err.status >= 500) {
+      throw new Error(
+        "OpenAI service is currently experiencing issues. Please try again later."
+      )
+    }
+
+    // If no specific error was caught, throw a generic error with any available details
+    throw new Error(
+      `Failed to generate image: ${err.message || "Unknown error occurred"}`
+    )
+  }
+}

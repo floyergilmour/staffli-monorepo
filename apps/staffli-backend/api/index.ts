@@ -1,6 +1,7 @@
 import { Hono } from "hono"
 import { handle } from "hono/vercel"
 import { cors } from 'hono/cors'
+import generatePreviewRoute from './routes/generate-preview-route'
 
 export const config = {
   runtime: "edge"
@@ -39,5 +40,8 @@ app.get("/hello", (c) => {
     "isProd": isProduction
   })
 })
+
+app.route('/generate-preview', generatePreviewRoute)
+
 
 export default handle(app)
