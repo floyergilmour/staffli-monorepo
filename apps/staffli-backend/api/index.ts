@@ -34,13 +34,6 @@ app.use('/*', cors({
   allowHeaders: ['Content-Type', 'Authorization', 'Accept']
 }))
 
-app.get("/hello", (c) => {
-  return c.json({
-    message: `Hello Hono! ${new Date()}`,
-    "isProd": isProduction
-  })
-})
-
 app.route('/generate-preview', generatePreviewRoute)
 
 
