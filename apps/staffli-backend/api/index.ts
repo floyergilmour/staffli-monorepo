@@ -28,7 +28,7 @@ app.use('/*', cors({
       : null
   },
   credentials: true,
-  exposeHeaders: ['Content-Length', 'X-Requested-With'],
+  exposeHeaders: ['Content-Length', 'X-Requested-With', "Content-Type"],
   maxAge: 86400,
   allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowHeaders: ['Content-Type', 'Authorization', 'Accept']
