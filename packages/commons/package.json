@@ -3,11 +3,8 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
-    "./*": "./src/*.tsx",
-    "./schemas/*": [
-      "./src/schemas/*.tsx",
-      "./src/schemas/*.ts"
-    ]
+    "./schemas/*": "./src/schemas/*.ts",
+    "./utils/*": "./src/utils/*.ts"
   },
   "scripts": {
     "lint": "eslint ."
