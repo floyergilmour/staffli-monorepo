@@ -13,6 +13,9 @@
       ],
       "@/staffli/commons/*": [
         "./../../packages/commons/src/*"
+      ],
+      "@commons/*": [
+        "./../../packages/commons/src/*"
       ]
     },
     "strict": true,

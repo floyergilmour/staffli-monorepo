@@ -1,4 +1,4 @@
-import { Preferences } from "@/staffli/commons/schemas/preference"
+import { Preferences } from "@commons/schemas/preference"
 import { generateImage } from "./openai-service"
 
 /**
