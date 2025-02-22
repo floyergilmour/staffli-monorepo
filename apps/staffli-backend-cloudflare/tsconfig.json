@@ -11,6 +11,11 @@
     "types": [
       "@cloudflare/workers-types/2023-07-01"
     ],
+    "paths": {
+      "@commons/*": [
+        "./../../packages/commons/src/*"
+      ]
+    },
     "jsx": "react-jsx",
     "jsxImportSource": "hono/jsx"
   },

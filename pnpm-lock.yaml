@@ -139,6 +139,9 @@ importers:
 
   apps/staffli-backend-cloudflare:
     dependencies:
+      '@staffli/commons':
+        specifier: workspace:*
+        version: link:../../packages/commons
       hono:
         specifier: ^4.7.2
         version: 4.7.2
