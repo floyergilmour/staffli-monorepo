@@ -2,7 +2,19 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "staffli-backend-cloudflare",
   "main": "src/index.ts",
-  "compatibility_date": "2025-02-22"
+  "compatibility_date": "2025-02-22",
+  "env": {
+    "local": {
+      "vars": {
+        "IS_PRODUCTION": false
+      }
+    },
+    "production": {
+      "vars": {
+        "IS_PRODUCTION": true
+      }
+    }
+  }
   // "compatibility_flags": [
   //   "nodejs_compat"
   // ],

@@ -5,5 +5,5 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 export const isTestEnv = () => {
-  return import.meta.env.MODE === "production"
+  return import.meta.env.MODE === "development"
 }
