@@ -1,6 +1,4 @@
 import { Hono } from 'hono'
-import { PreferencesSchema } from "@commons/schemas/preference"
-import { prettyCurrency } from "@commons/utils/currency"
 import generatePreviewRoute from './routes/generate-preview-route'
 import { ENV_VARS, Environment } from "./env"
 import { cors } from 'hono/cors'
@@ -29,22 +27,6 @@ app.use('/*', cors({
   allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowHeaders: ['Content-Type', 'Authorization', 'Accept']
 }))
-
-app.get('/', (c) => {
-
-  const pref = PreferencesSchema.parse(
-    {
-      theme: "Rymden",
-      characters: "Enhörningar",
-      style: "simple and fun",
-      number_of_images: 24
-    }
-  )
-
-  const currency = prettyCurrency(29900, "SEK")
-
-  return c.json({ data: pref, currency: currency }, 201)
-})
 
 app.route('/generate-preview', generatePreviewRoute)
 
