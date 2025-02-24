@@ -30,7 +30,8 @@ export default function CreateBookForm() {
           style: isTestEnv() ? "simple and fun" : "",
           number_of_images: isTestEnv()
             ? Number(import.meta.env.VITE_NUMBER_OF_IMAGES)
-            : 24
+            : 24,
+          number_of_books: 1
         }
       : {}
   })
@@ -139,7 +140,7 @@ export default function CreateBookForm() {
         <div className="flex items-center gap-4 mt-6 p-4">
           <FormField
             control={form.control}
-            name="number_of_images"
+            name="number_of_books"
             render={({ field }) => (
               <FormItem>
                 <div className="flex gap-x-3 items-center">
@@ -150,7 +151,7 @@ export default function CreateBookForm() {
                       placeholder="1"
                       type="number"
                       {...field}
-                      value={quantity.toString()}
+                      value={form.getValues().number_of_books}
                       onChange={handleQuantityChange}
                       className="max-w-20"
                     />
