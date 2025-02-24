@@ -12,14 +12,12 @@
   "env": {
     "local": {
       "vars": {
-        "IS_PRODUCTION": false,
-        "OPENAI_API_KEY": ""
+        "IS_PRODUCTION": false
       }
     },
     "production": {
       "vars": {
-        "IS_PRODUCTION": true,
-        "OPENAI_API_KEY": ""
+        "IS_PRODUCTION": true
       }
     }
   }
