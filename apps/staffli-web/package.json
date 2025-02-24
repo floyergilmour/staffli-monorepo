@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite & npx @tanstack/router-cli watch",
     "build": "npx @tanstack/router-cli generate && tsc -b && vite build",
-    "deploy": "wrangler publish",
+    "deploy": "wrangler deploy --env production",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
