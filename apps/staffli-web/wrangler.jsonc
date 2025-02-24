@@ -1,11 +1,5 @@
 {
   "name": "staffli-frontend",
   "type": "javascript",
-  "account_id": "cbcb08c7c618e0a6bbbb01a637c003a2",
-  "workers_dev": true,
-  "pages_build_output_dir": "./dist",
-  "site": {
-    "bucket": "./dist",
-    "entry-point": "workers-site"
-  }
+  "pages_build_output_dir": "./dist"
 }
