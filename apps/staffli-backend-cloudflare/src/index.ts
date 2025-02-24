@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import generatePreviewRoute from './routes/generate-preview-route'
+import status from './routes/status'
 import { ENV_VARS, Environment } from "./env"
 import { cors } from 'hono/cors'
 
@@ -29,5 +30,6 @@ app.use('/*', cors({
 }))
 
 app.route('/generate-preview', generatePreviewRoute)
+app.route('/status', status)
 
 export default app
