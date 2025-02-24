@@ -16,3 +16,5 @@ bruno.json
 
 .trigger
 /.vscode
+
+*.code-workspace
