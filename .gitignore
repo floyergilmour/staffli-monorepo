@@ -18,3 +18,5 @@ bruno.json
 /.vscode
 
 *.code-workspace
+
+.dev.vars*
