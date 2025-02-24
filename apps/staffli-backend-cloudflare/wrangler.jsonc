@@ -1,8 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "staffli-backend-cloudflare",
+  "name": "staffli-backend",
   "main": "src/index.ts",
   "compatibility_date": "2025-02-22",
+  "routes": [
+    {
+      "pattern": "api.staffli.se",
+      "custom_domain": true
+    }
+  ],
   "env": {
     "local": {
       "vars": {
