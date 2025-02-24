@@ -3,6 +3,12 @@
   "name": "staffli-backend-cloudflare",
   "main": "src/index.ts",
   "compatibility_date": "2025-02-22",
+  "routes": [
+    {
+      "pattern": "api.staffli.se",
+      "custom_domain": true
+    }
+  ],
   "env": {
     "local": {
       "vars": {
