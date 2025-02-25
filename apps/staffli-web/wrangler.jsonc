@@ -1,12 +1,12 @@
 {
-  "name": "staffli-frontend",
-  "type": "javascript",
-  "pages_build_output_dir": "./dist",
+  "name": "staffli-web",
+  "pages_build_output_dir": "dist",
+  "compatibility_date": "2025-02-23",
   "env": {
-    "local": {
+    "preview": {
       "vars": {
-        "VITE_NUMBER_OF_IMAGES": 1,
-        "VITE_BASE_API_URL": "http://localhost:8787",
+        "VITE_NUMBER_OF_IMAGES": 2,
+        "VITE_BASE_API_URL": "http://localhost:8787"
       }
     },
     "production": {
