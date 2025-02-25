@@ -16,11 +16,9 @@ import { Preferences, PreferencesSchema } from "@staffli/commons/schemas/prefere
 import useCartStore, { CartItem } from "../../stores/cart-store"
 import { toast } from "sonner"
 import useGenerateImage from "./use-generate-image"
-import { useState } from "react"
 
 export default function CreateBookForm() {
   const { addToCart } = useCartStore()
-  const [quantity] = useState<number>(1)
   const form = useForm<Preferences>({
     resolver: zodResolver(PreferencesSchema),
     defaultValues: isTestEnv()
@@ -67,7 +65,7 @@ export default function CreateBookForm() {
     const cartItem: CartItem = {
       price: 29900,
       currency: "SEK",
-      quantity: quantity,
+      quantity: form.getValues().number_of_books,
       preferences: preferences.data,
       product_name: "Målarbok",
       product_id: "0"
@@ -77,7 +75,7 @@ export default function CreateBookForm() {
     toast.success(
       <div className="prose">
         <h3>Tillagt i varukorgen</h3>
-        <span>`${quantity} st målarbok om ${preferences.data.characters} i ${preferences.data.theme} tillagd i varukorgen`</span>
+        <span>`${form.getValues().number_of_books} st målarbok om ${preferences.data.characters} i ${preferences.data.theme} tillagd i varukorgen`</span>
       </div>
     )
   }
