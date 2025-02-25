@@ -75,7 +75,7 @@ export default function CreateBookForm() {
     toast.success(
       <div className="prose">
         <h3>Tillagt i varukorgen</h3>
-        <span>`${form.getValues().number_of_books} st målarbok om ${preferences.data.characters} i ${preferences.data.theme} tillagd i varukorgen`</span>
+        <span>{form.getValues().number_of_books} st målarbok om {preferences.data.characters} i {preferences.data.theme} tillagd i varukorgen</span>
       </div>
     )
   }
