@@ -20,7 +20,7 @@ import { useState } from "react"
 
 export default function CreateBookForm() {
   const { addToCart } = useCartStore()
-  const [quantity, setQuantity] = useState<number>(1)
+  const [quantity] = useState<number>(1)
   const form = useForm<Preferences>({
     resolver: zodResolver(PreferencesSchema),
     defaultValues: isTestEnv()
@@ -50,18 +50,6 @@ export default function CreateBookForm() {
       return
     }
     mutate(preferences.data)
-  }
-
-  const handleQuantityChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = e.target.value
-    if (val === "") {
-      setQuantity(1)
-    } else {
-      const num = parseInt(val)
-      if (!isNaN(num) && num > 0) {
-        setQuantity(num)
-      }
-    }
   }
 
   const handleAddToCart = () => {
@@ -150,9 +138,13 @@ export default function CreateBookForm() {
                       disabled={isPending}
                       placeholder="1"
                       type="number"
-                      {...field}
-                      value={form.getValues().number_of_books}
-                      onChange={handleQuantityChange}
+                      onChange={(e) => {
+                        const value = e.target.value === '' ? '' : Number(e.target.value);
+                        field.onChange(value);
+                      }}
+                      onBlur={field.onBlur}
+                      name={field.name}
+                      ref={field.ref}
                       className="max-w-20"
                     />
                   </FormControl>
