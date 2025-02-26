@@ -12,33 +12,42 @@ import { Input } from "@staffli/ui/components/input"
 import { Button } from "@staffli/ui/components/button"
 import { ShoppingBag, Wand2 } from "lucide-react"
 import { isTestEnv } from "../../lib/utils"
-import { Preferences, PreferencesSchema } from "@staffli/commons/schemas/preference"
-import useCartStore, { CartItem } from "../../stores/cart-store"
+import useCartStore, { CartItem, CartItemSchema } from "../../stores/cart-store"
 import { toast } from "sonner"
 import useGenerateImage from "./use-generate-image"
 
+const DEFAULT_CART_ITEM: Omit<CartItem, "preferences"> =  {
+  price: 29900,
+  currency: "SEK",
+  quantity: 1,
+  product_name: "Målarbok",
+  product_id: "0"
+}
+
 export default function CreateBookForm() {
   const { addToCart } = useCartStore()
-  const form = useForm<Preferences>({
-    resolver: zodResolver(PreferencesSchema),
+  const form = useForm<CartItem>({
+    resolver: zodResolver(CartItemSchema),
     defaultValues: isTestEnv()
       ? {
-          theme: isTestEnv() ? "Rymden" : "",
-          characters: isTestEnv() ? "Enhörningar" : "",
-          style: isTestEnv() ? "simple and fun" : "",
-          number_of_images: isTestEnv()
-            ? Number(import.meta.env.VITE_NUMBER_OF_IMAGES)
-            : 24,
-          number_of_books: 1
+          ...DEFAULT_CART_ITEM,
+          preferences: {
+            theme: isTestEnv() ? "Rymden" : "",
+            characters: isTestEnv() ? "Enhörningar" : "",
+            style: isTestEnv() ? "simple and fun" : "",
+            number_of_images: isTestEnv()
+              ? Number(import.meta.env.VITE_NUMBER_OF_IMAGES)
+              : 24
+          }
         }
-      : {}
+      : DEFAULT_CART_ITEM
   })
 
   const { mutate, isPending } = useGenerateImage()
 
   async function handleSubmit() {
-    const preferences = PreferencesSchema.safeParse(form.getValues())
-    if (!preferences.success) {
+    const cart = CartItemSchema.safeParse(form.getValues())
+    if (!cart.success) {
       toast.error(
         <div className="prose">
           <h3>Information saknas</h3>
@@ -47,12 +56,12 @@ export default function CreateBookForm() {
       )
       return
     }
-    mutate(preferences.data)
+    mutate(cart.data.preferences)
   }
 
   const handleAddToCart = () => {
-    const preferences = PreferencesSchema.safeParse(form.getValues())
-    if (!preferences.success) {
+    const cart = CartItemSchema.safeParse(form.getValues())
+    if (!cart.success) {
       toast.error(
         <div className="prose">
           <h3>Information saknas</h3>
@@ -62,20 +71,11 @@ export default function CreateBookForm() {
       return
     }
 
-    const cartItem: CartItem = {
-      price: 29900,
-      currency: "SEK",
-      quantity: form.getValues().number_of_books,
-      preferences: preferences.data,
-      product_name: "Målarbok",
-      product_id: "0"
-    }
-
-    addToCart(cartItem)
+    addToCart(cart.data)
     toast.success(
       <div className="prose">
         <h3>Tillagt i varukorgen</h3>
-        <span>{form.getValues().number_of_books} st målarbok om {preferences.data.characters} i {preferences.data.theme} tillagd i varukorgen</span>
+        <span>{cart.data.quantity} st målarbok om {cart.data.preferences.characters} i {cart.data.preferences.theme} tillagd i varukorgen</span>
       </div>
     )
   }
@@ -89,7 +89,7 @@ export default function CreateBookForm() {
         <FormMessage></FormMessage>
         <FormField
           control={form.control}
-          name="theme"
+          name="preferences.theme"
           render={({ field }) => (
             <FormItem>
               <FormLabel>Miljö</FormLabel>
@@ -107,7 +107,7 @@ export default function CreateBookForm() {
         />
         <FormField
           control={form.control}
-          name="characters"
+          name="preferences.characters"
           render={({ field }) => (
             <FormItem>
               <FormLabel>Karaktärer</FormLabel>
@@ -126,7 +126,7 @@ export default function CreateBookForm() {
         <div className="flex items-center gap-4 mt-6 p-4">
           <FormField
             control={form.control}
-            name="number_of_books"
+            name="quantity"
             render={({ field }) => (
               <FormItem>
                 <div className="flex gap-x-3 items-center">
