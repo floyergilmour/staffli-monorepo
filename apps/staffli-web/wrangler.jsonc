@@ -5,13 +5,13 @@
   "env": {
     "preview": {
       "vars": {
-        "VITE_NUMBER_OF_IMAGES": 2,
+        "VITE_NUMBER_OF_IMAGES": "2",
         "VITE_BASE_API_URL": "http://localhost:8787"
       }
     },
     "production": {
       "vars": {
-        "VITE_NUMBER_OF_IMAGES": 24,
+        "VITE_NUMBER_OF_IMAGES": "24",
         "VITE_BASE_API_URL": "https://api.staffli.se"
       }
     }
