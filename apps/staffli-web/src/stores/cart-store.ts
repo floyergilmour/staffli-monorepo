@@ -94,7 +94,7 @@ const useCartStore = create<CartStore>()(
 
       setQuantity: (value) =>
         set(() => ({
-          quantity: Math.max(1, Math.min(10, value)) // Ensure quantity is between 1 and 10
+          quantity: Math.min(1, value) // Ensure quantity is at least 1
         }))
     }),
     {

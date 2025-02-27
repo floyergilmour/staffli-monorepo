@@ -21,6 +21,7 @@ const DEFAULT_CART_ITEM: CartItem =  {
   currency: "SEK",
   quantity: 1,
   preferences: {
+    recipientName: "",
     theme: "",
     characters: "",
     style: "simple and fun",  // Default style here
@@ -38,6 +39,7 @@ export default function CreateBookForm() {
       ? {
           ...DEFAULT_CART_ITEM,
           preferences: {
+            recipientName: isTestEnv() ? "Donny" : "",
             theme: isTestEnv() ? "Rymden" : "",
             characters: isTestEnv() ? "Enhörningar" : "",
             style: isTestEnv() ? "simple and fun" : "",
@@ -93,6 +95,24 @@ export default function CreateBookForm() {
         className="space-y-8 max-w-3xl mx-auto"
       >
         <FormMessage></FormMessage>
+        <FormField
+          control={form.control}
+          name="preferences.recipientName"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Mottagare</FormLabel>
+              <FormControl>
+                <Input
+                  disabled={isPending}
+                  placeholder=""
+                  type="text"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
         <FormField
           control={form.control}
           name="preferences.theme"

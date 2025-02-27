@@ -58,8 +58,9 @@ export function Cart() {
                       <span>
                         <CardTitle>Målarbok</CardTitle>
                         <p>
-                          {item.preferences.theme} -{" "}
-                          {item.preferences.characters}
+                          <p>{item.preferences.recipientName}</p>
+                          <p>{item.preferences.theme}</p>
+                          <p>{item.preferences.characters}</p>
                         </p>
                       </span>
                       <Button
