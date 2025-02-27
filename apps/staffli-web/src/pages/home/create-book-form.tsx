@@ -16,10 +16,16 @@ import useCartStore, { CartItem, CartItemSchema } from "../../stores/cart-store"
 import { toast } from "sonner"
 import useGenerateImage from "./use-generate-image"
 
-const DEFAULT_CART_ITEM: Omit<CartItem, "preferences"> =  {
+const DEFAULT_CART_ITEM: CartItem =  {
   price: 29900,
   currency: "SEK",
   quantity: 1,
+  preferences: {
+    theme: "",
+    characters: "",
+    style: "simple and fun",  // Default style here
+    number_of_images: Number(import.meta.env.VITE_NUMBER_OF_IMAGES)      // Default number here
+  },
   product_name: "Målarbok",
   product_id: "0"
 }
