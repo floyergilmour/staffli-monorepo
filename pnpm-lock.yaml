@@ -188,6 +188,9 @@ importers:
       '@staffli/commons':
         specifier: workspace:*
         version: link:../../packages/commons
+      '@staffli/staffli-backend-cloudflare':
+        specifier: workspace:*
+        version: link:../staffli-backend-cloudflare
       '@staffli/ui':
         specifier: workspace:*
         version: link:../../packages/ui

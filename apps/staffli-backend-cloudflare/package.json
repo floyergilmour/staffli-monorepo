@@ -1,5 +1,5 @@
 {
-  "name": "staffli-backend",
+  "name": "@staffli/staffli-backend-cloudflare",
   "scripts": {
     "dev": "wrangler dev --env local",
     "deploy": "wrangler deploy --minify --env production"
