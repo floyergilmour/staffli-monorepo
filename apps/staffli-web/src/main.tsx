@@ -22,7 +22,7 @@ if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
   root.render(
     <StrictMode>
-      <Toaster />
+      <Toaster richColors={true} position="bottom-center" />
       <RouterProvider router={router} />
     </StrictMode>,
   )
