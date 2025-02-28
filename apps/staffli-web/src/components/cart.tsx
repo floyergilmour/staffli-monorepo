@@ -96,9 +96,11 @@ export function Cart() {
                 {prettyCurrency(totalAmount() / 100, items[0].currency)}
               </span>
             </div>
+              <Link to={checkoutRoute.to}>
             <Button className="w-full" onClick={handleCheckout}>
-              <Link to={checkoutRoute.to}>Fortsätt till kassan</Link>
+                Fortsätt till kassan
             </Button>
+              </Link>
           </div>
         )}
       </SheetContent>
