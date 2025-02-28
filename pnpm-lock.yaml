@@ -128,7 +128,7 @@ importers:
         version: 4.7.0
       openai:
         specifier: ^4.85.3
-        version: 4.85.3(zod@3.24.2)
+        version: 4.85.3(ws@8.18.1)(zod@3.24.2)
       zod:
         specifier: ^3.24.1
         version: 3.24.2
@@ -157,12 +157,21 @@ importers:
       '@staffli/commons':
         specifier: workspace:*
         version: link:../../packages/commons
+      drizzle-orm:
+        specifier: ^0.38.4
+        version: 0.38.4(@cloudflare/workers-types@4.20250204.0)(@libsql/client@0.14.0)(react@19.0.0)
+      drizzle-zod:
+        specifier: ^0.6.0
+        version: 0.6.1(drizzle-orm@0.38.4)(zod@3.24.2)
       hono:
         specifier: ^4.7.2
         version: 4.7.2
       openai:
         specifier: ^4.85.3
-        version: 4.85.3(zod@3.24.2)
+        version: 4.85.3(ws@8.18.1)(zod@3.24.2)
+      ws:
+        specifier: ^8.18.1
+        version: 8.18.1
       zod:
         specifier: ^3.24.2
         version: 3.24.2
@@ -170,6 +179,12 @@ importers:
       '@cloudflare/workers-types':
         specifier: ^4.20250109.0
         version: 4.20250204.0
+      '@types/ws':
+        specifier: ^8.5.14
+        version: 8.5.14
+      drizzle-kit:
+        specifier: ^0.30.1
+        version: 0.30.4
       wrangler:
         specifier: ^3.109.2
         version: 3.109.2(@cloudflare/workers-types@4.20250204.0)
@@ -221,6 +236,9 @@ importers:
       framer-motion:
         specifier: ^11.13.1
         version: 11.18.2(react-dom@18.3.1)(react@18.3.1)
+      hono:
+        specifier: ^4.7.2
+        version: 4.7.2
       input-otp:
         specifier: ^1.2.4
         version: 1.4.2(react-dom@18.3.1)(react@18.3.1)
@@ -5392,7 +5410,6 @@ packages:
     resolution: {integrity: sha512-bd/YFLW+URhBzMXurx7lWByOu+xzU9+kb3RboOteXYDfW+tr+JZa99OyNmPINEGB/ahzKrEuc8rcv4gnpJmxTw==}
     dependencies:
       '@types/node': 22.13.4
-    dev: false
 
   /@typescript-eslint/eslint-plugin@8.24.0(@typescript-eslint/parser@8.24.0)(eslint@9.20.1)(typescript@5.7.3):
     resolution: {integrity: sha512-aFcXEJJCI4gUdXgoo/j9udUYIHgF23MFkg09LFz2dzEmU0+1Plk4rQWv/IYKvPHAtlkkGoB3m5e6oUp+JPsNaQ==}
@@ -6811,7 +6828,7 @@ packages:
       drizzle-orm: '>=0.36.0'
       zod: '>=3.0.0'
     dependencies:
-      drizzle-orm: 0.38.4(@types/react@18.3.18)(react@18.3.1)
+      drizzle-orm: 0.38.4(@cloudflare/workers-types@4.20250204.0)(@libsql/client@0.14.0)(react@19.0.0)
       zod: 3.24.2
     dev: false
 
@@ -9838,7 +9855,7 @@ packages:
       wrappy: 1.0.2
     dev: true
 
-  /openai@4.85.3(zod@3.24.2):
+  /openai@4.85.3(ws@8.18.1)(zod@3.24.2):
     resolution: {integrity: sha512-KTMXAK6FPd2IvsPtglMt0J1GyVrjMxCYzu/mVbCPabzzquSJoZlYpHtE0p0ScZPyt11XTc757xSO4j39j5g+Xw==}
     hasBin: true
     peerDependencies:
@@ -9857,6 +9874,7 @@ packages:
       form-data-encoder: 1.7.2
       formdata-node: 4.4.1
       node-fetch: 2.7.0
+      ws: 8.18.1
       zod: 3.24.2
     transitivePeerDependencies:
       - encoding
@@ -12061,6 +12079,19 @@ packages:
         optional: true
       utf-8-validate:
         optional: true
+
+  /ws@8.18.1:
+    resolution: {integrity: sha512-RKW2aJZMXeMxVpnZ6bck+RswznaxmzdULiBr6KY7XkTnW8uvt0iT9H5DkHUChXrc+uurzwa0rVI16n/Xzjdz1w==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+    dev: false
 
   /xml-name-validator@4.0.0:
     resolution: {integrity: sha512-ICP2e+jsHvAj2E2lIHxa5tjXRlKDJo4IdvPvCXbXQGdzSfmSpNVyIKMvoZHjDY9DP0zV17iI85o90vRFXNccRw==}
