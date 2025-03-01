@@ -1,5 +1,5 @@
 import { zValidator } from "@hono/zod-validator"
-import { PreferencesSchema } from "@commons/schemas/preference"
+import { PreferencesSchema } from "@staffli/commons/schemas/preference"
 import { Hono } from "hono"
 import { imageService } from "../services/image-service"
 
