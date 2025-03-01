@@ -14,9 +14,12 @@
     "paths": {
       "@commons/*": [
         "./../../packages/commons/src/*"
+      ],
+      "@db/*": [
+        "./db/*"
       ]
     },
     "jsx": "react-jsx",
     "jsxImportSource": "hono/jsx"
-  },
+  }
 }

@@ -3,6 +3,9 @@ import { z } from "zod"
 const EnvironmentSchema = z.object({
   IS_PRODUCTION: z.boolean(),
   OPENAI_API_KEY: z.string(),
+  STRIPE_PUBLISHABLE_KEY: z.string(),
+  GCP_PROJECT_ID: z.string(),
+  GCP_BUCKET_NAME: z.string(),
 })
 
 export type Environment = z.infer<typeof EnvironmentSchema>

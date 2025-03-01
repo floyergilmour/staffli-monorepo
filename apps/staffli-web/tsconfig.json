@@ -1,7 +1,14 @@
 {
   "compilerOptions": {
+    "strict": true,
     "baseUrl": ".",
     "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@backend/*": [
+        "./../staffli-backend-cloudflare/src/*"
+      ]
     }
   },
   "references": [

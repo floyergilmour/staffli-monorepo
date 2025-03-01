@@ -1,25 +1,29 @@
 import { useMutation, UseMutationResult } from "@tanstack/react-query"
 import { Preferences } from "@staffli/commons/schemas/preference"
 import { AlertCircle } from "lucide-react"
-import { usePreviewStore } from "../..//stores/preview-store"
+import { usePreviewStore } from "../../stores/preview-store"
 import { ImageGenerationResponse } from "@staffli/commons/schemas/image-generation-response"
 import { toast } from "sonner"
+import { hc } from "hono/client"
+import app from "@staffli/staffli-backend-cloudflare/src/index"
 
 async function generatePreviewImages(preferences: Preferences) {
-  const response = await fetch(`${import.meta.env.VITE_BASE_API_URL}/generate-preview`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
+  const client = hc<typeof app>(import.meta.env.VITE_BASE_API_URL)
+  const response = await client.generate_preview.$post(
+    {
+      json: preferences
     },
-    body: JSON.stringify(preferences)
-  })
+    {
+      headers: {
+        "Content-Type": "application/json"
+      }
+    }
+  )
 
   const data = await response.json()
 
   if (!response.ok) {
-    const error = new Error(
-        data.message || data.error || "Failed to generate images"
-      )
+    const error = new Error("Failed to generate images")
     ;(error as any).status = response.status
     ;(error as any).response = { data }
     throw error
@@ -28,9 +32,12 @@ async function generatePreviewImages(preferences: Preferences) {
   return data
 }
 
-
-export default function useGenerateImage(
-): UseMutationResult<ImageGenerationResponse[], Error, Preferences, unknown> {
+export default function useGenerateImage(): UseMutationResult<
+  ImageGenerationResponse[],
+  Error,
+  Preferences,
+  unknown
+> {
   const { setImages } = usePreviewStore()
   return useMutation<ImageGenerationResponse[], Error, Preferences, unknown>({
     mutationFn: generatePreviewImages,

@@ -1,35 +1,39 @@
-import { Hono } from 'hono'
-import generatePreviewRoute from './routes/generate-preview-route'
-import status from './routes/status'
+import { Hono } from "hono"
+import generatePreviewRoute from "./routes/generate-preview-route"
+import status from "./routes/status"
 import { ENV_VARS, Environment } from "./env"
-import { cors } from 'hono/cors'
+import { cors } from "hono/cors"
 
 const MAIN_DOMAIN = "staffli.se"
-const isProduction = (env: Environment) => { return env.IS_PRODUCTION}
+const isProduction = (env: Environment) => {
+  return env.IS_PRODUCTION
+}
 
 const isEligibleDomain = (env: Environment, origin: string) => {
   if (isProduction(env)) {
-    return origin === `https://${MAIN_DOMAIN}` ||
-      origin.endsWith(`.${MAIN_DOMAIN}`)
+    return (
+      origin === `https://${MAIN_DOMAIN}` || origin.endsWith(`.${MAIN_DOMAIN}`)
+    )
   }
   return origin.startsWith("http://localhost:")
 }
 const app = new Hono()
 
-app.use('/*', cors({
-  origin: (origin, c) => {
-    return isEligibleDomain(ENV_VARS(c.env), origin)
-      ? origin
-      : null
-  },
-  credentials: true,
-  exposeHeaders: ['Content-Length', 'X-Requested-With', "Content-Type"],
-  maxAge: 86400,
-  allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowHeaders: ['Content-Type', 'Authorization', 'Accept']
-}))
+  .use(
+    "/*",
+    cors({
+      origin: (origin, c) => {
+        return isEligibleDomain(ENV_VARS(c.env), origin) ? origin : null
+      },
+      credentials: true,
+      exposeHeaders: ["Content-Length", "X-Requested-With", "Content-Type"],
+      maxAge: 86400,
+      allowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+      allowHeaders: ["Content-Type", "Authorization", "Accept"]
+    })
+  )
 
-app.route('/generate-preview', generatePreviewRoute)
-app.route('/status', status)
+  .route("/generate_preview", generatePreviewRoute)
+  .route("/status", status)
 
 export default app

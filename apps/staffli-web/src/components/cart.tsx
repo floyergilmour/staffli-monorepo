@@ -17,6 +17,8 @@ import {
 } from "@staffli/ui/components/card"
 import useCartStore from "../stores/cart-store"
 import { prettyCurrency } from "@staffli/commons/utils/currency"
+import { Link } from "@tanstack/react-router"
+import { Route as checkoutRoute } from "./../routes/checkout"
 
 export function Cart() {
   const { items, removeFromCart, totalQuantity, totalAmount } = useCartStore()
@@ -58,8 +60,9 @@ export function Cart() {
                       <span>
                         <CardTitle>Målarbok</CardTitle>
                         <p>
-                          {item.preferences.theme} -{" "}
-                          {item.preferences.characters}
+                          <p>{item.preferences.recipientName}</p>
+                          <p>{item.preferences.theme}</p>
+                          <p>{item.preferences.characters}</p>
                         </p>
                       </span>
                       <Button
@@ -93,9 +96,11 @@ export function Cart() {
                 {prettyCurrency(totalAmount() / 100, items[0].currency)}
               </span>
             </div>
-            <Button className="w-full" onClick={handleCheckout}>
-              Fortsätt till kassan
-            </Button>
+            <Link to={checkoutRoute.to}>
+              <Button className="w-full" onClick={handleCheckout}>
+                Fortsätt till kassan
+              </Button>
+            </Link>
           </div>
         )}
       </SheetContent>

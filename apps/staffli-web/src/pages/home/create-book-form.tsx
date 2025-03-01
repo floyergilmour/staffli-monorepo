@@ -16,15 +16,16 @@ import useCartStore, { CartItem, CartItemSchema } from "../../stores/cart-store"
 import { toast } from "sonner"
 import useGenerateImage from "./use-generate-image"
 
-const DEFAULT_CART_ITEM: CartItem =  {
+const DEFAULT_CART_ITEM: CartItem = {
   price: 29900,
   currency: "SEK",
   quantity: 1,
   preferences: {
+    recipientName: "",
     theme: "",
     characters: "",
-    style: "simple and fun",  // Default style here
-    number_of_images: Number(import.meta.env.VITE_NUMBER_OF_IMAGES)      // Default number here
+    style: "simple and fun", // Default style here
+    number_of_images: Number(import.meta.env.VITE_NUMBER_OF_IMAGES) // Default number here
   },
   product_name: "Målarbok",
   product_id: "0"
@@ -38,6 +39,7 @@ export default function CreateBookForm() {
       ? {
           ...DEFAULT_CART_ITEM,
           preferences: {
+            recipientName: isTestEnv() ? "Donny" : "",
             theme: isTestEnv() ? "Rymden" : "",
             characters: isTestEnv() ? "Enhörningar" : "",
             style: isTestEnv() ? "simple and fun" : "",
@@ -81,7 +83,10 @@ export default function CreateBookForm() {
     toast.success(
       <div className="prose">
         <h3>Tillagt i varukorgen</h3>
-        <span>{cart.data.quantity} st målarbok om {cart.data.preferences.characters} i {cart.data.preferences.theme} tillagd i varukorgen</span>
+        <span>
+          {cart.data.quantity} st målarbok om {cart.data.preferences.characters}{" "}
+          i {cart.data.preferences.theme} tillagd i varukorgen
+        </span>
       </div>
     )
   }
@@ -93,6 +98,24 @@ export default function CreateBookForm() {
         className="space-y-8 max-w-3xl mx-auto"
       >
         <FormMessage></FormMessage>
+        <FormField
+          control={form.control}
+          name="preferences.recipientName"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Mottagare</FormLabel>
+              <FormControl>
+                <Input
+                  disabled={isPending}
+                  placeholder=""
+                  type="text"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
         <FormField
           control={form.control}
           name="preferences.theme"
@@ -143,8 +166,9 @@ export default function CreateBookForm() {
                       placeholder="1"
                       type="number"
                       onChange={(e) => {
-                        const value = e.target.value === '' ? '' : Number(e.target.value);
-                        field.onChange(value);
+                        const value =
+                          e.target.value === "" ? "" : Number(e.target.value)
+                        field.onChange(value)
                       }}
                       onBlur={field.onBlur}
                       name={field.name}
