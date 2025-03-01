@@ -2,6 +2,7 @@
   "name": "@staffli/staffli-backend-cloudflare",
   "scripts": {
     "dev": "wrangler dev --env local",
+    "build": "tsc --noEmit",
     "deploy": "wrangler deploy --minify --env production"
   },
   "dependencies": {
