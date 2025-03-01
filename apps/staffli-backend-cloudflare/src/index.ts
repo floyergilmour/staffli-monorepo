@@ -16,7 +16,7 @@ const isEligibleDomain = (env: Environment, origin: string) => {
 }
 const app = new Hono()
 
-app.use('/*', cors({
+.use('/*', cors({
   origin: (origin, c) => {
     return isEligibleDomain(ENV_VARS(c.env), origin)
       ? origin
@@ -29,7 +29,7 @@ app.use('/*', cors({
   allowHeaders: ['Content-Type', 'Authorization', 'Accept']
 }))
 
-app.route('/generate_preview', generatePreviewRoute)
-app.route('/status', status)
+.route('/generate_preview', generatePreviewRoute)
+.route('/status', status)
 
 export default app

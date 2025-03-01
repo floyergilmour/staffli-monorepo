@@ -6,7 +6,7 @@ import { ENV_VARS } from "../env"
 
 const app = new Hono()
 
-const rote = app.post("/", zValidator("json", PreferencesSchema), async (c) => {
+.post("/", zValidator("json", PreferencesSchema), async (c) => {
   const envVars = ENV_VARS(c.env)
   const preferences = c.req.valid("json")
 

@@ -2,7 +2,7 @@ import { Hono } from "hono"
 
 const app = new Hono()
 
-app.get("/", (c) => {
+.get("/", (c) => {
   return c.text("ok", 201)
 })
 
