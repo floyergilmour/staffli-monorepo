@@ -15,6 +15,5 @@ const app = new Hono()
 
   return c.json(result, 201)
 })
-export type GeneratePreviewRoute = typeof rote
 
 export default app
