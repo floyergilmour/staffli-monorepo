@@ -29,7 +29,7 @@ app.use('/*', cors({
   allowHeaders: ['Content-Type', 'Authorization', 'Accept']
 }))
 
-app.route('/generate-preview', generatePreviewRoute)
+app.route('/generate_preview', generatePreviewRoute)
 app.route('/status', status)
 
 export default app

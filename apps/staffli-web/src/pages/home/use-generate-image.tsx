@@ -6,7 +6,7 @@ import { ImageGenerationResponse } from "@staffli/commons/schemas/image-generati
 import { toast } from "sonner"
 
 async function generatePreviewImages(preferences: Preferences) {
-  const response = await fetch(`${import.meta.env.VITE_BASE_API_URL}/generate-preview`, {
+  const response = await fetch(`${import.meta.env.VITE_BASE_API_URL}/generate_preview`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
