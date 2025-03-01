@@ -1,6 +1,7 @@
 import {
   Card,
-  CardContent, CardFooter,
+  CardContent,
+  CardFooter,
   CardHeader,
   CardTitle
 } from "@staffli/ui/components/card"
@@ -28,9 +29,9 @@ export default function CartSummary() {
               <h3 className="font-medium">{item.preferences.characters}</h3>
             </div>
             <p className="text-sm text-gray-500">
-                {item.quantity} x{" "}
-                {prettyCurrency(item.price / 100, item.currency)}
-              </p>
+              {item.quantity} x{" "}
+              {prettyCurrency(item.price / 100, item.currency)}
+            </p>
           </div>
         ))}
       </CardContent>

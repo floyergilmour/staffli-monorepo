@@ -1,8 +1,6 @@
 import { create } from "zustand"
 import { ImageGenerationResponse } from "@staffli/commons/schemas/image-generation-response"
 
-
-
 interface ImageStore {
   images: ImageGenerationResponse[]
   setImages: (image: ImageGenerationResponse[]) => void
@@ -23,6 +21,5 @@ export const usePreviewStore = create<ImageStore>((set) => ({
       images: state.images.filter((img) => img.url !== url)
     })),
 
-  clearImages: () =>
-    set({ images: [] })
+  clearImages: () => set({ images: [] })
 }))

@@ -15,7 +15,11 @@ import { Environment } from "../env"
  * @returns {Promise<{ url: string; prompt: string }[]>} A promise that resolves to an array of generated images.
  * @throws {Error} If no images are successfully generated.
  */
-export async function imageService(envVars: Environment, preferences: Preferences, prompt: string) {
+export async function imageService(
+  envVars: Environment,
+  preferences: Preferences,
+  prompt: string
+) {
   const { number_of_images } = preferences
   const finalPrompt = `Create a black and white line art suitable for a coloring book: ${prompt}. The image should have clear lines, be fairly simple, and be appropriate for children to color.`
   const imagePromises = Array(number_of_images)

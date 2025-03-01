@@ -23,9 +23,7 @@ async function generatePreviewImages(preferences: Preferences) {
   const data = await response.json()
 
   if (!response.ok) {
-    const error = new Error(
-        "Failed to generate images"
-      )
+    const error = new Error("Failed to generate images")
     ;(error as any).status = response.status
     ;(error as any).response = { data }
     throw error
@@ -34,9 +32,12 @@ async function generatePreviewImages(preferences: Preferences) {
   return data
 }
 
-
-export default function useGenerateImage(
-): UseMutationResult<ImageGenerationResponse[], Error, Preferences, unknown> {
+export default function useGenerateImage(): UseMutationResult<
+  ImageGenerationResponse[],
+  Error,
+  Preferences,
+  unknown
+> {
   const { setImages } = usePreviewStore()
   return useMutation<ImageGenerationResponse[], Error, Preferences, unknown>({
     mutationFn: generatePreviewImages,

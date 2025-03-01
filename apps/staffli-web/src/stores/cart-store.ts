@@ -1,6 +1,9 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
-import { Preferences, PreferencesSchema } from "@staffli/commons/schemas/preference"
+import {
+  Preferences,
+  PreferencesSchema
+} from "@staffli/commons/schemas/preference"
 import { z } from "zod"
 
 export const CartItemSchema = z.object({

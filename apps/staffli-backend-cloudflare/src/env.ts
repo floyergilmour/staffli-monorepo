@@ -2,7 +2,7 @@ import { z } from "zod"
 
 const EnvironmentSchema = z.object({
   IS_PRODUCTION: z.boolean(),
-  OPENAI_API_KEY: z.string(),
+  OPENAI_API_KEY: z.string()
 })
 
 export type Environment = z.infer<typeof EnvironmentSchema>

@@ -16,7 +16,7 @@ import useCartStore, { CartItem, CartItemSchema } from "../../stores/cart-store"
 import { toast } from "sonner"
 import useGenerateImage from "./use-generate-image"
 
-const DEFAULT_CART_ITEM: CartItem =  {
+const DEFAULT_CART_ITEM: CartItem = {
   price: 29900,
   currency: "SEK",
   quantity: 1,
@@ -24,8 +24,8 @@ const DEFAULT_CART_ITEM: CartItem =  {
     recipientName: "",
     theme: "",
     characters: "",
-    style: "simple and fun",  // Default style here
-    number_of_images: Number(import.meta.env.VITE_NUMBER_OF_IMAGES)      // Default number here
+    style: "simple and fun", // Default style here
+    number_of_images: Number(import.meta.env.VITE_NUMBER_OF_IMAGES) // Default number here
   },
   product_name: "Målarbok",
   product_id: "0"
@@ -83,7 +83,10 @@ export default function CreateBookForm() {
     toast.success(
       <div className="prose">
         <h3>Tillagt i varukorgen</h3>
-        <span>{cart.data.quantity} st målarbok om {cart.data.preferences.characters} i {cart.data.preferences.theme} tillagd i varukorgen</span>
+        <span>
+          {cart.data.quantity} st målarbok om {cart.data.preferences.characters}{" "}
+          i {cart.data.preferences.theme} tillagd i varukorgen
+        </span>
       </div>
     )
   }
@@ -163,8 +166,9 @@ export default function CreateBookForm() {
                       placeholder="1"
                       type="number"
                       onChange={(e) => {
-                        const value = e.target.value === '' ? '' : Number(e.target.value);
-                        field.onChange(value);
+                        const value =
+                          e.target.value === "" ? "" : Number(e.target.value)
+                        field.onChange(value)
                       }}
                       onBlur={field.onBlur}
                       name={field.name}

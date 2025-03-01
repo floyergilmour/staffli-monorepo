@@ -4,8 +4,8 @@ import { orders } from "./orders"
 import { DATETIME_FIELDS } from "../datetime-fields"
 import { relations } from "drizzle-orm"
 import { images } from "./images"
-const randomUUID = () => crypto.randomUUID()
 
+const randomUUID = () => crypto.randomUUID()
 
 const generateRandomId = () => randomUUID().toString()
 

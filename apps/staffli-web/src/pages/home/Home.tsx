@@ -9,7 +9,6 @@ import CreateBookForm from "./create-book-form"
 import { usePreviewStore } from "../../stores/preview-store"
 
 export default function Home() {
-
   const { images } = usePreviewStore()
 
   return (

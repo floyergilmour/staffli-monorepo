@@ -16,23 +16,26 @@ export async function createOrder(
 ): Promise<OrderCreated> {
   try {
     console.log("createOrder with shippingAddress:", shippingAddress)
-    const response = await fetch(`${import.meta.env.VITE_BASE_API_URL}/orders`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        cart_items: cartItems,
-        shipping_address: shippingAddress
-      })
-    })
+    const response = await fetch(
+      `${import.meta.env.VITE_BASE_API_URL}/orders`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          cart_items: cartItems,
+          shipping_address: shippingAddress
+        })
+      }
+    )
 
     const data = await response.json()
 
     if (!response.ok) {
       const error = new Error(
-          data.message || data.error || "Failed to create order"
-        )
+        data.message || data.error || "Failed to create order"
+      )
       ;(error as any).status = response.status
       ;(error as any).response = { data }
       throw error
@@ -48,7 +51,6 @@ export async function createOrder(
     throw error
   }
 }
-
 
 export default function useOrder(
   setPaymentData: (data: {

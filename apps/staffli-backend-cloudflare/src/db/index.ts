@@ -13,10 +13,11 @@ const schema = {
   ...shippingAddressSchema
 }
 
-export const db = (databaseUrl: string) => drizzle({
-  connection: databaseUrl,
-  schema,
-  // This converts column names to snake_case when you don't specify column names in your table definitions
-  casing: "snake_case",
-  ws: ws
-})
+export const db = (databaseUrl: string) =>
+  drizzle({
+    connection: databaseUrl,
+    schema,
+    // This converts column names to snake_case when you don't specify column names in your table definitions
+    casing: "snake_case",
+    ws: ws
+  })

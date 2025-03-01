@@ -1,1 +1,1 @@
-export { default } from "@staffli/ui/postcss.config";
+export { default } from "@staffli/ui/postcss.config"

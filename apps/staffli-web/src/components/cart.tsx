@@ -18,7 +18,7 @@ import {
 import useCartStore from "../stores/cart-store"
 import { prettyCurrency } from "@staffli/commons/utils/currency"
 import { Link } from "@tanstack/react-router"
-import { Route as checkoutRoute } from './../routes/checkout'
+import { Route as checkoutRoute } from "./../routes/checkout"
 
 export function Cart() {
   const { items, removeFromCart, totalQuantity, totalAmount } = useCartStore()
@@ -96,11 +96,11 @@ export function Cart() {
                 {prettyCurrency(totalAmount() / 100, items[0].currency)}
               </span>
             </div>
-              <Link to={checkoutRoute.to}>
-            <Button className="w-full" onClick={handleCheckout}>
+            <Link to={checkoutRoute.to}>
+              <Button className="w-full" onClick={handleCheckout}>
                 Fortsätt till kassan
-            </Button>
-              </Link>
+              </Button>
+            </Link>
           </div>
         )}
       </SheetContent>

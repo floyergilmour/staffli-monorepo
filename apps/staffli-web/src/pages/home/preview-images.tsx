@@ -9,14 +9,12 @@ import {
 import { AspectRatio } from "@staffli/ui/components/aspect-ratio"
 import { ImageGenerationResponse } from "@staffli/commons/schemas/image-generation-response"
 
-export function PreviewImages(props: {images: ImageGenerationResponse[]}) {
+export function PreviewImages(props: { images: ImageGenerationResponse[] }) {
   const { images } = props
   return (
     <Card className="bg-card backdrop-blur mt-6">
       <CardContent className="p-6">
-        <h2 className="text-xl font-bold text-center mb-6">
-          Exempelsidor
-        </h2>
+        <h2 className="text-xl font-bold text-center mb-6">Exempelsidor</h2>
 
         <Carousel className="w-full max-w-xl mx-auto">
           <CarouselContent>
