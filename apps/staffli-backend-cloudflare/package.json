@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@hono/zod-validator": "^0.4.3",
+    "@neondatabase/serverless": "^0.10.4",
     "@staffli/commons": "workspace:*",
     "drizzle-orm": "^0.38.4",
     "drizzle-zod": "^0.6.0",
@@ -21,7 +22,9 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250109.0",
     "@types/ws": "^8.5.14",
-    "drizzle-kit": "^0.30.1",
+    "dotenv": "^16.4.7",
+    "drizzle-kit": "^0.30.4",
+    "postgres": "^3.4.5",
     "wrangler": "^3.109.2"
   }
 }
