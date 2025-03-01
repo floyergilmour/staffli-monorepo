@@ -24,7 +24,7 @@ async function generatePreviewImages(preferences: Preferences) {
 
   if (!response.ok) {
     const error = new Error(
-        data.message || data.error || "Failed to generate images"
+        "Failed to generate images"
       )
     ;(error as any).status = response.status
     ;(error as any).response = { data }

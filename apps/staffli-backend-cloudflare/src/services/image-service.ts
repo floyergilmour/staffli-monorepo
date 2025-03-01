@@ -16,14 +16,14 @@ import { Environment } from "../env"
  * @throws {Error} If no images are successfully generated.
  */
 export async function imageService(envVars: Environment, preferences: Preferences, prompt: string) {
-  const { number_of_images, characters, theme, style } = preferences
+  const { number_of_images } = preferences
   const finalPrompt = `Create a black and white line art suitable for a coloring book: ${prompt}. The image should have clear lines, be fairly simple, and be appropriate for children to color.`
   const imagePromises = Array(number_of_images)
     .fill(null)
     .map(() => generateImage(envVars, finalPrompt))
   const results = await Promise.allSettled(imagePromises)
   const images = results
-    .map((result, index) => {
+    .map((result) => {
       if (result.status === "rejected") {
         return null
       }
