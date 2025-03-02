@@ -1,0 +1,54 @@
+import { Order } from "../db/schema/orders"
+import { OrderLine } from "../db/schema/order_lines"
+import { ShippingAddress } from "../db/schema/shipping_address"
+import { DatabaseClient } from "../db"
+
+/**
+ * Retrieves an order along with its order lines and shipping addresses from the database.
+ *
+ * @param db - The database client instance.
+ * @param orderId - The ID of the order to retrieve.
+ * @returns A promise that resolves to an object containing the order, its order lines, and shipping addresses.
+ * @throws An error if the order, order lines, or shipping addresses are not found.
+ */
+export async function getOrder(db:DatabaseClient, orderId: Order["id"]): Promise<{
+  order: Order
+  orderLines: OrderLine[]
+  shippingAddress: ShippingAddress
+}> {
+  const result = await db.query.orders.findFirst({
+    with: {
+      shippingAddress: true,
+      orderLines: true
+    },
+    where: (order, { eq }) => eq(order.id, orderId)
+  })
+
+  if (!result) {
+    throw new Error(`Order ${orderId} not found`)
+  }
+
+  const shippingAddress = result?.shippingAddress
+  const orderLines = result?.orderLines
+
+  if(!shippingAddress) {
+    throw new Error(`Shipping address for order ${orderId} not found`)
+  }
+  if(!orderLines || orderLines.length === 0) {
+    throw new Error(`Order lines for order ${orderId} not found`)
+  }
+
+  if(shippingAddress.orderId !== orderId) {
+    throw new Error(`Shipping address for order ${orderId} does not match order ID`)
+  }
+
+  if (!orderLines.every(orderLine => orderLine.orderId === orderId)) {
+    throw new Error(`Some order lines do not belong to orderId ${orderId}`);
+  }
+
+  return {
+    order: result,
+    orderLines: orderLines,
+    shippingAddress: shippingAddress
+  }
+}

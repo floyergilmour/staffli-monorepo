@@ -1,8 +1,10 @@
 import { useMutation, UseMutationResult } from "@tanstack/react-query"
 import { NewShippingAddress } from "@staffli/staffli-backend-cloudflare/src/db/schema/shipping_address"
 import { toast } from "sonner"
-import useCartStore, { CartItem } from "../../stores/cart-store.ts"
+import useCartStore from "../../stores/cart-store.ts"
+import { CartItem } from "@staffli/commons/schemas/cart-item"
 import { useNavigate } from "@tanstack/react-router"
+import { hcWithType } from "@staffli/staffli-backend-cloudflare/src/hono-client.ts"
 
 export interface OrderCreated {
   orderId: number
@@ -16,23 +18,24 @@ export async function createOrder(
 ): Promise<OrderCreated> {
   try {
     console.log("createOrder with shippingAddress:", shippingAddress)
-    const response = await fetch(
-      `${import.meta.env.VITE_BASE_API_URL}/orders`,
+
+    const client = hcWithType(import.meta.env.VITE_BASE_API_URL)
+    const response = await client.orders.$post(
       {
-        method: "POST",
+        json: {
+          cartItems: cartItems,
+          shippingAddress: shippingAddress
+        }
+      },
+      {
         headers: {
           "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          cart_items: cartItems,
-          shipping_address: shippingAddress
-        })
+        }
       }
     )
 
-    const data = await response.json()
-
     if (!response.ok) {
+      const data = await response.json()
       const error = new Error(
         data.message || data.error || "Failed to create order"
       )
@@ -41,11 +44,7 @@ export async function createOrder(
       throw error
     }
 
-    return {
-      orderId: data.orderId,
-      clientSecret: data.clientSecret,
-      amount: data.amount
-    }
+    return await response.json()
   } catch (error) {
     console.error("Order creation error:", error)
     throw error

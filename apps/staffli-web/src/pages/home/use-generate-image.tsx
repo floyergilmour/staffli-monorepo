@@ -4,11 +4,10 @@ import { AlertCircle } from "lucide-react"
 import { usePreviewStore } from "../../stores/preview-store"
 import { ImageGenerationResponse } from "@staffli/commons/schemas/image-generation-response"
 import { toast } from "sonner"
-import { hc } from "hono/client"
-import app from "@staffli/staffli-backend-cloudflare/src/index"
+import { hcWithType } from "@staffli/staffli-backend-cloudflare/src/hono-client"
 
 async function generatePreviewImages(preferences: Preferences) {
-  const client = hc<typeof app>(import.meta.env.VITE_BASE_API_URL)
+  const client = hcWithType(import.meta.env.VITE_BASE_API_URL)
   const response = await client.generate_preview.$post(
     {
       json: preferences

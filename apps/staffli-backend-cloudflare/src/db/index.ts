@@ -13,7 +13,7 @@ const schema = {
   ...shippingAddressSchema
 }
 
-export const db = (databaseUrl: string) =>
+export const database = (databaseUrl: string) =>
   drizzle({
     connection: databaseUrl,
     schema,
@@ -21,3 +21,5 @@ export const db = (databaseUrl: string) =>
     casing: "snake_case",
     ws: ws
   })
+
+export type DatabaseClient = ReturnType<typeof database>
