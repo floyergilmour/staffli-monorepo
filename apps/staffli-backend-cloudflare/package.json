@@ -9,6 +9,7 @@
     "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
+    "@google-cloud/storage": "^7.15.2",
     "@hono/zod-validator": "^0.4.3",
     "@neondatabase/serverless": "^0.10.4",
     "@staffli/commons": "workspace:*",
