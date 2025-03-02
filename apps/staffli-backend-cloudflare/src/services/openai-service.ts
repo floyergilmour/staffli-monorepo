@@ -25,6 +25,8 @@ function createOpenAIClient(apiKey: string) {
   })
 }
 
+export type OpenAiClient = ReturnType<typeof createOpenAIClient>
+
 /**
  * Generates an image based on the provided prompt using the OpenAI API.
  * Logs the process and handles errors with detailed messages.

@@ -21,3 +21,5 @@ export const database = (databaseUrl: string) =>
     casing: "snake_case",
     ws: ws
   })
+
+export type DatabaseClient = ReturnType<typeof database>
