@@ -13,6 +13,7 @@
     "@hono/zod-validator": "^0.4.3",
     "@neondatabase/serverless": "^0.10.4",
     "@staffli/commons": "workspace:*",
+    "@trigger.dev/sdk": "^3.3.16",
     "drizzle-orm": "^0.38.4",
     "drizzle-zod": "^0.6.0",
     "hono": "^4.7.2",

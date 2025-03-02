@@ -1,0 +1,98 @@
+import { task } from "@trigger.dev/sdk/v3"
+import { eq } from "drizzle-orm"
+
+import { createPrintOrderTask } from "./create-print-order-task"
+import { order_lines } from "../db/schema/order_lines"
+import { DatabaseClient } from "../db"
+import { generateCoverPDF, generatePageblockPDF } from "../utils/pdfUtils"
+import { BucketService } from "../services/bucketService"
+
+/**
+ * Generate one PDF for all images in an order line by iterating over all order lines for an orderId.
+ * The PDF is saved to the bucket and the URL is saved to the order line table.
+ * @param payload - The order id to generate PDFs for
+ */
+export const generatePdfTask = task({
+  id: "generate-pdfs",
+  retry: {
+    maxAttempts: 3,
+    factor: 1.8,
+    minTimeoutInMs: 15_000,
+    maxTimeoutInMs: 30_000,
+    randomize: true
+  },
+  run: async (payload: { bucketService: BucketService, db: DatabaseClient, orderId: number }) => {
+    const db= payload.db
+    const bucketService = payload.bucketService
+
+    const result = await db.query.order_lines.findMany({
+      with: {
+        images: {
+          where: (im, { eq }) => eq(im.type, "internal")
+        }
+      },
+      where: (ol, { eq }) => eq(ol.orderId, payload.orderId)
+    })
+
+    for (const orderLine of result) {
+      const orderLineId = orderLine.id
+      const generatedImages = orderLine.images
+
+      if (orderLine.numberOfImages < generatedImages.length) {
+        throw new Error(
+          `Not all images are generated. ${orderLine.numberOfImages} out of ${generatedImages.length} for orderLineId ${orderLine.id} and orderId ${orderLine.orderId}`
+        )
+      }
+
+      const pageBlockPdf = await generatePageblockPDF(
+        `${bucketService.bucketBasePath}/templates/textbook_s200_s_bw_book.pdf`,
+        generatedImages.map((image) => image.storageUrl)
+      )
+      const orderDir = `orderId/${payload.orderId}/orderLineId/${orderLineId}`
+      const pdfDir = `${orderDir}/pdf`
+      const blockPdfUrl = await bucketService.saveToBucket(pageBlockPdf, `${pdfDir}/content.pdf`, "application/pdf")
+
+      await db
+        .update(order_lines)
+        .set({
+          blockPdfUrl: blockPdfUrl
+        })
+        .where(eq(order_lines.id, orderLineId))
+
+      const coverPdf = await generateCoverPDF(
+        `${bucketService.bucketBasePath}/templates/textbook_pb_s200_s_bw_cover.pdf`,
+        `${bucketService.bucketBasePath}/orderId/${payload.orderId}/orderLineId/${orderLineId}/covers/front_cover`,
+        `${bucketService.bucketBasePath}/orderId/${payload.orderId}/orderLineId/${orderLineId}/covers/back_cover`,
+        `${bucketService.bucketBasePath}/templates`,
+        orderLine.recipientName!,
+      )
+
+      const pdf_path = `orderId/${payload.orderId}/orderLineId/${orderLineId}/pdf/cover.pdf`
+      const pdf_cover_url = await bucketService.saveToBucket(coverPdf, pdf_path, "application/pdf")
+
+      await db
+        .update(order_lines)
+        .set({
+          coverPdfUrl: pdf_cover_url
+        })
+        .where(eq(order_lines.orderId, payload.orderId))
+
+    }
+
+    console.log("PDFs generated. Triggering print order task.")
+
+    createPrintOrderTask.trigger(
+      {
+        db: db,
+        orderId: payload.orderId
+      },
+      {
+        ttl: "5min",
+        queue: {
+          name: "create-print-order",
+          concurrencyLimit: 1
+        }
+      }
+    )
+  }
+})
