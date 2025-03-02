@@ -13,7 +13,7 @@ const schema = {
   ...shippingAddressSchema
 }
 
-export const db = (databaseUrl: string) =>
+export const database = (databaseUrl: string) =>
   drizzle({
     connection: databaseUrl,
     schema,
