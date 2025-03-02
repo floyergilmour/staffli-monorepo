@@ -11,7 +11,7 @@ import {
   CardTitle
 } from "@staffli/ui/components/card"
 
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY, {
+const stripePromise = loadStripe(String(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY), {
   locale: "sv"
 })
 
