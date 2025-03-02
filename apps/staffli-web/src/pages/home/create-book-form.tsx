@@ -12,9 +12,10 @@ import { Input } from "@staffli/ui/components/input"
 import { Button } from "@staffli/ui/components/button"
 import { ShoppingBag, Wand2 } from "lucide-react"
 import { isTestEnv } from "../../lib/utils"
-import useCartStore, { CartItem, CartItemSchema } from "../../stores/cart-store"
+import useCartStore from "../../stores/cart-store"
 import { toast } from "sonner"
 import useGenerateImage from "./use-generate-image"
+import { CartItem, CartItemSchema } from "@staffli/commons/schemas/cart-item"
 
 const DEFAULT_CART_ITEM: CartItem = {
   price: 29900,

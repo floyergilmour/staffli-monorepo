@@ -1,7 +1,8 @@
 import { useMutation, UseMutationResult } from "@tanstack/react-query"
 import { NewShippingAddress } from "@staffli/staffli-backend-cloudflare/src/db/schema/shipping_address"
 import { toast } from "sonner"
-import useCartStore, { CartItem } from "../../stores/cart-store.ts"
+import useCartStore from "../../stores/cart-store.ts"
+import { CartItem } from "@staffli/commons/schemas/cart-item"
 import { useNavigate } from "@tanstack/react-router"
 
 export interface OrderCreated {

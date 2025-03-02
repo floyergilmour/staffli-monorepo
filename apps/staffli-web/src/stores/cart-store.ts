@@ -2,20 +2,8 @@ import { create } from "zustand"
 import { persist } from "zustand/middleware"
 import {
   Preferences,
-  PreferencesSchema
 } from "@staffli/commons/schemas/preference"
-import { z } from "zod"
-
-export const CartItemSchema = z.object({
-  price: z.number(),
-  currency: z.string(),
-  quantity: z.number(),
-  preferences: PreferencesSchema,
-  product_name: z.string(),
-  product_id: z.string()
-})
-
-export type CartItem = z.infer<typeof CartItemSchema>
+import { CartItem } from "@staffli/commons/schemas/cart-item"
 
 interface CartStore {
   // State
