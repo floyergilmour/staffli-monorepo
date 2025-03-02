@@ -6,6 +6,11 @@ const EnvironmentSchema = z.object({
   STRIPE_PUBLISHABLE_KEY: z.string(),
   GCP_PROJECT_ID: z.string(),
   GCP_BUCKET_NAME: z.string(),
+
+  // secrets
+  STRIPE_SECRET_KEY: z.string(),
+  DATABASE_URL: z.string(),
+  GCP_KEY_FILENAME: z.string()
 })
 
 export type Environment = z.infer<typeof EnvironmentSchema>
