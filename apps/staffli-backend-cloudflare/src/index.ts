@@ -1,5 +1,6 @@
 import { Hono } from "hono"
 import generatePreviewRoute from "./routes/generate-preview-route"
+import orders from "./routes/orders"
 import status from "./routes/status"
 import { ENV_VARS, Environment } from "./env"
 import { cors } from "hono/cors"
@@ -34,6 +35,7 @@ const app = new Hono()
   )
 
   .route("/generate_preview", generatePreviewRoute)
+  .route("/orders", orders)
   .route("/status", status)
 
 export default app

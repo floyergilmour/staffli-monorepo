@@ -5,7 +5,7 @@ import {
 } from "@staffli/commons/schemas/preference"
 import { CartItem } from "@staffli/commons/schemas/cart-item"
 
-interface CartStore {
+export interface CartStore {
   // State
   items: CartItem[]
   quantity: number
