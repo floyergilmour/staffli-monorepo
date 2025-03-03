@@ -2,7 +2,7 @@ import type { Config } from "drizzle-kit"
 import { defineConfig } from "drizzle-kit"
 import { config } from "dotenv"
 
-config({ path: ".dev.vars" })
+config({ path: ".dev.vars.local" })
 
 if (!process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL, ensure the database is provisioned")
