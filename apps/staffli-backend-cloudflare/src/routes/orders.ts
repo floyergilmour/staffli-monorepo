@@ -83,7 +83,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
             })
             .returning()
 
-          await coverImageTask.trigger(
+          coverImageTask.trigger(
             {
               env: c.env,
               preferences: item?.preferences,
