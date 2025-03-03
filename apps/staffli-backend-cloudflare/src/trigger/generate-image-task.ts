@@ -2,9 +2,10 @@ import { logger, task } from "@trigger.dev/sdk/v3"
 import { Preferences, PreferencesSchema } from "@staffli/commons/schemas/preference"
 import { generateImage } from "../services/openai-service"
 import { images } from "../db/schema/images"
-import { DatabaseClient } from "../db"
+import { database } from "../db"
 import { Environment } from "../env"
 import { BucketService } from "../services/bucketService"
+import { GCPStorageClient } from "../clients/google-cloud-storage"
 
 function getCombinations(input: string): string[] {
   const elements = input.split(",").map((s) => s.trim())
@@ -39,8 +40,6 @@ export const generateImageTask = task({
   },
   run: async (
     payload: {
-      bucketService: BucketService
-      db: DatabaseClient
       env: Environment
       preferences: Preferences
       orderId: number
@@ -49,11 +48,16 @@ export const generateImageTask = task({
     },
     { ctx }
   ) => {
-    const db= payload.db
     const preferences = PreferencesSchema.safeParse(payload.preferences)
     const orderId = payload.orderId
     const env = payload.env
-    const bucketService = payload.bucketService
+    const db = database(env.DATABASE_URL)
+    const bucketClient = new GCPStorageClient({
+      keyFilename: env.GCP_KEY_FILENAME,
+      projectId: env.GCP_PROJECT_ID,
+      bucketName: env.GCP_BUCKET_NAME
+    })
+    const bucketService = new BucketService(bucketClient)
 
     logger.log("Starting image generation v2 with preferences", payload)
 

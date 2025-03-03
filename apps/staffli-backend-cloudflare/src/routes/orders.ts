@@ -113,8 +113,6 @@ const app = new Hono<{ Bindings: Environment }>().post(
             .forEach((_, index) => {
               generateImageTask.trigger(
                 {
-                  bucketService: bucketService,
-                  db: db,
                   env: c.env,
                   preferences: item?.preferences,
                   orderId: order.id,
