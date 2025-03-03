@@ -93,7 +93,6 @@ const app = new Hono<{ Bindings: Environment }>().post(
 
           await coverImageTask.trigger(
             {
-              bucketService: bucketService,
               env: c.env,
               preferences: item?.preferences,
               orderId: order.id,

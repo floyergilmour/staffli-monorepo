@@ -9,6 +9,7 @@ import { generateImage } from "../services/openai-service"
 import { Environment } from "../env"
 import { database } from "../db"
 import { BucketService } from "../services/bucketService"
+import { GCPStorageClient } from "../clients/google-cloud-storage"
 
 export const coverImageTask = task({
   id: "cover-image",
@@ -21,7 +22,6 @@ export const coverImageTask = task({
   },
   run: async (
     payload: {
-      bucketService: BucketService
       env: Environment
       preferences: Preferences
       orderId: number
@@ -32,7 +32,12 @@ export const coverImageTask = task({
     const preferences = PreferencesSchema.safeParse(payload.preferences)
     const orderId = payload.orderId
     const env = payload.env
-    const bucketService = payload.bucketService
+    const bucketClient = new GCPStorageClient({
+      keyFilename: env.GCP_KEY_FILENAME,
+      projectId: env.GCP_PROJECT_ID,
+      bucketName: env.GCP_BUCKET_NAME
+    })
+    const bucketService = new BucketService(bucketClient)
 
     logger.log("Starting image generation v2 with preferences", payload)
 
