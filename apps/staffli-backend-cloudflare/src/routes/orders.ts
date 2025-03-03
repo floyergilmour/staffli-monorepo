@@ -17,8 +17,7 @@ import { generateImageTask } from "../trigger/generate-image-task"
 import { generatePdfTask } from "../trigger/generate-pdfs-task"
 import { createPaymentService } from "../services/stripe"
 import { stripeClient } from "../clients/stripe-client"
-import { BucketService } from "../services/bucketService"
-import { GCPStorageClient } from "../clients/google-cloud-storage"
+import { configure } from "@trigger.dev/sdk/v3";
 
 const FIFTEEN_SECONDS: number = 1 * 1000 * 15
 
@@ -38,15 +37,13 @@ const app = new Hono<{ Bindings: Environment }>().post(
   async (c) => {
     const { cartItems, shippingAddress } = c.req.valid("json")
 
+    configure({
+      accessToken: c.env.TRIGGER_SECRET_KEY,
+    });
+
     const stripe = stripeClient(c.env.STRIPE_SECRET_KEY)
     const paymentService = createPaymentService(stripe)
     const db = database(c.env.DATABASE_URL)
-    const bucketClient = new GCPStorageClient({
-      keyFilename: c.env.GCP_KEY_FILENAME,
-      projectId: c.env.GCP_PROJECT_ID,
-      bucketName: c.env.GCP_BUCKET_NAME
-    })
-    const bucketService = new BucketService(bucketClient)
 
     try {
       const amount: number = cartItems.reduce(
@@ -86,9 +83,8 @@ const app = new Hono<{ Bindings: Environment }>().post(
             })
             .returning()
 
-          coverImageTask.trigger(
+          await coverImageTask.trigger(
             {
-              bucketService: bucketService,
               env: c.env,
               preferences: item?.preferences,
               orderId: order.id,
@@ -109,8 +105,6 @@ const app = new Hono<{ Bindings: Environment }>().post(
             .forEach((_, index) => {
               generateImageTask.trigger(
                 {
-                  bucketService: bucketService,
-                  db: db,
                   env: c.env,
                   preferences: item?.preferences,
                   orderId: order.id,
@@ -129,7 +123,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
             })
         }
         generatePdfTask.trigger(
-          {bucketService: bucketService, db: db, orderId: order.id },
+          {env: c.env, orderId: order.id },
           {
             ttl: "2h",
             queue: {

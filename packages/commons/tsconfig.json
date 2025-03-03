@@ -6,7 +6,10 @@
       "@commons/*": [
         "./src/*"
       ]
-    }
+    },
+  "target": "es2022",
+  "verbatimModuleSyntax": true,
+  "strict": true,
   },
   "include": [
     "src"
@@ -17,14 +20,11 @@
   /* Base Options: */
   "esModuleInterop": true,
   "skipLibCheck": true,
-  "target": "es2022",
   "allowJs": true,
   "resolveJsonModule": true,
   "moduleDetection": "force",
   "isolatedModules": true,
-  "verbatimModuleSyntax": true,
   /* Strictness */
-  "strict": true,
   "noUncheckedIndexedAccess": true,
   "noImplicitOverride": true,
   /* if NOT transpiling with TypeScript */
