@@ -8,7 +8,7 @@ import {
   ShippingLevel
 } from "@staffli/commons/schemas/cloud-printer"
 import { getMD5 } from "../utils/cryptoUtils"
-import { database, DatabaseClient } from "../db"
+import { database } from "../db"
 import { Environment } from "../env"
 
 export const createPrintOrderTask = task({

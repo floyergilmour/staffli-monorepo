@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm"
 
 import { createPrintOrderTask } from "./create-print-order-task"
 import { order_lines } from "../db/schema/order_lines"
-import { database, DatabaseClient } from "../db"
+import { database } from "../db"
 import { generateCoverPDF, generatePageblockPDF } from "../utils/pdfUtils"
 import { BucketService } from "../services/bucketService"
 import { GCPStorageClient } from "../clients/google-cloud-storage"
