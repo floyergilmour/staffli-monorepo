@@ -19,6 +19,7 @@ import { createPaymentService } from "../services/stripe"
 import { stripeClient } from "../clients/stripe-client"
 import { BucketService } from "../services/bucketService"
 import { GCPStorageClient } from "../clients/google-cloud-storage"
+import { configure } from "@trigger.dev/sdk/v3";
 
 const FIFTEEN_SECONDS: number = 1 * 1000 * 15
 
@@ -37,6 +38,10 @@ const app = new Hono<{ Bindings: Environment }>().post(
   ),
   async (c) => {
     const { cartItems, shippingAddress } = c.req.valid("json")
+
+    configure({
+      accessToken: c.env.TRIGGER_SECRET_KEY,
+    });
 
     const stripe = stripeClient(c.env.STRIPE_SECRET_KEY)
     const paymentService = createPaymentService(stripe)
@@ -86,7 +91,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
             })
             .returning()
 
-          coverImageTask.trigger(
+          await coverImageTask.trigger(
             {
               bucketService: bucketService,
               env: c.env,
