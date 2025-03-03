@@ -3,9 +3,11 @@ import { eq } from "drizzle-orm"
 
 import { createPrintOrderTask } from "./create-print-order-task"
 import { order_lines } from "../db/schema/order_lines"
-import { DatabaseClient } from "../db"
+import { database, DatabaseClient } from "../db"
 import { generateCoverPDF, generatePageblockPDF } from "../utils/pdfUtils"
 import { BucketService } from "../services/bucketService"
+import { GCPStorageClient } from "../clients/google-cloud-storage"
+import { Environment } from "../env"
 
 /**
  * Generate one PDF for all images in an order line by iterating over all order lines for an orderId.
@@ -21,10 +23,15 @@ export const generatePdfTask = task({
     maxTimeoutInMs: 30_000,
     randomize: true
   },
-  run: async (payload: { bucketService: BucketService, db: DatabaseClient, orderId: number }) => {
-    const db= payload.db
-    const bucketService = payload.bucketService
-
+  run: async (payload: { env: Environment, orderId: number }) => {
+    const env = payload.env
+    const db = database(env.DATABASE_URL)
+    const bucketClient = new GCPStorageClient({
+      keyFilename: env.GCP_KEY_FILENAME,
+      projectId: env.GCP_PROJECT_ID,
+      bucketName: env.GCP_BUCKET_NAME
+    })
+    const bucketService = new BucketService(bucketClient)
     const result = await db.query.order_lines.findMany({
       with: {
         images: {
@@ -83,7 +90,7 @@ export const generatePdfTask = task({
 
     createPrintOrderTask.trigger(
       {
-        db: db,
+        env: env,
         orderId: payload.orderId
       },
       {

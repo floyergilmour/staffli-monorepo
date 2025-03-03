@@ -8,13 +8,15 @@ import {
   ShippingLevel
 } from "@staffli/commons/schemas/cloud-printer"
 import { getMD5 } from "../utils/cryptoUtils"
-import { DatabaseClient } from "../db"
+import { database, DatabaseClient } from "../db"
+import { Environment } from "../env"
 
 export const createPrintOrderTask = task({
   id: "create-print-order",
-  run: async (payload: { db: DatabaseClient, orderId: number }) => {
+  run: async (payload: { env: Environment, orderId: number }) => {
     const orderId = payload.orderId
-    const db = payload.db
+    const env = payload.env
+    const db = database( env.DATABASE_URL)
 
     const { order, orderLines, shippingAddress } = await getOrder(db, orderId)
 

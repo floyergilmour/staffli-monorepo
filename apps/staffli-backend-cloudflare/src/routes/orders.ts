@@ -131,7 +131,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
             })
         }
         generatePdfTask.trigger(
-          {bucketService: bucketService, db: db, orderId: order.id },
+          {env: c.env, orderId: order.id },
           {
             ttl: "2h",
             queue: {
