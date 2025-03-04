@@ -12,8 +12,11 @@ import { ArrowLeft } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@staffli/ui/components/button"
 import { useNavigate } from "@tanstack/react-router"
+import { useRouter } from "@tanstack/react-router"
+import { Order } from "@staffli/staffli-backend-cloudflare/src/db/schema/orders.ts"
 
 const StripeComponents = React.lazy(() => import("./stripe-components"))
+
 
 export default function Checkout() {
   const navigate = useNavigate()
@@ -23,6 +26,18 @@ export default function Checkout() {
     orderId?: number
     amount?: number
   }>({})
+  const router = useRouter()
+
+  function getUrl(orderId: Order["id"]){
+    return router.buildLocation({
+      to: "/confirmation",
+      search: {
+        status: "success",
+        orderId: orderId
+      }
+    }).href
+
+  }
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="sm:flex gap-3 space-y-3">
@@ -65,9 +80,11 @@ export default function Checkout() {
                       <span>{error.message}</span>
                     </div>
                   )
+                  if(paymentData.orderId){
                   navigate({
-                    to: `/confirmation?status=failure&order_id=${paymentData.orderId}`
+                    to: getUrl(paymentData.orderId)
                   })
+                  }
                 }}
               />
             </React.Suspense>

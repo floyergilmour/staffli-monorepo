@@ -2,6 +2,7 @@ import { PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js"
 import { AlertCircle } from "lucide-react"
 import { useState } from "react"
 import { Button } from "@staffli/ui/components/button"
+import { useRouter } from "@tanstack/react-router"
 
 export default function CheckoutForm({
   orderId,
@@ -16,7 +17,7 @@ export default function CheckoutForm({
   const [isLoading, setIsLoading] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string>()
   const [paymentStatus, setPaymentStatus] = useState<string>()
-
+  const router = useRouter()
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
@@ -33,10 +34,18 @@ export default function CheckoutForm({
         throw submitError
       }
 
+      const returnUrl = router.buildLocation({
+        to: "/confirmation",
+        search: {
+          status: "success",
+          orderId: orderId
+        }
+      }).href
+
       const { error } = await stripe.confirmPayment({
         elements,
         confirmParams: {
-          return_url: `${window.location.origin}/confirmation?status=success&order_id=${orderId}`
+          return_url: `${window.location.origin}/${returnUrl}`
         }
       })
 
