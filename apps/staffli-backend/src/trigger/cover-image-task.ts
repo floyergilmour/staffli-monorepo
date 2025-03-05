@@ -10,6 +10,7 @@ import { Environment } from "../env"
 import { database } from "../db"
 import { BucketService } from "../services/bucketService"
 import { GCPStorageClient } from "../clients/google-cloud-storage"
+import { Order } from "../db/schema/orders"
 
 export const coverImageTask = task({
   id: "cover-image",
@@ -24,7 +25,7 @@ export const coverImageTask = task({
     payload: {
       env: Environment
       preferences: Preferences
-      orderId: number
+      orderId: Order["id"]
       orderLineId: string
     },
     { ctx }

@@ -17,11 +17,12 @@ import {
 import useOrder from "./use-order.tsx"
 import { Input } from "@staffli/ui/components/input"
 import { isTestEnv } from "../../lib/utils.ts"
+import { Order } from "@staffli/staffli-backend/src/db/schema/orders"
 
 interface Props {
   setPaymentData: (data: {
     clientSecret: string
-    orderId: number
+    orderId: Order["id"]
     amount: number
   }) => void
 }

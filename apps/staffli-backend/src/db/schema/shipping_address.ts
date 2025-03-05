@@ -1,4 +1,4 @@
-import { pgTable, serial, text, uuid as uuidType } from "drizzle-orm/pg-core"
+import { pgTable, text } from "drizzle-orm/pg-core"
 
 import { createInsertSchema, createSelectSchema } from "drizzle-zod"
 import { orders } from "./orders"
@@ -7,10 +7,11 @@ import { z } from "zod"
 import { relations } from "drizzle-orm"
 
 export const shipping_addresses = pgTable("shipping_addresses", {
-  id: uuidType("id")
-    .$defaultFn(() => crypto.randomUUID())
+  id: text("id")
+    .$defaultFn(() => crypto.randomUUID().toString())
     .primaryKey(),
-  orderId: serial("order_id")
+  orderId: text("order_id")
+    .$defaultFn(() => crypto.randomUUID().toString())
     .notNull()
     .references(() => orders.id),
   first_name: text("first_name").notNull(),

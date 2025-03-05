@@ -8,6 +8,13 @@
       "when": 1740820661258,
       "tag": "0000_adorable_weapon_omega",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1741199023623,
+      "tag": "0001_magenta_rocket_raccoon",
+      "breakpoints": true
     }
   ]
 }

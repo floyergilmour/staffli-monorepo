@@ -1,4 +1,4 @@
-import { integer, pgTable, serial, text } from "drizzle-orm/pg-core"
+import { integer, pgTable, text } from "drizzle-orm/pg-core"
 import { createInsertSchema, createSelectSchema } from "drizzle-zod"
 import { DATETIME_FIELDS } from "../datetime-fields"
 import { relations } from "drizzle-orm"
@@ -7,7 +7,9 @@ import { order_lines } from "./order_lines"
 import { shipping_addresses } from "./shipping_address"
 
 export const orders = pgTable("orders", {
-  id: serial("id").primaryKey(),
+  id: text("id")
+    .$defaultFn(() => crypto.randomUUID().toString())
+    .primaryKey(),
   customerEmail: text("customer_email").notNull(),
   customerName: text("customer_name").notNull(),
   orderStatus: text("order_status").notNull().default("pending"),
