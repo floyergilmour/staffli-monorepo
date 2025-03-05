@@ -13,7 +13,7 @@ import { toast } from "sonner"
 import { Button } from "@staffli/ui/components/button"
 import { useNavigate } from "@tanstack/react-router"
 import { useRouter } from "@tanstack/react-router"
-import { Order } from "@staffli/staffli-backend-cloudflare/src/db/schema/orders.ts"
+import { Order } from "@staffli/staffli-backend/src/db/schema/orders.ts"
 
 const StripeComponents = React.lazy(() => import("./stripe-components"))
 

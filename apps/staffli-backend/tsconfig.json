@@ -2,24 +2,24 @@
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",
-    "jsx": "react",
-    "moduleResolution": "node",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "lib": [
+      "ESNext"
+    ],
+    "types": [
+      "@cloudflare/workers-types/2023-07-01"
+    ],
     "paths": {
-      "@/api/*": [
-        "./src/*"
-      ],
-      "@/staffli-web/*": [
-        "./../staffli-web/src/*"
-      ],
-      "@/staffli/commons/*": [
-        "./../../packages/commons/src/*"
-      ],
       "@commons/*": [
         "./../../packages/commons/src/*"
+      ],
+      "@db/*": [
+        "./db/*"
       ]
     },
-    "strict": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true
+    "jsx": "react-jsx",
+    "jsxImportSource": "hono/jsx"
   }
 }

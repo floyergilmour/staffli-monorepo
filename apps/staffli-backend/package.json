@@ -1,25 +1,35 @@
 {
   "name": "@staffli/staffli-backend",
-  "type": "module",
-  "version": "1.0.0",
-  "private": true,
   "scripts": {
-    "start": "vercel dev",
-    "deploy": "vercel",
-    "lint": "eslint ."
+    "dev": "wrangler dev --env local",
+    "build": "tsc --noEmit",
+    "deploy": "wrangler deploy --minify --env production",
+    "db:push": "drizzle-kit push",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
+    "@google-cloud/storage": "^7.15.2",
     "@hono/zod-validator": "^0.4.3",
+    "@neondatabase/serverless": "^0.10.4",
+    "@pdf-lib/fontkit": "^1.1.1",
     "@staffli/commons": "workspace:*",
-    "hono": "^4.6.20",
+    "@trigger.dev/sdk": "^3.3.16",
+    "drizzle-orm": "^0.38.4",
+    "drizzle-zod": "^0.6.1",
+    "hono": "^4.7.2",
     "openai": "^4.85.3",
-    "zod": "^3.24.1"
+    "pdf-lib": "^1.17.1",
+    "stripe": "^17.7.0",
+    "ws": "^8.18.1",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@types/node": "^20.10.6",
+    "@cloudflare/workers-types": "^4.20250109.0",
+    "@types/ws": "^8.5.14",
     "dotenv": "^16.4.7",
-    "eslint-plugin-drizzle": "^0.2.3",
-    "eslint-plugin-format": "^0.1.3",
-    "vercel": "32.0.1"
+    "drizzle-kit": "^0.27.2",
+    "postgres": "^3.4.5",
+    "wrangler": "^3.109.2"
   }
 }

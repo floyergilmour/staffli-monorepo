@@ -4,7 +4,7 @@ import { AlertCircle } from "lucide-react"
 import { usePreviewStore } from "../../stores/preview-store"
 import { ImageGenerationResponse } from "@staffli/commons/schemas/image-generation-response"
 import { toast } from "sonner"
-import { hcWithType } from "@staffli/staffli-backend-cloudflare/src/hono-client"
+import { hcWithType } from "@staffli/staffli-backend/src/hono-client"
 
 async function generatePreviewImages(preferences: Preferences) {
   const client = hcWithType(import.meta.env.VITE_BASE_API_URL)

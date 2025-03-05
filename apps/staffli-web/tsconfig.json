@@ -6,8 +6,8 @@
       "@/*": [
         "./src/*"
       ],
-      "@staffli/staffli-backend-cloudflare/*": [
-        "./../../staffli-backend-cloudflare/src/*"
+      "@staffli/staffli-backend/*": [
+        "./../../staffli-backend/src/*"
       ]
     }
   },

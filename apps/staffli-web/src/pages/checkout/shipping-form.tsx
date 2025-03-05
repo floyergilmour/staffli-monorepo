@@ -13,7 +13,7 @@ import { Loader2 } from "lucide-react"
 import {
   NewShippingAddress,
   selectShippingAddressSchema
-} from "@staffli/staffli-backend-cloudflare/src/db/schema/shipping_address"
+} from "@staffli/staffli-backend/src/db/schema/shipping_address"
 import useOrder from "./use-order.tsx"
 import { Input } from "@staffli/ui/components/input"
 import { isTestEnv } from "../../lib/utils.ts"

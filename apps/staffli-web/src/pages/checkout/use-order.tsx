@@ -1,10 +1,10 @@
 import { useMutation, UseMutationResult } from "@tanstack/react-query"
-import { NewShippingAddress } from "@staffli/staffli-backend-cloudflare/src/db/schema/shipping_address"
+import { NewShippingAddress } from "@staffli/staffli-backend/src/db/schema/shipping_address"
 import { toast } from "sonner"
 import useCartStore from "../../stores/cart-store.ts"
 import { CartItem } from "@staffli/commons/schemas/cart-item"
 import { useNavigate } from "@tanstack/react-router"
-import { hcWithType } from "@staffli/staffli-backend-cloudflare/src/hono-client.ts"
+import { hcWithType } from "@staffli/staffli-backend/src/hono-client.ts"
 
 export interface OrderCreated {
   orderId: number
