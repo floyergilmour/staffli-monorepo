@@ -21,7 +21,7 @@ export const createPrintOrderTask = task({
 
     const { order, orderLines, shippingAddress } = await getOrder(db, orderId)
 
-    if (!order.stripePaymentId) {
+    if (!order.paymentId) {
       throw new Error(
         `Order with id ${orderId} is not paid (missing Stripe payment ID). Aborting print order creation.`
       )

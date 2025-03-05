@@ -14,7 +14,7 @@ export const orders = pgTable("orders", {
   customerName: text("customer_name").notNull(),
   orderStatus: text("order_status").notNull().default("pending"),
   totalAmount: integer("total_amount").notNull(),
-  stripePaymentId: text("stripe_payment_id"),
+  paymentId: text(),
   paymentIntentId: text(),
   cloudprinterOrderId: text("cloudprinter_order_id"),
   ...DATETIME_FIELDS
