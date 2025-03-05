@@ -10,17 +10,18 @@ import {
 import { getMD5 } from "../utils/cryptoUtils"
 import { database } from "../db"
 import { Environment } from "../env"
+import { Order } from "../db/schema/orders"
 
 export const createPrintOrderTask = task({
   id: "create-print-order",
-  run: async (payload: { env: Environment, orderId: number }) => {
+  run: async (payload: { env: Environment, orderId: Order["id"] }) => {
     const orderId = payload.orderId
     const env = payload.env
     const db = database( env.DATABASE_URL)
 
     const { order, orderLines, shippingAddress } = await getOrder(db, orderId)
 
-    if (!order.stripePaymentId) {
+    if (!order.paymentId) {
       throw new Error(
         `Order with id ${orderId} is not paid (missing Stripe payment ID). Aborting print order creation.`
       )

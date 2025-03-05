@@ -10,6 +10,7 @@ import {
   CardHeader,
   CardTitle
 } from "@staffli/ui/components/card"
+import { Order } from "@staffli/staffli-backend/src/db/schema/orders"
 
 const stripePromise = loadStripe(String(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY), {
   locale: "sv"
@@ -23,7 +24,7 @@ export default function StripeComponents({
   onError
 }: {
   clientSecret: string
-  orderId: number
+  orderId: Order["id"]
   amount: number
   currency: string
   onError: (error: Error) => void

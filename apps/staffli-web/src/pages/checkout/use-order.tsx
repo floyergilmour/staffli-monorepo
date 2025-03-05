@@ -5,9 +5,10 @@ import useCartStore from "../../stores/cart-store.ts"
 import { CartItem } from "@staffli/commons/schemas/cart-item"
 import { useNavigate } from "@tanstack/react-router"
 import { hcWithType } from "@staffli/staffli-backend/src/hono-client.ts"
+import { Order } from "@staffli/staffli-backend/src/db/schema/orders.ts"
 
 export interface OrderCreated {
-  orderId: number
+  orderId: Order["id"]
   clientSecret: string
   amount: number
 }
@@ -54,7 +55,7 @@ export async function createOrder(
 export default function useOrder(
   setPaymentData: (data: {
     clientSecret: string
-    orderId: number
+    orderId: Order["id"]
     amount: number
   }) => void
 ): UseMutationResult<OrderCreated, Error, any, unknown> {

@@ -6,6 +6,7 @@ import { database } from "../db"
 import { Environment } from "../env"
 import { BucketService } from "../services/bucketService"
 import { GCPStorageClient } from "../clients/google-cloud-storage"
+import { Order } from "../db/schema/orders"
 
 function getCombinations(input: string): string[] {
   const elements = input.split(",").map((s) => s.trim())
@@ -42,7 +43,7 @@ export const generateImageTask = task({
     payload: {
       env: Environment
       preferences: Preferences
-      orderId: number
+      orderId: Order["id"]
       index: number
       orderLineId: string
     },

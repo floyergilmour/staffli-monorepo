@@ -1,4 +1,5 @@
 import Stripe from "stripe"
+import { Order } from "../db/schema/orders"
 
 
 export class PaymentService {
@@ -14,7 +15,7 @@ export class PaymentService {
   }: {
     amount: number
     currency: string
-    orderId: number
+    orderId: Order["id"]
   }) {
     try {
       const paymentIntent = await this.stripe.paymentIntents.create({

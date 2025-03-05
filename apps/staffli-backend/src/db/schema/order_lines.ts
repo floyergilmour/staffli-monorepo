@@ -1,19 +1,16 @@
-import { integer, pgTable, serial, text } from "drizzle-orm/pg-core"
+import { integer, pgTable, text } from "drizzle-orm/pg-core"
 import { createInsertSchema, createSelectSchema } from "drizzle-zod"
 import { orders } from "./orders"
 import { DATETIME_FIELDS } from "../datetime-fields"
 import { relations } from "drizzle-orm"
 import { images } from "./images"
 
-const randomUUID = () => crypto.randomUUID()
-
-const generateRandomId = () => randomUUID().toString()
 
 export const order_lines = pgTable("order_lines", {
   id: text()
-    .primaryKey()
-    .$defaultFn(() => generateRandomId()),
-  orderId: serial()
+    .$defaultFn(() => crypto.randomUUID().toString())
+    .primaryKey(),
+  orderId: text()
     .notNull()
     .references(() => orders.id),
   productId: text().notNull(),

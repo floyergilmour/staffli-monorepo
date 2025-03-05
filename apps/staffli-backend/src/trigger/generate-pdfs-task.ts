@@ -8,6 +8,7 @@ import { generateCoverPDF, generatePageblockPDF } from "../utils/pdfUtils"
 import { BucketService } from "../services/bucketService"
 import { GCPStorageClient } from "../clients/google-cloud-storage"
 import { Environment } from "../env"
+import { Order } from "../db/schema/orders"
 
 /**
  * Generate one PDF for all images in an order line by iterating over all order lines for an orderId.
@@ -23,7 +24,7 @@ export const generatePdfTask = task({
     maxTimeoutInMs: 30_000,
     randomize: true
   },
-  run: async (payload: { env: Environment, orderId: number }) => {
+  run: async (payload: { env: Environment, orderId: Order["id"] }) => {
     const env = payload.env
     const db = database(env.DATABASE_URL)
     const bucketClient = new GCPStorageClient({

@@ -56,8 +56,6 @@ const app = new Hono<{ Bindings: Environment }>().post(
         const [order] = await tx
           .insert(orders)
           .values({
-            customerEmail: shippingAddress.email,
-            customerName: `${shippingAddress.first_name} ${shippingAddress.last_name}`,
             orderStatus: "pending",
             totalAmount: amount
           })

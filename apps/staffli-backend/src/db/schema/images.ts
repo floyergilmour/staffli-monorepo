@@ -1,4 +1,4 @@
-import { pgTable, serial, text, unique } from "drizzle-orm/pg-core"
+import { pgTable, text, unique } from "drizzle-orm/pg-core"
 import { createInsertSchema, createSelectSchema } from "drizzle-zod"
 import { orders } from "./orders"
 import { DATETIME_FIELDS } from "../datetime-fields"
@@ -12,17 +12,20 @@ export type ImageType = "front_cover" | "back_cover" | "internal"
 export const images = pgTable(
   "images",
   {
-    id: serial("id").primaryKey(),
-    orderId: serial("order_id")
+    id: text()
+      .$defaultFn(() => crypto.randomUUID().toString())
+      .primaryKey(),
+    orderId: text()
+      .$defaultFn(() => crypto.randomUUID().toString())
       .notNull()
       .references(() => orders.id),
     orderLineId: text()
       .notNull()
       .references(() => order_lines.id),
-    originalUrl: text("original_url").notNull(),
-    storageUrl: text("storage_url").notNull(),
-    prompt: text("prompt").notNull(),
-    type: text("type").notNull(),
+    originalUrl: text().notNull(),
+    storageUrl: text().notNull(),
+    prompt: text().notNull(),
+    type: text().notNull(),
     ...DATETIME_FIELDS
   },
   (table) => {

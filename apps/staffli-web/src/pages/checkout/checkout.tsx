@@ -23,7 +23,7 @@ export default function Checkout() {
   const { items } = useCartStore()
   const [paymentData, setPaymentData] = useState<{
     clientSecret?: string
-    orderId?: number
+    orderId?: Order["id"]
     amount?: number
   }>({})
   const router = useRouter()
