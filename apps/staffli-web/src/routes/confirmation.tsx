@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 import Confirmation from "../pages/confirmation/confirmation.tsx"
-import { selectOrderSchema } from "@staffli/staffli-backend-cloudflare/src/db/schema/orders.ts"
+import { selectOrderSchema } from "@staffli/staffli-backend/src/db/schema/orders.ts"
 import { z } from "zod"
 
 const ConfirmationPageParamsSchema = z.object({

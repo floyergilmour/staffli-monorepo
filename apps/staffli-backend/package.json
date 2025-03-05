@@ -1,5 +1,5 @@
 {
-  "name": "@staffli/staffli-backend-cloudflare",
+  "name": "@staffli/staffli-backend",
   "scripts": {
     "dev": "wrangler dev --env local",
     "build": "tsc --noEmit",

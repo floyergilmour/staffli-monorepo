@@ -10,7 +10,7 @@ import {
 import useCartStore from "../../stores/cart-store.ts"
 import { Route } from "../../routes/confirmation.tsx"
 import { Link } from "@tanstack/react-router"
-import { Order } from "@staffli/staffli-backend-cloudflare/src/db/schema/orders.ts"
+import { Order } from "@staffli/staffli-backend/src/db/schema/orders.ts"
 
 export default function Confirmation() {
   const { status, orderId } = Route.useSearch()
