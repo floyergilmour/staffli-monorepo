@@ -7,7 +7,7 @@ import { images } from "./images"
 
 
 export const order_lines = pgTable("order_lines", {
-  id: text("id")
+  id: text()
     .$defaultFn(() => crypto.randomUUID().toString())
     .primaryKey(),
   orderId: text()

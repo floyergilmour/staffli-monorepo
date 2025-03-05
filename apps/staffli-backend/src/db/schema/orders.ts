@@ -7,13 +7,13 @@ import { order_lines } from "./order_lines"
 import { shipping_addresses } from "./shipping_address"
 
 export const orders = pgTable("orders", {
-  id: text("id")
+  id: text()
     .$defaultFn(() => crypto.randomUUID().toString())
     .primaryKey(),
-  customerEmail: text("customer_email").notNull(),
-  customerName: text("customer_name").notNull(),
-  orderStatus: text("order_status").notNull().default("pending"),
-  totalAmount: integer("total_amount").notNull(),
+  customerEmail: text().notNull(),
+  customerName: text().notNull(),
+  orderStatus: text().notNull().default("pending"),
+  totalAmount: integer().notNull(),
   paymentId: text(),
   paymentIntentId: text(),
   cloudprinterOrderId: text("cloudprinter_order_id"),

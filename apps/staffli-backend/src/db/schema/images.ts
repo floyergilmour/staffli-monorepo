@@ -12,20 +12,20 @@ export type ImageType = "front_cover" | "back_cover" | "internal"
 export const images = pgTable(
   "images",
   {
-    id: text("id")
+    id: text()
       .$defaultFn(() => crypto.randomUUID().toString())
       .primaryKey(),
-    orderId: text("order_id")
+    orderId: text()
       .$defaultFn(() => crypto.randomUUID().toString())
       .notNull()
       .references(() => orders.id),
     orderLineId: text()
       .notNull()
       .references(() => order_lines.id),
-    originalUrl: text("original_url").notNull(),
-    storageUrl: text("storage_url").notNull(),
-    prompt: text("prompt").notNull(),
-    type: text("type").notNull(),
+    originalUrl: text().notNull(),
+    storageUrl: text().notNull(),
+    prompt: text().notNull(),
+    type: text().notNull(),
     ...DATETIME_FIELDS
   },
   (table) => {

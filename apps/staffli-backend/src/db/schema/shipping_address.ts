@@ -7,22 +7,22 @@ import { z } from "zod"
 import { relations } from "drizzle-orm"
 
 export const shipping_addresses = pgTable("shipping_addresses", {
-  id: text("id")
+  id: text()
     .$defaultFn(() => crypto.randomUUID().toString())
     .primaryKey(),
-  orderId: text("order_id")
+  orderId: text()
     .$defaultFn(() => crypto.randomUUID().toString())
     .notNull()
     .references(() => orders.id),
-  first_name: text("first_name").notNull(),
-  last_name: text("last_name").notNull(),
-  email: text("email").notNull(),
-  phone: text("phone").notNull(),
-  street: text("street").notNull(),
-  city: text("city").notNull(),
-  state: text("state").notNull(),
-  zip: text("zip").notNull(),
-  country: text("country").notNull(),
+  first_name: text().notNull(),
+  last_name: text().notNull(),
+  email: text().notNull(),
+  phone: text().notNull(),
+  street: text().notNull(),
+  city: text().notNull(),
+  state: text().notNull(),
+  zip: text().notNull(),
+  country: text().notNull(),
   ...DATETIME_FIELDS
 })
 
