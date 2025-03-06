@@ -1,6 +1,7 @@
 import OpenAI from "openai"
 import { z } from "zod"
 import { Environment } from "../env"
+import { OpenAIError } from "../errors/OpenAi"
 
 const ImageGenerationResponseSchema = z.object({
   url: z.string(),
@@ -79,34 +80,44 @@ export async function generateImage(
 
     // Enhance error message based on error type
     if (err.code === "insufficient_quota") {
-      throw new Error(
-        "OpenAI API quota exceeded. Please try again later or contact support."
+      throw new OpenAIError(
+        "InsufficientQuotaError",
+        "OpenAI API quota exceeded. Please try again later or contact support.",
       )
     } else if (err.code === "rate_limit_exceeded") {
-      throw new Error("Too many requests. Please wait a moment and try again.")
+      throw new OpenAIError(
+        "RateLimitError",
+        "Too many requests. Please wait a moment and try again.")
     } else if (err.code === "content_policy_violation") {
-      throw new Error(
-        "The image request was flagged by content filters. Please try a different prompt."
+      throw new OpenAIError(
+        "ContentPolicyViolationError",
+        "The image request was flagged by content filters. Please try a different prompt.",
       )
     } else if (err.status === 400) {
-      throw new Error("Invalid request. Please check your input and try again.")
+      throw new OpenAIError("UnknownError",
+        "Invalid request. Please check your input and try again.",
+      )
     } else if (err.status === 401) {
-      throw new Error(
-        "Authentication error. Please check your API key configuration."
+      throw new OpenAIError(
+        "AuthenticationError",
+        "Authentication error. Please check your API key configuration.",
       )
     } else if (err.status === 429) {
-      throw new Error(
+      throw new OpenAIError(
+        "RateLimitError",
         "Rate limit exceeded. Please wait a moment before trying again."
       )
     } else if (err.status >= 500) {
-      throw new Error(
+      throw new OpenAIError(
+        "UnknownError",
         "OpenAI service is currently experiencing issues. Please try again later."
       )
     }
 
     // If no specific error was caught, throw a generic error with any available details
-    throw new Error(
-      `Failed to generate image: ${err.message || "Unknown error occurred"}`
+    throw new OpenAIError(
+      "OpenAIError",
+      "Failed to generate image"
     )
   }
 }
