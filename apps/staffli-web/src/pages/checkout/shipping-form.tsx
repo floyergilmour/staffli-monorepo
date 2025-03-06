@@ -42,7 +42,9 @@ export default function ShippingAddressForm({ setPaymentData }: Props) {
           country: "USA",
           phone: "+46701234567"
         }
-      : {}
+      : {
+      country: "Sverige"
+      }
   })
 
   const { mutateAsync, isPending } = useOrder(setPaymentData)
@@ -222,7 +224,7 @@ export default function ShippingAddressForm({ setPaymentData }: Props) {
                 <FormLabel>Land</FormLabel>
                 <FormControl>
                   <Input
-                    disabled={isPending}
+                    disabled={true}
                     placeholder=""
                     type="text"
                     {...field}
