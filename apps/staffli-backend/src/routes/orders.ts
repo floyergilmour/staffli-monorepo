@@ -18,6 +18,7 @@ import { generatePdfTask } from "../trigger/generate-pdfs-task"
 import { createPaymentService } from "../services/stripe"
 import { stripeClient } from "../clients/stripe-client"
 import { configure } from "@trigger.dev/sdk/v3";
+import { OrderError } from "../errors/OrderError"
 
 const FIFTEEN_SECONDS: number = 1 * 1000 * 15
 
@@ -62,6 +63,10 @@ const app = new Hono<{ Bindings: Environment }>().post(
           .returning()
 
         const NOW = Date.now()
+
+        if (!order) {
+          throw new OrderError("MissingOrder", "Failed to create order", 400)
+        }
 
         for (let cartIndex = 0; cartIndex < cartItems.length; cartIndex++) {
           const item = cartItems[cartIndex]
@@ -162,14 +167,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
       })
 
       if(!paymentIntent.client_secret) {
-        return c.json(
-          {
-            error: "Failed to create order",
-            message: "Failed to create payment intent"
-          },
-          500
-        )
-
+        throw new OrderError("MissingPaymentIntent", "Failed to create payment intent", 400)
       }
 
       return c.json(
@@ -182,9 +180,25 @@ const app = new Hono<{ Bindings: Environment }>().post(
       )
     } catch (error) {
       console.error("Order creation error:", error)
+      if(error instanceof OrderError ) {
+        return c.json(
+          {
+            name: error.name,
+            message: error.message
+          }, error.statusCode)
+      }
+
+      if( error instanceof Error) {
+        return c.json(
+          {
+            name: error.name,
+            message: error.message
+          }, 400)
+      }
+
       return c.json(
         {
-          error: "Failed to create order",
+          name: "Failed to create order",
           message:
             error instanceof Error ? error.message : "Unknown error occurred"
         },

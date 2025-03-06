@@ -6,6 +6,7 @@ import { CartItem } from "@staffli/commons/schemas/cart-item"
 import { useNavigate } from "@tanstack/react-router"
 import { hcWithType } from "@staffli/staffli-backend/src/hono-client.ts"
 import { Order } from "@staffli/staffli-backend/src/db/schema/orders.ts"
+import { ApiError } from "../../errors/ApiError.ts"
 
 export interface OrderCreated {
   orderId: Order["id"]
@@ -37,14 +38,11 @@ export async function createOrder(
 
     if (!response.ok) {
       const data = await response.json()
-      const error = new Error(
-        data.message || data.error || "Failed to create order"
-      )
-      ;(error as any).status = response.status
-      ;(error as any).response = { data }
-      throw error
+      if (data.name && data.message) {
+        throw new ApiError(data)
+      }
+      throw new ApiError(data)
     }
-
     return await response.json()
   } catch (error) {
     console.error("Order creation error:", error)
@@ -58,18 +56,13 @@ export default function useOrder(
     orderId: Order["id"]
     amount: number
   }) => void
-): UseMutationResult<OrderCreated, Error, any, unknown> {
+): UseMutationResult<OrderCreated, ApiError, any, unknown> {
   const navigate = useNavigate()
 
   const { items } = useCartStore()
   return useMutation<OrderCreated, Error, any, unknown>({
     mutationFn: async (data: { shippingAddress: NewShippingAddress }) => {
-      try {
-        return await createOrder(items, data.shippingAddress)
-      } catch (error) {
-        console.error("Order mutation error:", error)
-        throw error
-      }
+      return await createOrder(items, data.shippingAddress)
     },
     onSuccess: (data) => {
       console.log("Order created successfully:", data)
@@ -79,13 +72,17 @@ export default function useOrder(
         amount: data.amount
       })
     },
-    onError: (error: Error) => {
+    onError: (error) => {
       console.error("Order creation failed:", error)
+      const errorName = error instanceof ApiError ? error.name : "Okänt fel"
+      const errorMessage = error?.message || "Ett fel inträffade"
+
+
       toast.error(
         <div className="prose">
-          <h3>Ett fel inträffade</h3>
+          <h3>{errorName}</h3>
           <span>
-            {error.message || "Failed to create order. Please try again."}
+            {errorMessage}
           </span>
         </div>
       )

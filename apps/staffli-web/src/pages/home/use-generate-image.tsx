@@ -5,8 +5,9 @@ import { usePreviewStore } from "../../stores/preview-store"
 import { ImageGenerationResponse } from "@staffli/commons/schemas/image-generation-response"
 import { toast } from "sonner"
 import { hcWithType } from "@staffli/staffli-backend/src/hono-client"
+import { ApiError } from "../../errors/ApiError.ts"
 
-async function generatePreviewImages(preferences: Preferences) {
+async function generatePreviewImages(preferences: Preferences): Promise<ImageGenerationResponse[]> {
   const client = hcWithType(import.meta.env.VITE_BASE_API_URL)
   const response = await client.generate_preview.$post(
     {
@@ -19,16 +20,15 @@ async function generatePreviewImages(preferences: Preferences) {
     }
   )
 
-  const data = await response.json()
-
   if (!response.ok) {
-    const error = new Error("Failed to generate images")
-    ;(error as any).status = response.status
-    ;(error as any).response = { data }
-    throw error
-  }
+   const data = await response.json()
+    if (data.name && data.message) {
+      throw new ApiError(data)
+    }
 
-  return data
+    throw new Error("An error occured: Could not generate images")
+  }
+  return await response.json()
 }
 
 export default function useGenerateImage(): UseMutationResult<
@@ -43,32 +43,20 @@ export default function useGenerateImage(): UseMutationResult<
     onSuccess: (data) => {
       setImages(data)
     },
-    onError: (error: any) => {
-      const errorMessage = error.message || "Failed to generate images"
-      const errorDetails =
-        error.response?.data?.details ||
-        error.response?.data?.message ||
-        error.response?.data?.error ||
-        ""
+    onError: (error) => {
 
-      console.error("Generation error:", {
-        message: errorMessage,
-        details: errorDetails,
-        response: error.response
-      })
+      console.error("Generation error:", error);
+
+      const errorName = error instanceof ApiError ? error.name : "Error"
+      const errorMessage = error.message || "Something went wrong"
 
       toast.error(
         <div className="prose">
-          <h3>Error</h3>
-          <div className="flex items-start gap-2">
+          <h3>{errorName}</h3>
+          <div className="flex items-center gap-2">
             <AlertCircle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
             <div>
               <p className="font-semibold">{errorMessage}</p>
-              {errorDetails && (
-                <p className="text-sm text-muted-foreground mt-1">
-                  {errorDetails}
-                </p>
-              )}
             </div>
           </div>
         </div>
