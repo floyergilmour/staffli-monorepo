@@ -242,7 +242,7 @@ export default function ShippingAddressForm({ setPaymentData }: Props) {
             </span>
           </Button>
         ) : (
-          <Button type="submit" onClick={handleSubmit}>
+          <Button type="submit">
             Gå vidare till betalning
           </Button>
         )}
