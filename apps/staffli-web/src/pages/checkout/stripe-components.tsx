@@ -48,7 +48,7 @@ export default function StripeComponents({
   return (
     <Card className="bg-white/80 backdrop-blur">
       <CardHeader>
-        <CardTitle className="text-2xl font-bold text-center text-pink-600">
+        <CardTitle className="text-2xl font-bold text-center ">
           Genomför betalning
         </CardTitle>
         <p className="text-center text-gray-600">
@@ -63,7 +63,7 @@ export default function StripeComponents({
             appearance: {
               theme: "stripe",
               variables: {
-                colorPrimary: "#ec4899"
+                colorPrimary: "#000000"
               }
             }
           }}
