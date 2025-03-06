@@ -6,7 +6,7 @@ import { ImageGenerationResponse } from "@staffli/commons/schemas/image-generati
 import { toast } from "sonner"
 import { hcWithType } from "@staffli/staffli-backend/src/hono-client"
 
-async function generatePreviewImages(preferences: Preferences) {
+async function generatePreviewImages(preferences: Preferences): Promise<ImageGenerationResponse[]> {
   const client = hcWithType(import.meta.env.VITE_BASE_API_URL)
   const response = await client.generate_preview.$post(
     {
