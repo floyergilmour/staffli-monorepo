@@ -18,6 +18,7 @@ import useGenerateImage from "./use-generate-image"
 import { CartItem, CartItemSchema } from "@staffli/commons/schemas/cart-item"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@staffli/ui/components/hover-card"
 import { useState } from "react"
+import { cn } from "@staffli/ui/lib/utils"
 
 const DEFAULT_CART_ITEM: CartItem = {
   price: 29900,
@@ -260,7 +261,11 @@ export default function CreateBookForm() {
             Lägg i varukorgen
           </Button>
         </div>
-        <Button type="submit" className="w-full" disabled={isPending}>
+        <Button
+          type="submit"
+          className={`w-full transition duration-500 ease-in-out`}
+          disabled={isPending}
+        >
           <>
             <Wand2 className={cn("mr-2 h-4 w-4", isPending && "animate-spin")} />
             {isPending ? "Blandar färger" : "Förhandsgranska"}
