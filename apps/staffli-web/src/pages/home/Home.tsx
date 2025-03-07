@@ -8,12 +8,22 @@ import { PreviewImages } from "./preview-images"
 import CreateBookForm from "./create-book-form"
 import { usePreviewStore } from "../../stores/preview-store"
 import Footer from "@staffli/ui/components/footer"
+import BackgroundPattern from "./background-pattern.tsx"
 
 export default function Home() {
   const { images } = usePreviewStore()
 
   return (
-    <div className="px-4 py-8 min-h-[calc(100vh-65px)] flex flex-col justify-between gap-y-3">
+    <div className="min-h-[calc(100vh-65px)] flex flex-col justify-between gap-y-48">
+      <BackgroundPattern className="flex flex-col items-center align-middle justify-center">
+        <span className="h-full font-bold text-9xl text-background drop-shadow-[0_3.2px_8.2px_rgba(10,0,10,1)] animate-slidein-300 opacity-0">
+          staffli
+        </span>
+        <span className="h-full font-bold text-7xl text-background drop-shadow-[0_3.2px_8.2px_rgba(10,0,10,1)] animate-slidein-700 opacity-0">
+          magiska målar böcker
+        </span>
+      </BackgroundPattern>
+
       <div className="min-w-6xl flex flex-col items-center justify-center space-y-8">
         <Card  className="w-full md:w-2/3 lg:w-1/2">
           <CardHeader>
