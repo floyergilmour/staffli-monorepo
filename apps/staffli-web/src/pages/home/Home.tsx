@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="max-w-4xl mx-auto space-y-8">
-        <Card className="lab-card">
+        <Card>
           <CardHeader>
             <CardTitle className="text-3xl font-bold text-center text-foreground">
               Skapa din unika målarbok
