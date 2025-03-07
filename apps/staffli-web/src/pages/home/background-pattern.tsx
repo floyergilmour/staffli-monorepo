@@ -7,7 +7,7 @@ type Props = {
 }
 
 function getRandomElement(): string {
-  const backgroundClasses = ["diagonal-wavy-pattern", "vertical-wavy-pattern"]
+  const backgroundClasses = ["diagonal-wavy-pattern", "vertical-wavy-pattern", "triangle-pattern-purple", "triangle-pattern-pink", "triangle-pattern-purple-pink"]
   const randomIndex = Math.floor(Math.random() * backgroundClasses.length);
   return backgroundClasses[randomIndex];
 }
