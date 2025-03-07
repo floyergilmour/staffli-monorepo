@@ -20,7 +20,7 @@ export default function Home() {
           staffli
         </span>
         <span className="h-full font-bold text-7xl text-background drop-shadow-[0_3.2px_8.2px_rgba(10,0,10,1)] animate-slidein-700 opacity-0">
-          magiska målar böcker
+          magiska målarböcker
         </span>
       </BackgroundPattern>
 
