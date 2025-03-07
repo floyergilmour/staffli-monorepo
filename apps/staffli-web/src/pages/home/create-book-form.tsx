@@ -261,10 +261,10 @@ export default function CreateBookForm() {
           </Button>
         </div>
         <Button type="submit" className="w-full" disabled={isPending}>
-            <>
-              <Wand2 className="mr-2 h-4 w-4" />
-              Förhandsgranska
-            </>
+          <>
+            <Wand2 className="mr-2 h-4 w-4" />
+            {isPending ? "Blandar färger" : "Förhandsgranska"}
+          </>
         </Button>
       </form>
     </Form>
