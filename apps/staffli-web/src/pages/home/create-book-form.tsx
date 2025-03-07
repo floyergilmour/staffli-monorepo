@@ -261,23 +261,10 @@ export default function CreateBookForm() {
           </Button>
         </div>
         <Button type="submit" className="w-full" disabled={isPending}>
-          {isPending ? (
-            <div className="py-4">
-              <div className="lab-beaker">
-                <div className="lab-liquid">
-                  <div className="lab-bubbles"></div>
-                  <div className="lab-bubbles"></div>
-                  <div className="lab-bubbles"></div>
-                </div>
-              </div>
-              <p className="text-center mt-4">Blandar färger...</p>
-            </div>
-          ) : (
             <>
               <Wand2 className="mr-2 h-4 w-4" />
               Förhandsgranska
             </>
-          )}
         </Button>
       </form>
     </Form>
