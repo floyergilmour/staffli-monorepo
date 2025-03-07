@@ -18,7 +18,6 @@ export const Route = createRootRoute({
   component: () => (
     <>
       <TopBar></TopBar>
-      <hr />
       <QueryClientProvider client={queryClient}>
         <Outlet />
       </QueryClientProvider>
