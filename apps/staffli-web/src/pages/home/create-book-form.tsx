@@ -262,7 +262,7 @@ export default function CreateBookForm() {
         </div>
         <Button type="submit" className="w-full" disabled={isPending}>
           <>
-            <Wand2 className="mr-2 h-4 w-4" />
+            <Wand2 className={cn("mr-2 h-4 w-4", isPending && "animate-spin")} />
             {isPending ? "Blandar färger" : "Förhandsgranska"}
           </>
         </Button>
