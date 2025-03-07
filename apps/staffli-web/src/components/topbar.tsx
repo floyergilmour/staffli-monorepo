@@ -1,34 +1,47 @@
-import { Home, Info, Menu } from "lucide-react"
+import { Home, Menu } from "lucide-react"
 import { Link } from "@tanstack/react-router"
 import { Button } from "@staffli/ui/components/button"
 import { Sheet, SheetContent, SheetTrigger } from "@staffli/ui/components/sheet"
 import { Cart } from "./cart.tsx"
 
 const menuItems = [
-  { name: "Home", to: "/", icon: Home },
-  { name: "About", to: "/about", icon: Info }
+  { name: "Målarböcker", to: "/", icon: Home, active: true },
+  { name: "Barnböcker", to: "/", icon: Home, active: false },
 ] as const
 
 export function TopBar() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
-        <div className="flex items-end">
+        <div className="flex items-end gap-x-10">
           <Link
             to="/"
             className="mr-6 flex items-center space-x-2 text-4xl font-bold"
           >
             staffli
           </Link>
-          <nav className="hidden md:flex items-center space-x-6">
+          <nav className="hidden md:flex items-center space-x-6 text-xl">
             {menuItems.map((item, index) => (
+              item.active ?
               <Link
+                disabled={!item.active}
                 key={index}
                 to={item.to}
                 className="[&.active]:font-bold [&.active]:underline [&.active]:underline-offset-4"
               >
                 {item.name}
-              </Link>
+              </Link>:
+                <Link
+                  disabled={!item.active}
+                  key={index}
+                  to={item.to}
+                  className="text-muted-foreground"
+                >
+                  <div className="relative inline-block">
+                    <div>{item.name}</div>
+                    <div className="absolute text-xs -top-2 -right-2 bg-primary text-background rounded-full px-0.5">Kommer snart</div>
+                  </div>
+                </Link>
             ))}
           </nav>
         </div>

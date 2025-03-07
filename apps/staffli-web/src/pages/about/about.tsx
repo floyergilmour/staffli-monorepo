@@ -10,6 +10,8 @@ import Cancellation from "./cancellation-policy.mdx"
 import Refund from "./refund-policy.mdx"
 import TOC from "./terms-and-conditions.mdx"
 import { MDXProvider } from "@mdx-js/react"
+import { Button } from "@staffli/ui/components/button"
+import { ArrowLeft } from "lucide-react"
 
 function StyledMarkdown(props: { child: ComponentType }) {
   return (
@@ -24,6 +26,9 @@ function StyledMarkdown(props: { child: ComponentType }) {
 export default function About() {
   return (
     <div className="container mx-auto px-4 py-8">
+      <Button onClick={() => window.history.back()}>
+        <ArrowLeft></ArrowLeft>
+      </Button>
       <div className="max-w-4xl mx-auto space-y-8">
         <div className="flex items-center justify-center w-full">
           <Tabs defaultValue="about">
