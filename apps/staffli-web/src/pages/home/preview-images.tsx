@@ -12,7 +12,7 @@ import { ImageGenerationResponse } from "@staffli/commons/schemas/image-generati
 export function PreviewImages(props: { images: ImageGenerationResponse[] }) {
   const { images } = props
   return (
-    <Card className="bg-card backdrop-blur mt-6">
+    <Card className="bg-card backdrop-blur mt-6 w-full md:w-2/3 lg:w-1/2">
       <CardContent className="p-6">
         <h2 className="text-xl font-bold text-center mb-6">Exempelsidor</h2>
 
