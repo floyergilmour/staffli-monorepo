@@ -78,7 +78,7 @@ export default function CheckoutForm({
       )}
       <Button
         type="submit"
-        className="w-full bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600"
+        className="w-full"
         disabled={isLoading || !stripe || !elements}
       >
         {isLoading ? "Genomför betalning..." : "Betala"}
