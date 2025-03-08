@@ -58,7 +58,8 @@ const app = new Hono<{ Bindings: Environment }>().post(
           .insert(orders)
           .values({
             orderStatus: "pending",
-            totalAmount: amount
+            totalAmount: amount,
+            currency: currency
           })
           .returning()
 
