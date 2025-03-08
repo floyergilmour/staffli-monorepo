@@ -2,6 +2,7 @@ import { Order } from "../db/schema/orders"
 import { OrderLine } from "../db/schema/order_lines"
 import { ShippingAddress } from "../db/schema/shipping_address"
 import { DatabaseClient } from "../db"
+import { Payment } from "../db/schema/payment"
 
 /**
  * Retrieves an order along with its order lines and shipping addresses from the database.
@@ -14,12 +15,14 @@ import { DatabaseClient } from "../db"
 export async function getOrder(db:DatabaseClient, orderId: Order["id"]): Promise<{
   order: Order
   orderLines: OrderLine[]
-  shippingAddress: ShippingAddress
+  shippingAddress: ShippingAddress,
+  payment: Payment
 }> {
   const result = await db.query.orders.findFirst({
     with: {
       shippingAddress: true,
-      orderLines: true
+      orderLines: true,
+      payment: true
     },
     where: (order, { eq }) => eq(order.id, orderId)
   })
@@ -30,10 +33,16 @@ export async function getOrder(db:DatabaseClient, orderId: Order["id"]): Promise
 
   const shippingAddress = result?.shippingAddress
   const orderLines = result?.orderLines
+  const payment = result?.payment
 
   if(!shippingAddress) {
     throw new Error(`Shipping address for order ${orderId} not found`)
   }
+
+  if(!payment) {
+    throw new Error(`Payment for order ${orderId} not found`)
+  }
+
   if(!orderLines || orderLines.length === 0) {
     throw new Error(`Order lines for order ${orderId} not found`)
   }
@@ -49,6 +58,7 @@ export async function getOrder(db:DatabaseClient, orderId: Order["id"]): Promise
   return {
     order: result,
     orderLines: orderLines,
-    shippingAddress: shippingAddress
+    shippingAddress: shippingAddress,
+    payment: payment
   }
 }

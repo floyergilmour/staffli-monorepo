@@ -19,11 +19,11 @@ export const createPrintOrderTask = task({
     const env = payload.env
     const db = database( env.DATABASE_URL)
 
-    const { order, orderLines, shippingAddress } = await getOrder(db, orderId)
+    const { order, orderLines, shippingAddress, payment } = await getOrder(db, orderId)
 
-    if (!order.paymentId) {
+    if (payment.paymentStatus != "succeeded") {
       throw new Error(
-        `Order with id ${orderId} is not paid (missing Stripe payment ID). Aborting print order creation.`
+        `Order with id ${orderId} has payment status ${payment.paymentStatus}. Aborting print order creation.`
       )
     }
 

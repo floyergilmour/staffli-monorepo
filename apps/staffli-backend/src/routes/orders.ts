@@ -7,7 +7,6 @@ import {
 } from "../db/schema/shipping_address"
 import { orders } from "../db/schema/orders"
 import { order_lines } from "../db/schema/order_lines"
-import { eq } from "drizzle-orm"
 import { CartItemSchema } from "@staffli/commons/schemas/cart-item"
 import { database } from "../db"
 import { z } from "zod"
@@ -19,6 +18,7 @@ import { createPaymentService } from "../services/stripe"
 import { stripeClient } from "../clients/stripe-client"
 import { configure } from "@trigger.dev/sdk/v3";
 import { OrderError } from "../errors/OrderError"
+import { fromStripePaymentStatus, NewPayment, payments } from "../db/schema/payment"
 
 const FIFTEEN_SECONDS: number = 1 * 1000 * 15
 
@@ -71,10 +71,19 @@ const app = new Hono<{ Bindings: Environment }>().post(
 
         console.log("Payment intent created:", paymentIntent.id)
 
+        const newPayment: NewPayment = {
+          paymentIntentId: paymentIntent.id,
+          orderId: order.id,
+          paymentStatus: fromStripePaymentStatus(paymentIntent.status),
+          amountMinor: amount,
+          currency: currency,
+        }
+
         await tx
-          .update(orders)
-          .set({ paymentIntentId: paymentIntent.id })
-          .where(eq(orders.id, order.id))
+          .insert(payments)
+          .values(newPayment)
+          .returning()
+
 
         const NOW = Date.now()
 

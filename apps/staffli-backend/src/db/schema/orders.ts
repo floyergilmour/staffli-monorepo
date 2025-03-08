@@ -5,6 +5,7 @@ import { relations } from "drizzle-orm"
 import { images } from "./images"
 import { order_lines } from "./order_lines"
 import { shipping_addresses } from "./shipping_address"
+import { payments } from "./payment"
 
 export const orders = pgTable("orders", {
   id: text()
@@ -12,8 +13,6 @@ export const orders = pgTable("orders", {
     .primaryKey(),
   orderStatus: text().notNull().default("pending"),
   totalAmount: integer().notNull(),
-  paymentId: text(),
-  paymentIntentId: text(),
   currency: text().notNull(),
   cloudprinterOrderId: text("cloudprinter_order_id"),
   ...DATETIME_FIELDS
@@ -31,5 +30,9 @@ export const orderRelations = relations(orders, ({ many, one }) => ({
     fields: [orders.id],
     references: [shipping_addresses.orderId]
   }),
-  images: many(images)
+  images: many(images),
+  payment: one(payments, {
+    fields: [orders.id],
+    references: [payments.orderId]
+  }),
 }))
