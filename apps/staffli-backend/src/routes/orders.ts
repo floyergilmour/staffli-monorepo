@@ -63,6 +63,19 @@ const app = new Hono<{ Bindings: Environment }>().post(
           })
           .returning()
 
+        const paymentIntent = await paymentService.createPaymentIntent({
+          amount,
+          currency: currency,
+          orderId: order.id
+        })
+
+        console.log("Payment intent created:", paymentIntent.id)
+
+        await tx
+          .update(orders)
+          .set({ paymentIntentId: paymentIntent.id })
+          .where(eq(orders.id, order.id))
+
         const NOW = Date.now()
 
         if (!order) {
@@ -148,18 +161,6 @@ const app = new Hono<{ Bindings: Environment }>().post(
 
         console.log("Order created:", order)
 
-        const paymentIntent = await paymentService.createPaymentIntent({
-          amount,
-          currency: currency,
-          orderId: order.id
-        })
-
-        console.log("Payment intent created:", paymentIntent.id)
-
-        await tx
-          .update(orders)
-          .set({ paymentIntentId: paymentIntent.id })
-          .where(eq(orders.id, order.id))
 
         return {
           orderId: order.id,
