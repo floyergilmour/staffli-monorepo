@@ -1,0 +1,59 @@
+import { Hono } from "hono"
+import { Environment } from "../env"
+import Stripe from "stripe"
+import { stripePaymentIntent } from "../trigger/stripe-payment-intent"
+
+const app = new Hono<{ Bindings: Environment }>().post("/", async (c) => {
+  const { STRIPE_SECRET_KEY, STRIPE_SIGNING_SECRET } = c.env
+  const stripe = new Stripe(STRIPE_SECRET_KEY)
+  const signature = c.req.raw.headers.get("stripe-signature");
+  try {
+    if (!signature) {
+      return c.text("", 400)
+    }
+    const body = await c.req.text()
+    const event = await stripe.webhooks.constructEventAsync(
+      body,
+      signature,
+      STRIPE_SIGNING_SECRET
+    )
+    switch (event.type) {
+      case "payment_intent.succeeded": {
+        console.log(`${event.type} event received`, event.data.object)
+        const { id } = await stripePaymentIntent.trigger({
+          env: c.env,
+          stripeSession: event.data.object
+        })
+        return c.json({ runId: id }, 201)
+      }
+      default: {
+        console.log(`${event.type} event received`, event.data.object)
+        break
+      }
+    }
+    return c.text("succes", 201)
+
+
+  } catch (error) {
+    if (error instanceof Error) {
+      return c.json(
+        {
+          name: error.name,
+          message: error.message
+        },
+        400
+      )
+    }
+
+    return c.json(
+      {
+        name: "Failed to create order",
+        message:
+          error instanceof Error ? error.message : "Unknown error occurred"
+      },
+      500
+    )
+  }
+})
+
+export default app
