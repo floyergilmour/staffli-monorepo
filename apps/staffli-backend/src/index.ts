@@ -20,7 +20,6 @@ const isEligibleDomain = (env: Environment, origin: string) => {
   return origin.startsWith("http://localhost:")
 }
 const app = new Hono()
-
   .use(
     "/*",
     cors({
@@ -34,7 +33,6 @@ const app = new Hono()
       allowHeaders: ["Content-Type", "Authorization", "Accept"]
     })
   )
-
   .route("/generate_preview", generatePreviewRoute)
   .route("/orders", orders)
   .route("/status", status)
