@@ -28,11 +28,12 @@ export const shipping_addresses = pgTable("shipping_addresses", {
 
 export const insertShippingAddressSchema =
   createInsertSchema(shipping_addresses)
+    .extend({
+      email: z.string().email()
+    })
 export const selectShippingAddressSchema = createSelectSchema(
   shipping_addresses
-).extend({
-  email: z.string().email()
-})
+)
 
 export type ShippingAddress = typeof shipping_addresses.$inferSelect
 export type NewShippingAddress = typeof shipping_addresses.$inferInsert
