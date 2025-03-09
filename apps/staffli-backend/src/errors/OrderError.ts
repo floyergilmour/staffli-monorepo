@@ -6,17 +6,17 @@ import {
 type ErrorName = "MissingPaymentIntent" | "MissingOrder"
 
 export class OrderError extends Error {
-  statusCode: ClientErrorStatusCode | ServerErrorStatusCode
+  status: ClientErrorStatusCode | ServerErrorStatusCode
 
   constructor(
     name: ErrorName,
     message: string,
-    statusCode: ClientErrorStatusCode | ServerErrorStatusCode
+    status: ClientErrorStatusCode | ServerErrorStatusCode
   ) {
     super(message)
     this.name = name
     this.message = message
-    this.statusCode = statusCode
+    this.status = status
     Object.setPrototypeOf(this, OrderError.prototype)
   }
 }

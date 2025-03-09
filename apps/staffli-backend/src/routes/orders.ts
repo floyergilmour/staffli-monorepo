@@ -199,7 +199,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
             name: error.name,
             message: error.message
           },
-          error.statusCode
+          error.status
         )
       }
 
