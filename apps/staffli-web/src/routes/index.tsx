@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
-import Home from "../pages/home/Home"
+import Home from "../pages/home/home.tsx"
 
 export const Route = createFileRoute("/")({
   component: Index
