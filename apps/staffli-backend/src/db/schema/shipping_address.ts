@@ -35,8 +35,8 @@ export const selectShippingAddressSchema = createSelectSchema(
   shipping_addresses
 )
 
-export type ShippingAddress = typeof shipping_addresses.$inferSelect
-export type NewShippingAddress = typeof shipping_addresses.$inferInsert
+export type ShippingAddress = z.infer<typeof selectShippingAddressSchema>
+export type NewShippingAddress = z.infer<typeof insertShippingAddressSchema>
 
 export const shippingAddressRelations = relations(
   shipping_addresses,
