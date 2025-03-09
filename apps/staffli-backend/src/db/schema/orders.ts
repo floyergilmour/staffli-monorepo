@@ -21,8 +21,8 @@ export const orders = pgTable("orders", {
 export const insertOrderSchema = createInsertSchema(orders)
 export const selectOrderSchema = createSelectSchema(orders)
 
-export type Order = typeof orders.$inferSelect
 export type NewOrder = typeof orders.$inferInsert
+export type Order = typeof orders.$inferSelect
 
 export const orderRelations = relations(orders, ({ many, one }) => ({
   orderLines: many(order_lines),

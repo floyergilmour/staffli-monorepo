@@ -29,8 +29,8 @@ export const order_lines = pgTable("order_lines", {
 export const insertOrderLinesSchema = createInsertSchema(order_lines)
 export const selectOrderLinesSchema = createSelectSchema(order_lines)
 
-export type OrderLine = typeof order_lines.$inferSelect
 export type NewOrderLine = typeof order_lines.$inferInsert
+export type OrderLine = typeof order_lines.$inferSelect
 
 export const orderLineRelations = relations(order_lines, ({ many, one }) => ({
   images: many(images),
