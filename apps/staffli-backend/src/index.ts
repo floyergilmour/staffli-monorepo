@@ -21,6 +21,10 @@ const isEligibleDomain = (env: Environment, origin: string) => {
   return origin.startsWith("http://localhost:")
 }
 const app = new Hono()
+  .use(async (c, next) => {
+    ENV_VARS(c.env)
+    await next()
+  })
   .use(
     "/*",
     cors({
