@@ -5,6 +5,7 @@ import status from "./routes/status"
 import stripeWebhook from "./routes/stripe-webhook"
 import { ENV_VARS, Environment } from "./env"
 import { cors } from "hono/cors"
+import { onError } from "stoker/middlewares"
 
 const MAIN_DOMAIN = "staffli.se"
 const isProduction = (env: Environment) => {
@@ -37,5 +38,6 @@ const app = new Hono()
   .route("/orders", orders)
   .route("/status", status)
   .route("/webhooks/stripe", stripeWebhook)
+  .onError(onError)
 
 export default app
