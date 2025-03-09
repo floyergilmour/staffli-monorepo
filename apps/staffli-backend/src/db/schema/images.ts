@@ -43,8 +43,8 @@ export const images = pgTable(
 export const insertImagesSchema = createInsertSchema(images)
 export const selectImagesSchema = createSelectSchema(images)
 
-export type Image = z.infer<typeof selectImagesSchema>
 export type NewImage = z.infer<typeof insertImagesSchema>
+export type Image = z.infer<typeof selectImagesSchema>
 
 export const imageRelations = relations(images, ({ one }) => ({
   author: one(order_lines, {

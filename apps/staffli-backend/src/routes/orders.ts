@@ -7,7 +7,6 @@ import {
 } from "../db/schema/shipping_address"
 import { orders } from "../db/schema/orders"
 import { order_lines } from "../db/schema/order_lines"
-import { eq } from "drizzle-orm"
 import { CartItemSchema } from "@staffli/commons/schemas/cart-item"
 import { database } from "../db"
 import { z } from "zod"
@@ -17,8 +16,9 @@ import { generateImageTask } from "../trigger/generate-image-task"
 import { generatePdfTask } from "../trigger/generate-pdfs-task"
 import { createPaymentService } from "../services/stripe"
 import { stripeClient } from "../clients/stripe-client"
-import { configure } from "@trigger.dev/sdk/v3";
+import { configure } from "@trigger.dev/sdk/v3"
 import { OrderError } from "../errors/OrderError"
+import { fromStripePaymentStatus, NewPayment, payments } from "../db/schema/payment"
 
 const FIFTEEN_SECONDS: number = 1 * 1000 * 15
 
@@ -39,8 +39,8 @@ const app = new Hono<{ Bindings: Environment }>().post(
     const { cartItems, shippingAddress } = c.req.valid("json")
 
     configure({
-      accessToken: c.env.TRIGGER_SECRET_KEY,
-    });
+      accessToken: c.env.TRIGGER_SECRET_KEY
+    })
 
     const stripe = stripeClient(c.env.STRIPE_SECRET_KEY)
     const paymentService = createPaymentService(stripe)
@@ -58,8 +58,30 @@ const app = new Hono<{ Bindings: Environment }>().post(
           .insert(orders)
           .values({
             orderStatus: "pending",
-            totalAmount: amount
+            totalAmount: amount,
+            currency: currency
           })
+          .returning()
+
+        const paymentIntent = await paymentService.createPaymentIntent({
+          amount,
+          currency: currency,
+          orderId: order.id
+        })
+
+        console.log("Payment intent created:", paymentIntent.id)
+
+        const newPayment: NewPayment = {
+          paymentIntentId: paymentIntent.id,
+          orderId: order.id,
+          paymentStatus: fromStripePaymentStatus(paymentIntent.status),
+          amountMinor: amount,
+          currency: currency,
+        }
+
+        await tx
+          .insert(payments)
+          .values(newPayment)
           .returning()
 
         const NOW = Date.now()
@@ -126,7 +148,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
             })
         }
         generatePdfTask.trigger(
-          {env: c.env, orderId: order.id },
+          { env: c.env, orderId: order.id },
           {
             ttl: "2h",
             queue: {
@@ -147,27 +169,18 @@ const app = new Hono<{ Bindings: Environment }>().post(
 
         console.log("Order created:", order)
 
-        const paymentIntent = await paymentService.createPaymentIntent({
-          amount,
-          currency: currency,
-          orderId: order.id
-        })
-
-        console.log("Payment intent created:", paymentIntent.id)
-
-        await tx
-          .update(orders)
-          .set({ paymentIntentId: paymentIntent.id })
-          .where(eq(orders.id, order.id))
-
         return {
           orderId: order.id,
           paymentIntent: paymentIntent
         }
       })
 
-      if(!paymentIntent.client_secret) {
-        throw new OrderError("MissingPaymentIntent", "Failed to create payment intent", 400)
+      if (!paymentIntent.client_secret) {
+        throw new OrderError(
+          "MissingPaymentIntent",
+          "Failed to create payment intent",
+          400
+        )
       }
 
       return c.json(
@@ -180,20 +193,24 @@ const app = new Hono<{ Bindings: Environment }>().post(
       )
     } catch (error) {
       console.error("Order creation error:", error)
-      if(error instanceof OrderError ) {
+      if (error instanceof OrderError) {
         return c.json(
           {
             name: error.name,
             message: error.message
-          }, error.statusCode)
+          },
+          error.statusCode
+        )
       }
 
-      if( error instanceof Error) {
+      if (error instanceof Error) {
         return c.json(
           {
             name: error.name,
             message: error.message
-          }, 400)
+          },
+          400
+        )
       }
 
       return c.json(

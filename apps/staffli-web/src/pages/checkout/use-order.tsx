@@ -77,13 +77,10 @@ export default function useOrder(
       const errorName = error instanceof ApiError ? error.name : "Okänt fel"
       const errorMessage = error?.message || "Ett fel inträffade"
 
-
       toast.error(
         <div className="prose">
           <h3>{errorName}</h3>
-          <span>
-            {errorMessage}
-          </span>
+          <span>{errorMessage}</span>
         </div>
       )
       navigate({ to: "/" })

@@ -27,8 +27,7 @@
             #0008 4%,
             var(--_g),
             var(--c1) 96%
-    )
-    var(--c1);
+    ) var(--c1);
     background-size: var(--s) var(--s);
 }
 
@@ -44,13 +43,10 @@
             var(--c1) 99%,
             rgba(0, 0, 0, 0) 101%
     );
-    background: var(--_g) var(--s) var(--s) / calc(2 * var(--s))
-    calc(2 * var(--s)),
+    background: var(--_g) var(--s) var(--s) / calc(2 * var(--s)) calc(2 * var(--s)),
     var(--_g) 0 0 / calc(2 * var(--s)) calc(2 * var(--s)),
-    radial-gradient(50% 50%, var(--c2) 98%, rgba(0, 0, 0, 0)) 0 0 / var(--s)
-    var(--s),
-    repeating-conic-gradient(var(--c2) 0 50%, var(--c1) 0 100%)
-    calc(0.5 * var(--s)) 0 / calc(2 * var(--s)) var(--s);
+    radial-gradient(50% 50%, var(--c2) 98%, rgba(0, 0, 0, 0)) 0 0 / var(--s) var(--s),
+    repeating-conic-gradient(var(--c2) 0 50%, var(--c1) 0 100%) calc(0.5 * var(--s)) 0 / calc(2 * var(--s)) var(--s);
 }
 
 

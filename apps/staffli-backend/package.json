@@ -15,6 +15,8 @@
     "@pdf-lib/fontkit": "^1.1.1",
     "@staffli/commons": "workspace:*",
     "@trigger.dev/sdk": "3.3.17",
+    "@types/stripe-v3": "^3.1.33",
+    "dayjs": "^1.11.11",
     "drizzle-orm": "^0.38.4",
     "drizzle-zod": "^0.6.1",
     "hono": "^4.7.2",

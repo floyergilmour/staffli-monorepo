@@ -61,7 +61,11 @@ export const coverImageTask = task({
       const result = await generateImage(env, prompt)
 
       const image_name = `orderId/${payload.orderId}/orderLineId/${payload.orderLineId}/covers/${side}`
-      const bucketPath = await bucketService.saveToBucket(result.url, image_name, "image/png")
+      const bucketPath = await bucketService.saveToBucket(
+        result.url,
+        image_name,
+        "image/png"
+      )
 
       if (side === "front_cover") {
         frontCoverUrl = bucketPath

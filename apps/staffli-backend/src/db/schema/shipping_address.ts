@@ -26,16 +26,16 @@ export const shipping_addresses = pgTable("shipping_addresses", {
   ...DATETIME_FIELDS
 })
 
-export const insertShippingAddressSchema =
-  createInsertSchema(shipping_addresses)
-export const selectShippingAddressSchema = createSelectSchema(
+export const insertShippingAddressSchema = createInsertSchema(
   shipping_addresses
 ).extend({
   email: z.string().email()
 })
+export const selectShippingAddressSchema =
+  createSelectSchema(shipping_addresses)
 
-export type ShippingAddress = typeof shipping_addresses.$inferSelect
-export type NewShippingAddress = typeof shipping_addresses.$inferInsert
+export type NewShippingAddress = z.infer<typeof insertShippingAddressSchema>
+export type ShippingAddress = z.infer<typeof selectShippingAddressSchema>
 
 export const shippingAddressRelations = relations(
   shipping_addresses,

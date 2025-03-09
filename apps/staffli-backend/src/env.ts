@@ -9,6 +9,7 @@ const EnvironmentSchema = z.object({
 
   // secrets
   STRIPE_SECRET_KEY: z.string(),
+  STRIPE_SIGNING_SECRET: z.string(),
   DATABASE_URL: z.string(),
   GCP_KEY_FILENAME: z.string(),
   TRIGGER_SECRET_KEY: z.string()

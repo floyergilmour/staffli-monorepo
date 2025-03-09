@@ -14,16 +14,19 @@ import { Order } from "../db/schema/orders"
 
 export const createPrintOrderTask = task({
   id: "create-print-order",
-  run: async (payload: { env: Environment, orderId: Order["id"] }) => {
+  run: async (payload: { env: Environment; orderId: Order["id"] }) => {
     const orderId = payload.orderId
     const env = payload.env
-    const db = database( env.DATABASE_URL)
+    const db = database(env.DATABASE_URL)
 
-    const { order, orderLines, shippingAddress } = await getOrder(db, orderId)
+    const { order, orderLines, shippingAddress, payment } = await getOrder(
+      db,
+      orderId
+    )
 
-    if (!order.paymentId) {
+    if (payment.paymentStatus != "succeeded") {
       throw new Error(
-        `Order with id ${orderId} is not paid (missing Stripe payment ID). Aborting print order creation.`
+        `Order with id ${orderId} has payment status ${payment.paymentStatus}. Aborting print order creation.`
       )
     }
 
@@ -144,10 +147,7 @@ export const createPrintOrderTask = task({
     )
 
     if (!response.ok) {
-      logger.log(
-        `Failed to create print order: request`,
-        printOrder
-      )
+      logger.log(`Failed to create print order: request`, printOrder)
       throw new Error(`Failed to create print order: ${response.statusText}`)
     }
 

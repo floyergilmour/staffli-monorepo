@@ -1,5 +1,8 @@
 import { logger, task } from "@trigger.dev/sdk/v3"
-import { Preferences, PreferencesSchema } from "@staffli/commons/schemas/preference"
+import {
+  Preferences,
+  PreferencesSchema
+} from "@staffli/commons/schemas/preference"
 import { generateImage } from "../services/openai-service"
 import { images } from "../db/schema/images"
 import { database } from "../db"
@@ -89,21 +92,23 @@ export const generateImageTask = task({
       "image/png"
     )
 
-    await db.insert(images).values({
-      orderId: orderId,
-      orderLineId: payload.orderLineId,
-      originalUrl: imageGenerationResult.url,
-      storageUrl: bucketPath,
-      prompt: prompt,
-      type: "internal"
-    })
-    .onConflictDoUpdate({
-      target: [images.orderId, images.orderLineId, images.storageUrl], // Uses composite unique constraint
-      set: {
+    await db
+      .insert(images)
+      .values({
+        orderId: orderId,
+        orderLineId: payload.orderLineId,
         originalUrl: imageGenerationResult.url,
+        storageUrl: bucketPath,
         prompt: prompt,
-      }
-    })
-    .returning();
+        type: "internal"
+      })
+      .onConflictDoUpdate({
+        target: [images.orderId, images.orderLineId, images.storageUrl], // Uses composite unique constraint
+        set: {
+          originalUrl: imageGenerationResult.url,
+          prompt: prompt
+        }
+      })
+      .returning()
   }
 })

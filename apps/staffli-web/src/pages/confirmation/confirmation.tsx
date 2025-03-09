@@ -40,7 +40,11 @@ export default function Confirmation() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            {status === "success" ? <SuccessComponent orderId={orderId}/>: <FailureComponent/>}
+            {status === "success" ? (
+              <SuccessComponent orderId={orderId} />
+            ) : (
+              <FailureComponent />
+            )}
           </CardContent>
         </Card>
       </div>
@@ -48,7 +52,7 @@ export default function Confirmation() {
   )
 }
 
-function SuccessComponent(props: {orderId: Order["id"]}) {
+function SuccessComponent(props: { orderId: Order["id"] }) {
   return (
     <>
       <p className="text-center text-gray-600">
@@ -64,10 +68,9 @@ function SuccessComponent(props: {orderId: Order["id"]}) {
       </Link>
     </>
   )
-
 }
 
-function FailureComponent(){
+function FailureComponent() {
   return (
     <>
       <p className="text-center text-gray-600">
@@ -78,5 +81,4 @@ function FailureComponent(){
       </Link>
     </>
   )
-
 }

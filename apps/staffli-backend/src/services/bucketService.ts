@@ -1,8 +1,8 @@
 import { GCPStorageClient } from "../clients/google-cloud-storage"
 
 export class BucketService {
-  private client: GCPStorageClient
   readonly bucketBasePath: string
+  private client: GCPStorageClient
 
   constructor(client: GCPStorageClient) {
     this.client = client

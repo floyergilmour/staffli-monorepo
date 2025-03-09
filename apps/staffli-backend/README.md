@@ -58,3 +58,17 @@ For the base64 encoding of the GCP service account key, ask Donny or Axel.
 npx drizzle-kit generate
 npx drizzle-kit migrate
 ```
+
+## Stripe
+Follow the guide here
+Install and login to Stripe via the CLI
+```dotenv
+brew install stripe/stripe-cli/stripe
+
+stripe login
+```
+
+
+```
+stripe listen --forward-to  http://localhost:8787/webhooks/stripe
+```

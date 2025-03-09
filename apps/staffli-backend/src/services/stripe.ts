@@ -1,9 +1,9 @@
 import Stripe from "stripe"
 import { Order } from "../db/schema/orders"
 
-
 export class PaymentService {
   private stripe: Stripe
+
   constructor(stripe: Stripe) {
     this.stripe = stripe
   }
@@ -55,7 +55,6 @@ export class PaymentService {
     }
   }
 }
-
 
 export function createPaymentService(stripe: Stripe) {
   return new PaymentService(stripe)

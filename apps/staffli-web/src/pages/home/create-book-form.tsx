@@ -16,7 +16,11 @@ import useCartStore from "../../stores/cart-store"
 import { toast } from "sonner"
 import useGenerateImage from "./use-generate-image"
 import { CartItem, CartItemSchema } from "@staffli/commons/schemas/cart-item"
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@staffli/ui/components/hover-card"
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger
+} from "@staffli/ui/components/hover-card"
 import { useState } from "react"
 import { cn } from "@staffli/ui/lib/utils"
 
@@ -34,7 +38,6 @@ const DEFAULT_CART_ITEM: CartItem = {
   product_name: "Målarbok",
   product_id: "0"
 }
-
 
 // Field descriptions object to store all the field descriptions
 const fieldDescriptions = {
@@ -63,7 +66,12 @@ type InputWithDescriptionProps = {
   }
   disabled?: boolean
 }
-const InputWithDescription = ({ field, label, description, disabled }: InputWithDescriptionProps) => {
+const InputWithDescription = ({
+  field,
+  label,
+  description,
+  disabled
+}: InputWithDescriptionProps) => {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
@@ -98,9 +106,13 @@ const InputWithDescription = ({ field, label, description, disabled }: InputWith
         >
           <div className="flex flex-col gap-y-2">
             <p className="text-sm">{description.text}</p>
-            <span className="text-primary text-sm italic">{description.examples}</span>
+            <span className="text-primary text-sm italic">
+              {description.examples}
+            </span>
             {description.additional && (
-              <span className="text-primary text-sm italic">{description.additional}</span>
+              <span className="text-primary text-sm italic">
+                {description.additional}
+              </span>
             )}
           </div>
         </HoverCardContent>
@@ -108,7 +120,6 @@ const InputWithDescription = ({ field, label, description, disabled }: InputWith
     </div>
   )
 }
-
 
 export default function CreateBookForm() {
   const { addToCart } = useCartStore()
@@ -267,7 +278,9 @@ export default function CreateBookForm() {
           disabled={isPending}
         >
           <>
-            <Wand2 className={cn("mr-2 h-4 w-4", isPending && "animate-spin")} />
+            <Wand2
+              className={cn("mr-2 h-4 w-4", isPending && "animate-spin")}
+            />
             {isPending ? "Blandar färger" : "Förhandsgranska"}
           </>
         </Button>
