@@ -11,8 +11,8 @@ import {
 import { Button } from "@staffli/ui/components/button"
 import { Loader2 } from "lucide-react"
 import {
+  insertShippingAddressSchema,
   NewShippingAddress,
-  selectShippingAddressSchema
 } from "@staffli/staffli-backend/src/db/schema/shipping_address"
 import useOrder from "./use-order.tsx"
 import { Input } from "@staffli/ui/components/input"
@@ -29,7 +29,7 @@ interface Props {
 
 export default function ShippingAddressForm({ setPaymentData }: Props) {
   const form = useForm<NewShippingAddress>({
-    resolver: zodResolver(selectShippingAddressSchema),
+    resolver: zodResolver(insertShippingAddressSchema),
     defaultValues: isTestEnv()
       ? {
           first_name: "Elon",
@@ -49,10 +49,10 @@ export default function ShippingAddressForm({ setPaymentData }: Props) {
 
   const { mutateAsync, isPending } = useOrder(setPaymentData)
 
-  async function handleSubmit() {
+  async function handleSubmit(validData: NewShippingAddress) {
     await mutateAsync({
       images: [],
-      shippingAddress: form.getValues()
+      shippingAddress: validData
     })
   }
 
