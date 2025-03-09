@@ -1,8 +1,6 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
-import {
-  Preferences,
-} from "@staffli/commons/schemas/preference"
+import { Preferences } from "@staffli/commons/schemas/preference"
 import { CartItem } from "@staffli/commons/schemas/cart-item"
 
 export interface CartStore {

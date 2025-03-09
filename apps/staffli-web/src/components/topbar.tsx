@@ -6,7 +6,7 @@ import { Cart } from "./cart.tsx"
 
 const menuItems = [
   { name: "Målarböcker", to: "/", icon: Home, active: true },
-  { name: "Barnböcker", to: "/", icon: Home, active: false },
+  { name: "Barnböcker", to: "/", icon: Home, active: false }
 ] as const
 
 export function TopBar() {
@@ -21,16 +21,17 @@ export function TopBar() {
             staffli
           </Link>
           <nav className="hidden md:flex items-center space-x-6 text-xl">
-            {menuItems.map((item, index) => (
-              item.active ?
-              <Link
-                disabled={!item.active}
-                key={index}
-                to={item.to}
-                className="[&.active]:font-bold [&.active]:underline [&.active]:underline-offset-4"
-              >
-                {item.name}
-              </Link>:
+            {menuItems.map((item, index) =>
+              item.active ? (
+                <Link
+                  disabled={!item.active}
+                  key={index}
+                  to={item.to}
+                  className="[&.active]:font-bold [&.active]:underline [&.active]:underline-offset-4"
+                >
+                  {item.name}
+                </Link>
+              ) : (
                 <Link
                   disabled={!item.active}
                   key={index}
@@ -39,10 +40,13 @@ export function TopBar() {
                 >
                   <div className="relative inline-block">
                     <div>{item.name}</div>
-                    <div className="absolute text-xs -top-2 -right-2 bg-primary text-background rounded-full px-0.5">Kommer snart</div>
+                    <div className="absolute text-xs -top-2 -right-2 bg-primary text-background rounded-full px-0.5">
+                      Kommer snart
+                    </div>
                   </div>
                 </Link>
-            ))}
+              )
+            )}
           </nav>
         </div>
         <div className="flex items-center space-x-2">

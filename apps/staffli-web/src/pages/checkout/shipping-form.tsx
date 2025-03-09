@@ -12,7 +12,7 @@ import { Button } from "@staffli/ui/components/button"
 import { Loader2 } from "lucide-react"
 import {
   insertShippingAddressSchema,
-  NewShippingAddress,
+  NewShippingAddress
 } from "@staffli/staffli-backend/src/db/schema/shipping_address"
 import useOrder from "./use-order.tsx"
 import { Input } from "@staffli/ui/components/input"
@@ -43,8 +43,8 @@ export default function ShippingAddressForm({ setPaymentData }: Props) {
           phone: "+46701234567"
         }
       : {
-      country: "Sverige"
-      }
+          country: "Sverige"
+        }
   })
 
   const { mutateAsync, isPending } = useOrder(setPaymentData)
@@ -244,9 +244,7 @@ export default function ShippingAddressForm({ setPaymentData }: Props) {
             </span>
           </Button>
         ) : (
-          <Button type="submit">
-            Gå vidare till betalning
-          </Button>
+          <Button type="submit">Gå vidare till betalning</Button>
         )}
       </form>
     </Form>

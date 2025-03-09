@@ -12,10 +12,13 @@ import { Payment } from "../db/schema/payment"
  * @returns A promise that resolves to an object containing the order, its order lines, and shipping addresses.
  * @throws An error if the order, order lines, or shipping addresses are not found.
  */
-export async function getOrder(db:DatabaseClient, orderId: Order["id"]): Promise<{
+export async function getOrder(
+  db: DatabaseClient,
+  orderId: Order["id"]
+): Promise<{
   order: Order
   orderLines: OrderLine[]
-  shippingAddress: ShippingAddress,
+  shippingAddress: ShippingAddress
   payment: Payment
 }> {
   const result = await db.query.orders.findFirst({
@@ -35,24 +38,26 @@ export async function getOrder(db:DatabaseClient, orderId: Order["id"]): Promise
   const orderLines = result?.orderLines
   const payment = result?.payment
 
-  if(!shippingAddress) {
+  if (!shippingAddress) {
     throw new Error(`Shipping address for order ${orderId} not found`)
   }
 
-  if(!payment) {
+  if (!payment) {
     throw new Error(`Payment for order ${orderId} not found`)
   }
 
-  if(!orderLines || orderLines.length === 0) {
+  if (!orderLines || orderLines.length === 0) {
     throw new Error(`Order lines for order ${orderId} not found`)
   }
 
-  if(shippingAddress.orderId !== orderId) {
-    throw new Error(`Shipping address for order ${orderId} does not match order ID`)
+  if (shippingAddress.orderId !== orderId) {
+    throw new Error(
+      `Shipping address for order ${orderId} does not match order ID`
+    )
   }
 
-  if (!orderLines.every(orderLine => orderLine.orderId === orderId)) {
-    throw new Error(`Some order lines do not belong to orderId ${orderId}`);
+  if (!orderLines.every((orderLine) => orderLine.orderId === orderId)) {
+    throw new Error(`Some order lines do not belong to orderId ${orderId}`)
   }
 
   return {

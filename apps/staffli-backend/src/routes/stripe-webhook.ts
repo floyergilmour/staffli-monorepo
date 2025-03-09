@@ -6,7 +6,7 @@ import { stripePaymentIntent } from "../trigger/stripe-payment-intent"
 const app = new Hono<{ Bindings: Environment }>().post("/", async (c) => {
   const { STRIPE_SECRET_KEY, STRIPE_SIGNING_SECRET } = c.env
   const stripe = new Stripe(STRIPE_SECRET_KEY)
-  const signature = c.req.raw.headers.get("stripe-signature");
+  const signature = c.req.raw.headers.get("stripe-signature")
   try {
     if (!signature) {
       return c.text("", 400)
@@ -32,8 +32,6 @@ const app = new Hono<{ Bindings: Environment }>().post("/", async (c) => {
       }
     }
     return c.text("succes", 201)
-
-
   } catch (error) {
     if (error instanceof Error) {
       return c.json(

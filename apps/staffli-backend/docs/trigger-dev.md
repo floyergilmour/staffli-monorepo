@@ -4,7 +4,7 @@ We use tirgger.dev to schedule and trigger tasks. This document explains how to 
 
 ## Prerequisites
 
-Add your personal `TRIGGER_SECRET_KEY` key as specified in the [main readme.md](./../README.md) 
+Add your personal `TRIGGER_SECRET_KEY` key as specified in the [main readme.md](./../README.md)
 
 ```dotenv
 TRIGGER_SECRET_KEY=<YOUR TRIGGER SECRET KEY>

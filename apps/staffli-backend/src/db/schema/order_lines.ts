@@ -5,7 +5,6 @@ import { DATETIME_FIELDS } from "../datetime-fields"
 import { relations } from "drizzle-orm"
 import { images } from "./images"
 
-
 export const order_lines = pgTable("order_lines", {
   id: text()
     .$defaultFn(() => crypto.randomUUID().toString())

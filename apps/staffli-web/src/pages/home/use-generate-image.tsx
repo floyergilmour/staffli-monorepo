@@ -7,7 +7,9 @@ import { toast } from "sonner"
 import { hcWithType } from "@staffli/staffli-backend/src/hono-client"
 import { ApiError } from "../../errors/ApiError.ts"
 
-async function generatePreviewImages(preferences: Preferences): Promise<ImageGenerationResponse[]> {
+async function generatePreviewImages(
+  preferences: Preferences
+): Promise<ImageGenerationResponse[]> {
   const client = hcWithType(import.meta.env.VITE_BASE_API_URL)
   const response = await client.generate_preview.$post(
     {
@@ -21,7 +23,7 @@ async function generatePreviewImages(preferences: Preferences): Promise<ImageGen
   )
 
   if (!response.ok) {
-   const data = await response.json()
+    const data = await response.json()
     if (data.name && data.message) {
       throw new ApiError(data)
     }
@@ -44,8 +46,7 @@ export default function useGenerateImage(): UseMutationResult<
       setImages(data)
     },
     onError: (error) => {
-
-      console.error("Generation error:", error);
+      console.error("Generation error:", error)
 
       const errorName = error instanceof ApiError ? error.name : "Error"
       const errorMessage = error.message || "Something went wrong"

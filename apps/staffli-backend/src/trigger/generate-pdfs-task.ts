@@ -24,7 +24,7 @@ export const generatePdfTask = task({
     maxTimeoutInMs: 30_000,
     randomize: true
   },
-  run: async (payload: { env: Environment, orderId: Order["id"] }) => {
+  run: async (payload: { env: Environment; orderId: Order["id"] }) => {
     const env = payload.env
     const db = database(env.DATABASE_URL)
     const bucketClient = new GCPStorageClient({
@@ -58,7 +58,11 @@ export const generatePdfTask = task({
       )
       const orderDir = `orderId/${payload.orderId}/orderLineId/${orderLineId}`
       const pdfDir = `${orderDir}/pdf`
-      const blockPdfUrl = await bucketService.saveToBucket(pageBlockPdf, `${pdfDir}/content.pdf`, "application/pdf")
+      const blockPdfUrl = await bucketService.saveToBucket(
+        pageBlockPdf,
+        `${pdfDir}/content.pdf`,
+        "application/pdf"
+      )
 
       await db
         .update(order_lines)
@@ -72,11 +76,15 @@ export const generatePdfTask = task({
         `${bucketService.bucketBasePath}/orderId/${payload.orderId}/orderLineId/${orderLineId}/covers/front_cover`,
         `${bucketService.bucketBasePath}/orderId/${payload.orderId}/orderLineId/${orderLineId}/covers/back_cover`,
         `${bucketService.bucketBasePath}/templates`,
-        orderLine.recipientName!,
+        orderLine.recipientName!
       )
 
       const pdf_path = `orderId/${payload.orderId}/orderLineId/${orderLineId}/pdf/cover.pdf`
-      const pdf_cover_url = await bucketService.saveToBucket(coverPdf, pdf_path, "application/pdf")
+      const pdf_cover_url = await bucketService.saveToBucket(
+        coverPdf,
+        pdf_path,
+        "application/pdf"
+      )
 
       await db
         .update(order_lines)
@@ -84,7 +92,6 @@ export const generatePdfTask = task({
           coverPdfUrl: pdf_cover_url
         })
         .where(eq(order_lines.orderId, payload.orderId))
-
     }
 
     console.log("PDFs generated. Triggering print order task.")

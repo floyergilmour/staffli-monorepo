@@ -16,7 +16,7 @@ import { generateImageTask } from "../trigger/generate-image-task"
 import { generatePdfTask } from "../trigger/generate-pdfs-task"
 import { createPaymentService } from "../services/stripe"
 import { stripeClient } from "../clients/stripe-client"
-import { configure } from "@trigger.dev/sdk/v3";
+import { configure } from "@trigger.dev/sdk/v3"
 import { OrderError } from "../errors/OrderError"
 import { fromStripePaymentStatus, NewPayment, payments } from "../db/schema/payment"
 
@@ -39,8 +39,8 @@ const app = new Hono<{ Bindings: Environment }>().post(
     const { cartItems, shippingAddress } = c.req.valid("json")
 
     configure({
-      accessToken: c.env.TRIGGER_SECRET_KEY,
-    });
+      accessToken: c.env.TRIGGER_SECRET_KEY
+    })
 
     const stripe = stripeClient(c.env.STRIPE_SECRET_KEY)
     const paymentService = createPaymentService(stripe)
@@ -83,7 +83,6 @@ const app = new Hono<{ Bindings: Environment }>().post(
           .insert(payments)
           .values(newPayment)
           .returning()
-
 
         const NOW = Date.now()
 
@@ -149,7 +148,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
             })
         }
         generatePdfTask.trigger(
-          {env: c.env, orderId: order.id },
+          { env: c.env, orderId: order.id },
           {
             ttl: "2h",
             queue: {
@@ -170,15 +169,18 @@ const app = new Hono<{ Bindings: Environment }>().post(
 
         console.log("Order created:", order)
 
-
         return {
           orderId: order.id,
           paymentIntent: paymentIntent
         }
       })
 
-      if(!paymentIntent.client_secret) {
-        throw new OrderError("MissingPaymentIntent", "Failed to create payment intent", 400)
+      if (!paymentIntent.client_secret) {
+        throw new OrderError(
+          "MissingPaymentIntent",
+          "Failed to create payment intent",
+          400
+        )
       }
 
       return c.json(
@@ -191,20 +193,24 @@ const app = new Hono<{ Bindings: Environment }>().post(
       )
     } catch (error) {
       console.error("Order creation error:", error)
-      if(error instanceof OrderError ) {
+      if (error instanceof OrderError) {
         return c.json(
           {
             name: error.name,
             message: error.message
-          }, error.statusCode)
+          },
+          error.statusCode
+        )
       }
 
-      if( error instanceof Error) {
+      if (error instanceof Error) {
         return c.json(
           {
             name: error.name,
             message: error.message
-          }, 400)
+          },
+          400
+        )
       }
 
       return c.json(

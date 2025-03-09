@@ -34,5 +34,5 @@ export const orderRelations = relations(orders, ({ many, one }) => ({
   payment: one(payments, {
     fields: [orders.id],
     references: [payments.orderId]
-  }),
+  })
 }))

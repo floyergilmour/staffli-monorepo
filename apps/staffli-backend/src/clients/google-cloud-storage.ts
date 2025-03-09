@@ -7,9 +7,9 @@ interface GCPStorageConfig {
 }
 
 export class GCPStorageClient {
-  private storage: Storage
   bucket: Bucket
   bucketName: string
+  private storage: Storage
 
   /**
    * Creates a new GCP Storage client
@@ -45,5 +45,4 @@ export class GCPStorageClient {
     this.storage = new Storage(storageOptions)
     this.bucket = this.storage.bucket(this.bucketName)
   }
-
 }

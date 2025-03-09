@@ -11,12 +11,10 @@ import ShippingAddressForm from "./shipping-form"
 import { ArrowLeft } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@staffli/ui/components/button"
-import { useNavigate } from "@tanstack/react-router"
-import { useRouter } from "@tanstack/react-router"
+import { useNavigate, useRouter } from "@tanstack/react-router"
 import { Order } from "@staffli/staffli-backend/src/db/schema/orders.ts"
 
 const StripeComponents = React.lazy(() => import("./stripe-components"))
-
 
 export default function Checkout() {
   const navigate = useNavigate()
@@ -28,7 +26,7 @@ export default function Checkout() {
   }>({})
   const router = useRouter()
 
-  function getUrl(orderId: Order["id"]){
+  function getUrl(orderId: Order["id"]) {
     return router.buildLocation({
       to: "/confirmation",
       search: {
@@ -36,8 +34,8 @@ export default function Checkout() {
         orderId: orderId
       }
     }).href
-
   }
+
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="sm:flex gap-3 space-y-3">
@@ -80,10 +78,10 @@ export default function Checkout() {
                       <span>{error.message}</span>
                     </div>
                   )
-                  if(paymentData.orderId){
-                  navigate({
-                    to: getUrl(paymentData.orderId)
-                  })
+                  if (paymentData.orderId) {
+                    navigate({
+                      to: getUrl(paymentData.orderId)
+                    })
                   }
                 }}
               />

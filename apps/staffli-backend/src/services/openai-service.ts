@@ -82,25 +82,27 @@ export async function generateImage(
     if (err.code === "insufficient_quota") {
       throw new OpenAIError(
         "InsufficientQuotaError",
-        "OpenAI API quota exceeded. Please try again later or contact support.",
+        "OpenAI API quota exceeded. Please try again later or contact support."
       )
     } else if (err.code === "rate_limit_exceeded") {
       throw new OpenAIError(
         "RateLimitError",
-        "Too many requests. Please wait a moment and try again.")
+        "Too many requests. Please wait a moment and try again."
+      )
     } else if (err.code === "content_policy_violation") {
       throw new OpenAIError(
         "ContentPolicyViolationError",
-        "The image request was flagged by content filters. Please try a different prompt.",
+        "The image request was flagged by content filters. Please try a different prompt."
       )
     } else if (err.status === 400) {
-      throw new OpenAIError("UnknownError",
-        "Invalid request. Please check your input and try again.",
+      throw new OpenAIError(
+        "UnknownError",
+        "Invalid request. Please check your input and try again."
       )
     } else if (err.status === 401) {
       throw new OpenAIError(
         "AuthenticationError",
-        "Authentication error. Please check your API key configuration.",
+        "Authentication error. Please check your API key configuration."
       )
     } else if (err.status === 429) {
       throw new OpenAIError(
@@ -115,9 +117,6 @@ export async function generateImage(
     }
 
     // If no specific error was caught, throw a generic error with any available details
-    throw new OpenAIError(
-      "OpenAIError",
-      "Failed to generate image"
-    )
+    throw new OpenAIError("OpenAIError", "Failed to generate image")
   }
 }
