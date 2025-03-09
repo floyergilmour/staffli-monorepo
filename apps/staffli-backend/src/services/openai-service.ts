@@ -2,6 +2,7 @@ import OpenAI from "openai"
 import { z } from "zod"
 import { Environment } from "../env"
 import { OpenAIError } from "../errors/OpenAi"
+import * as HttpStatusCodes from "stoker/http-status-codes";
 
 const ImageGenerationResponseSchema = z.object({
   url: z.string(),
@@ -82,41 +83,48 @@ export async function generateImage(
     if (err.code === "insufficient_quota") {
       throw new OpenAIError(
         "InsufficientQuotaError",
-        "OpenAI API quota exceeded. Please try again later or contact support."
+        "OpenAI API quota exceeded. Please try again later or contact support.",
+        HttpStatusCodes.PAYMENT_REQUIRED
       )
     } else if (err.code === "rate_limit_exceeded") {
       throw new OpenAIError(
         "RateLimitError",
-        "Too many requests. Please wait a moment and try again."
+        "Too many requests. Please wait a moment and try again.",
+        HttpStatusCodes.TOO_MANY_REQUESTS
       )
     } else if (err.code === "content_policy_violation") {
       throw new OpenAIError(
         "ContentPolicyViolationError",
-        "The image request was flagged by content filters. Please try a different prompt."
+        "The image request was flagged by content filters. Please try a different prompt.",
+        HttpStatusCodes.FORBIDDEN
       )
     } else if (err.status === 400) {
       throw new OpenAIError(
         "UnknownError",
-        "Invalid request. Please check your input and try again."
+        "Invalid request. Please check your input and try again.",
+        HttpStatusCodes.BAD_REQUEST
       )
     } else if (err.status === 401) {
       throw new OpenAIError(
         "AuthenticationError",
-        "Authentication error. Please check your API key configuration."
+        "Authentication error. Please check your API key configuration.",
+        HttpStatusCodes.UNAUTHORIZED
       )
     } else if (err.status === 429) {
       throw new OpenAIError(
         "RateLimitError",
-        "Rate limit exceeded. Please wait a moment before trying again."
+        "Rate limit exceeded. Please wait a moment before trying again.",
+        HttpStatusCodes.TOO_MANY_REQUESTS
       )
     } else if (err.status >= 500) {
       throw new OpenAIError(
         "UnknownError",
-        "OpenAI service is currently experiencing issues. Please try again later."
+        "OpenAI service is currently experiencing issues. Please try again later.",
+        HttpStatusCodes.INTERNAL_SERVER_ERROR
       )
     }
 
     // If no specific error was caught, throw a generic error with any available details
-    throw new OpenAIError("OpenAIError", "Failed to generate image")
+    throw new OpenAIError("OpenAIError", "Failed to generate image", HttpStatusCodes.INTERNAL_SERVER_ERROR)
   }
 }
