@@ -23,6 +23,7 @@ import {
 } from "@staffli/ui/components/hover-card"
 import { useState } from "react"
 import { cn } from "@staffli/ui/lib/utils"
+import { trackEvent } from "src/lib/analytics"
 
 const DEFAULT_CART_ITEM: CartItem = {
   price: 29900,
@@ -158,6 +159,7 @@ export default function CreateBookForm() {
   }
 
   const handleAddToCart = () => {
+
     const cart = CartItemSchema.safeParse(form.getValues())
     if (!cart.success) {
       toast.error(
@@ -169,7 +171,17 @@ export default function CreateBookForm() {
       return
     }
 
+    trackEvent("AddToCart", {
+      content_ids: [cart.data.product_id],
+      content_type: cart.data.product_name,
+      value: cart.data.quantity * cart.data.price,
+      currency: cart.data.currency,
+      preferences: cart.data.preferences,
+      contents: { id: cart.data.product_id, quantity: cart.data.quantity },
+    })
+
     addToCart(cart.data)
+
     toast.success(
       <div className="prose">
         <h3>Tillagt i varukorgen</h3>

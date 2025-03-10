@@ -126,6 +126,9 @@ importers:
       '@tanstack/react-router':
         specifier: ^1.90.0
         version: 1.112.15(react-dom@18.3.1)(react@18.3.1)
+      '@types/facebook-pixel':
+        specifier: ^0.0.31
+        version: 0.0.31
       class-variance-authority:
         specifier: ^0.7.0
         version: 0.7.1
@@ -4542,6 +4545,10 @@ packages:
 
   /@types/estree@1.0.6:
     resolution: {integrity: sha512-AYnb1nQyY49te+VRAVgmzfcgjYS91mY5P0TKUDCLEM+gNnA+3T6rWITXRLYCpahpqSQbN5cE+gHpnPyXjHWxcw==}
+
+  /@types/facebook-pixel@0.0.31:
+    resolution: {integrity: sha512-NyfutSDY9Cabk7IUsEMy2pcVPGVVQjsFI3caZkeZvJ9lffz/CZjJA84mUhluTRM/iHjZ96VwBMPORpDSioNeyg==}
+    dev: false
 
   /@types/hast@3.0.4:
     resolution: {integrity: sha512-WPs+bbQw5aCj+x6laNGWLH3wviHtoCv/P3+otBhbOhJgG8qtpdAMlTCxLtsTWA7LH1Oh/bFCHsBn0TPS5m30EQ==}

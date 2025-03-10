@@ -11,12 +11,26 @@ import useCartStore from "../../stores/cart-store.ts"
 import { Route } from "../../routes/confirmation.tsx"
 import { Link } from "@tanstack/react-router"
 import { Order } from "@staffli/staffli-backend/src/db/schema/orders.ts"
+import { trackEvent } from "../../lib/analytics.ts"
 
 export default function Confirmation() {
   const { status, orderId } = Route.useSearch()
   const { items, clearCart } = useCartStore()
 
   if (items.length > 0) {
+    const purchaseData = {
+      content_ids: items.map(item => item.product_id),
+      content_type: "product",
+      value: items.reduce((acc, item) => acc + item.price * item.quantity, 0),
+      currency: items[0].currency,
+      contents:  items.map(item => {
+        return { id: item.product_id, quantity: item.quantity }
+      }),
+      orderId: orderId,
+      num_items: items.reduce((acc, item) => acc + item.quantity, 0),
+    }
+    trackEvent("Purchase", purchaseData )
+
     clearCart()
   }
 

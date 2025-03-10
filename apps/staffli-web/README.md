@@ -9,4 +9,5 @@ npx @tanstack/router-cli generate
 
 # Facebook ads
 
+- Run this in the console on both `staffli.se` and `www.staffli.se` to opt out of FB Pixel tracking on your local machine: `document.cookie = "disable_fb_pixel=true; path=/; expires=Fri, 31 Dec 9999 23:59:59 GMT";`
 - Install [Meta pixel helper Chrome extension](https://developers.facebook.com/docs/meta-pixel/support/pixel-helper) to inspect whether Pixel is working properly and events are firing.
