@@ -19,6 +19,7 @@ import useCartStore from "../stores/cart-store"
 import { prettyCurrency } from "@staffli/commons/utils/currency"
 import { Link } from "@tanstack/react-router"
 import { Route as checkoutRoute } from "./../routes/checkout"
+import { trackEvent } from "../lib/analytics.ts"
 
 export function Cart() {
   const { items, removeFromCart, totalQuantity, totalAmount } = useCartStore()
@@ -26,6 +27,17 @@ export function Cart() {
   const [cartOpen, setCartOpen] = useState(false)
 
   const handleCheckout = () => {
+    const checkout = {
+      value: totalAmount(),
+      currency: items.length > 1 ? items[0].currency : null,
+      content_ids: items.map((item) => item.product_id),
+      num_items: totalQuantity(),
+      contents: items.map((item) => {
+        return { id: item.product_id, quantity: item.quantity }
+      })
+    }
+
+    trackEvent("InitiateCheckout", checkout)
     setCartOpen(false)
     //setLocation("/checkout")
   }
