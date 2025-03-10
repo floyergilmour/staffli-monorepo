@@ -6,8 +6,20 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>Staffli - Magiska målarböcker</title>
   
-  <!-- Meta Pixel Code -->
-  <script>
+<!-- Meta Pixel Code -->
+<script>
+  (function() {
+    // Check if the disable_fb_pixel cookie is set
+    function getCookie(name) {
+      return document.cookie.split('; ').find(row => row.startsWith(name + '='))?.split('=')[1];
+    }
+
+    if (getCookie("disable_fb_pixel") === "true") {
+      console.log("[Analytics] Facebook Pixel disabled due to cookie setting.");
+      return; // Stop execution if tracking is disabled
+    }
+
+    // Load Facebook Pixel if tracking is allowed
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -16,9 +28,11 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
+
     fbq('init', '960655512848140');
     fbq('track', 'PageView');
-  </script>
+  })();
+</script>
   <!-- End Meta Pixel Code -->
   </head>
   <body>
