@@ -162,7 +162,7 @@ export default function CreateBookForm() {
       search_string: `${cart.data.preferences.recipientName} | ${cart.data.preferences.theme} | ${cart.data.preferences.characters}`,
       value: DEFAULT_CART_ITEM.price,
     })
-    
+
     mutate(cart.data.preferences)
   }
 
