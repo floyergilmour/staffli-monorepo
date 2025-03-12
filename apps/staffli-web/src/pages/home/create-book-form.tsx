@@ -40,20 +40,21 @@ const DEFAULT_CART_ITEM: CartItem = {
   product_id: "0"
 }
 
-// Field descriptions object to store all the field descriptions
 const fieldDescriptions = {
   recipientName: {
-    text: "Namnet på mottagaren till målarboken.",
-    examples: "Exempelvis: Alva, Emma, Albin, etc."
+    text: "Namnet på mottagaren till målarboken",
+    examples: "Exempel: Valter, Stella, Henry & Elmer",
+    additional: "Separera med &-tecken om flera"
   },
   theme: {
-    text: "Vilken miljö eller omgivning befinner sig karaktärerna i",
-    examples: "Exempelvis: Öken, rymden, sagoland"
+    text: "Omgivningen som karaktärerna ska befinna sig i",
+    examples: "Exempel: Öken, rymden, sagoland",
+    additional: "Separera med kommatecken om fler än en"
   },
   characters: {
-    text: "Vilka karaktärer ska vara med i boken",
-    examples: "Exempelvis: dinosaurier, prisessa, groda, enhörningar",
-    additional: "Separera med komma tecken"
+    text: "Karaktärer som ska vara med i boken",
+    examples: "Exempel: dinosaurier, prinsessor, grodor, enhörningar",
+    additional: "Separera med kommatecken om fler än en"
   }
 }
 
