@@ -58,6 +58,36 @@ export async function generatePageblockPDF(
   // Comment this line if you want to compare the template and the new pages in the output PDF.
   pdfDoc.removePage(0)
 
+  // If we only have one or a few images, we want to repeat the first image on all pages to get 24 pages total.
+  if (imageUrls.length < 24) {
+    const firstImageBytes = await getFileBytes(imageUrls[0]); // Get the first image
+  
+    for (let i = imageUrls.length; i < 24; i++) {
+      const newPage = pdfDoc.addPage([width, height]);
+  
+      // Draw a black rectangle as the background
+      const blackStart = 28.35; // 1 cm in points
+      newPage.drawRectangle({
+        x: blackStart,
+        y: blackStart,
+        width: width - 2 * blackStart,
+        height: height - 2 * blackStart,
+        color: rgb(0, 0, 0),
+      });
+  
+      // Place the first image again
+      const imageOffset = blackStart + 2.835; // 1 mm in points
+      const embeddedImage = await pdfDoc.embedPng(firstImageBytes);
+  
+      newPage.drawImage(embeddedImage, {
+        x: imageOffset,
+        y: imageOffset,
+        width: width - 2 * imageOffset,
+        height: height - 2 * imageOffset,
+      });
+    }
+  }
+
   // Save the updated PDF
   return await pdfDoc.save()
 }
