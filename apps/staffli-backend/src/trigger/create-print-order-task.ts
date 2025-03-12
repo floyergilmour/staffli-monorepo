@@ -150,10 +150,10 @@ export const createPrintOrderTask = task({
 
     if (!response.ok) {
       logger.log(`Failed to create print order: request`, printOrder)
-      throw new Error(`Failed to create print order: ${response.statusText}`)
+      throw new Error(`Failed to create print order: ${response.status} ${response.statusText}`)
     }
 
-    logger.log(`Created print order, response: ${response}`)
+    logger.log(`Created print order, response: ${response.toString()}`)
 
     // Return the response from CloudPrinter
     return await response.json()
