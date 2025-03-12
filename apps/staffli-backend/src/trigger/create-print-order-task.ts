@@ -65,8 +65,10 @@ export const createPrintOrderTask = task({
     // For each orderline create an item in the print order
     for (const orderLine of orderLines) {
       console.log(`Adding order item for ordline with id ${orderLine.id}`)
-      const coverPdfUrl = orderLine.coverPdfUrl
-      const blockPdfUrl = orderLine.blockPdfUrl
+
+      // t=Date.now() is added to the URL to prevent caching and get the latest version of the PDF
+      const coverPdfUrl = `${orderLine.coverPdfUrl}/?t=${Date.now()}`
+      const blockPdfUrl = `${orderLine.blockPdfUrl}/?t=${Date.now()}`
 
       if (!coverPdfUrl) {
         throw new Error(
