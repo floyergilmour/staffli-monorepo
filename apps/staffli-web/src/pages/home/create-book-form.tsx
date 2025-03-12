@@ -155,6 +155,13 @@ export default function CreateBookForm() {
       )
       return
     }
+
+    trackEvent("Search", {
+      currency: cart.data.currency,
+      search_string: `${cart.data.preferences.recipientName} | ${cart.data.preferences.theme} | ${cart.data.preferences.characters}`,
+      value: DEFAULT_CART_ITEM.price,
+    })
+    
     mutate(cart.data.preferences)
   }
 
