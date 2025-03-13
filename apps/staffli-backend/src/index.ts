@@ -3,6 +3,7 @@ import generatePreviewRoute from "./routes/generate-preview-route"
 import orders from "./routes/orders"
 import status from "./routes/status"
 import stripeWebhook from "./routes/stripe-webhook"
+import payments from "./routes/payments"
 import { ENV_VARS, Environment } from "./env"
 import { cors } from "hono/cors"
 import { onError } from "stoker/middlewares"
@@ -42,6 +43,7 @@ const app = new Hono()
   .route("/orders", orders)
   .route("/status", status)
   .route("/webhooks/stripe", stripeWebhook)
+  .route("/payments", payments)
   .onError(onError)
 
 export default app
