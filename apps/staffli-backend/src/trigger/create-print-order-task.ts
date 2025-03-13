@@ -66,9 +66,8 @@ export const createPrintOrderTask = task({
     for (const orderLine of orderLines) {
       console.log(`Adding order item for orderline with id ${orderLine.id}`)
 
-      // t=Date.now() is added to the URL to prevent caching and get the latest version of the PDF
-      const coverPdfUrl = `${orderLine.coverPdfUrl}/?t=${Date.now()}`
-      const blockPdfUrl = `${orderLine.blockPdfUrl}/?t=${Date.now()}`
+      const coverPdfUrl = `${orderLine.coverPdfUrl}}`
+      const blockPdfUrl = `${orderLine.blockPdfUrl}}`
 
       if (!coverPdfUrl) {
         throw new Error(
@@ -83,10 +82,11 @@ export const createPrintOrderTask = task({
       }
 
       // Download the PDFs from the URLs
-      const coverPdfBuffer = await fetch(coverPdfUrl).then((res) =>
+      // t=Date.now() is added to URLs to prevent caching and get the latest version of the PDFs
+      const coverPdfBuffer = await fetch(`${coverPdfUrl}{?t=${Date.now()}`).then((res) =>
         res.arrayBuffer()
       )
-      const blockPdfBuffer = await fetch(blockPdfUrl).then((res) =>
+      const blockPdfBuffer = await fetch(`${blockPdfUrl}{?t=${Date.now()}`).then((res) =>
         res.arrayBuffer()
       )
 
