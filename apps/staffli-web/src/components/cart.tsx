@@ -1,4 +1,7 @@
 import { ShoppingCart, X } from "lucide-react"
+import { useState } from "react"
+import { Link } from "@tanstack/react-router"
+
 import {
   Sheet,
   SheetContent,
@@ -8,7 +11,6 @@ import {
 } from "@staffli/ui/components/sheet"
 import { Button } from "@staffli/ui/components/button"
 import { ScrollArea } from "@staffli/ui/components/scroll-area"
-import { useState } from "react"
 import {
   Card,
   CardContent,
@@ -17,7 +19,6 @@ import {
 } from "@staffli/ui/components/card"
 import useCartStore from "../stores/cart-store"
 import { prettyCurrency } from "@staffli/commons/utils/currency"
-import { Link } from "@tanstack/react-router"
 import { Route as checkoutRoute } from "./../routes/checkout"
 import { trackEvent } from "../lib/analytics.ts"
 
