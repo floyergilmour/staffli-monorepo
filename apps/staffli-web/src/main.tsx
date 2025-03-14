@@ -2,6 +2,8 @@ import { StrictMode } from "react"
 import ReactDOM from "react-dom/client"
 import { createRouter, RouterProvider } from "@tanstack/react-router"
 import "./index.css"
+import "./background.css"
+import "./wavy-loader.css"
 // Import the generated route tree
 import { routeTree } from "./routeTree.gen"
 import { Toaster } from "sonner"

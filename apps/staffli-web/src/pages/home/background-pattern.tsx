@@ -1,4 +1,3 @@
-import "./background.css"
 import { cn } from "@staffli/ui/lib/utils"
 
 type Props = {
