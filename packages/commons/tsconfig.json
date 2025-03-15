@@ -1,5 +1,6 @@
 {
   "extends": "@staffli/typescript-config/react-library.json",
+  "type": "module",
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
