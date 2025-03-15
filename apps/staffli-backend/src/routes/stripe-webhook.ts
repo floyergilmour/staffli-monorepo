@@ -31,7 +31,7 @@ const app = new Hono<{ Bindings: Environment }>().post("/", async (c) => {
         break
       }
     }
-    return c.text("succes", 201)
+    return c.text("success", 201)
   } catch (error) {
     if (error instanceof Error) {
       return c.json(
