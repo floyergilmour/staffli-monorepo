@@ -1,6 +1,5 @@
 {
   "extends": "@staffli/typescript-config/react-library.json",
-  "type": "module",
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
@@ -8,23 +7,13 @@
         "./src/*"
       ]
     },
-  "target": "es2022",
-  "verbatimModuleSyntax": true,
-  "strict": true,
-  /* Base Options: */
-  "esModuleInterop": true,
-  "skipLibCheck": true,
-  "allowJs": true,
-  "resolveJsonModule": true,
-  "moduleDetection": "force",
-  "isolatedModules": true,
-  /* Strictness */
-  "noUncheckedIndexedAccess": true,
-  "noImplicitOverride": true,
-  /* if NOT transpiling with TypeScript */
-  "moduleResolution": "Bundler",
-  "module": "EsNext",
-  "noEmit": true
+    "target": "es2022",
+    "verbatimModuleSyntax": true,
+    "strict": true,
+    /* You can keep these if they're not in the base config */
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noEmit": true
   },
   "include": [
     "src"
