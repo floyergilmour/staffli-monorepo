@@ -10,13 +10,6 @@
   "target": "es2022",
   "verbatimModuleSyntax": true,
   "strict": true,
-  },
-  "include": [
-    "src"
-  ],
-  "exclude": [
-    "node_modules"
-  ],
   /* Base Options: */
   "esModuleInterop": true,
   "skipLibCheck": true,
@@ -31,4 +24,11 @@
   "moduleResolution": "Bundler",
   "module": "EsNext",
   "noEmit": true
+  },
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "node_modules"
+  ],
 }
