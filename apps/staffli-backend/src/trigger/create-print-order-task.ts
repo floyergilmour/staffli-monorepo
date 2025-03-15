@@ -68,8 +68,8 @@ export const createPrintOrderTask = task({
     for (const orderLine of orderLines) {
       logger.log(`Adding order item for orderline with id ${orderLine.id}`)
 
-      const coverPdfUrl = `${orderLine.coverPdfUrl}}`
-      const blockPdfUrl = `${orderLine.blockPdfUrl}}`
+      const coverPdfUrl = orderLine.coverPdfUrl
+      const blockPdfUrl = orderLine.blockPdfUrl
 
       if (!coverPdfUrl) {
         throw new Error(
