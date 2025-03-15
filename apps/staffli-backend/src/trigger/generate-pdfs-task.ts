@@ -96,7 +96,7 @@ export const generatePdfTask = task({
 
     console.log("PDFs generated. Triggering print order task.")
 
-    createPrintOrderTask.trigger(
+    await createPrintOrderTask.trigger(
       {
         env: env,
         orderId: payload.orderId
@@ -109,5 +109,7 @@ export const generatePdfTask = task({
         }
       }
     )
+
+    console.log("generate-pdfs-task and create-print-ord-task both finished")
   }
 })
