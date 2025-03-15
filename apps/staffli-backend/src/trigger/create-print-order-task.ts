@@ -15,10 +15,12 @@ import { Order } from "../db/schema/orders"
 export const createPrintOrderTask = task({
   id: "create-print-order",
   run: async (payload: { env: Environment; orderId: Order["id"] }) => {
+    logger.log("Creating print order task start...")
     const orderId = payload.orderId
     const env = payload.env
     const db = database(env.DATABASE_URL)
 
+    logger.log("Fetching order details...")
     const { order, orderLines, shippingAddress, payment } = await getOrder(
       db,
       orderId
@@ -36,7 +38,7 @@ export const createPrintOrderTask = task({
       )
     }
 
-    console.log("Creating print order...")
+    logger.log("Creating print order object...")
 
     // Create print order object and fill in main details
     const printOrder: CloudPrinterOrder = {
@@ -64,7 +66,7 @@ export const createPrintOrderTask = task({
 
     // For each orderline create an item in the print order
     for (const orderLine of orderLines) {
-      console.log(`Adding order item for orderline with id ${orderLine.id}`)
+      logger.log(`Adding order item for orderline with id ${orderLine.id}`)
 
       const coverPdfUrl = `${orderLine.coverPdfUrl}}`
       const blockPdfUrl = `${orderLine.blockPdfUrl}}`
@@ -80,6 +82,8 @@ export const createPrintOrderTask = task({
           `Order ${orderId} with orderline with id ${orderLine.id} does not have a page block PDF URL.`
         )
       }
+      
+      logger.log("Downloading PDF files...")
 
       // Download the PDFs from the URLs
       // t=Date.now() is added to URLs to prevent caching and get the latest version of the PDFs
@@ -135,7 +139,7 @@ export const createPrintOrderTask = task({
       printOrder.items.push(item)
     }
 
-    console.log("Posting request to CloudPrinter...")
+    logger.log("Posting request to CloudPrinter...")
     // Post the CloudPrinterOrder object to CloudPrinter API
     const response = await fetch(
       "https://api.cloudprinter.com/cloudcore/1.0/orders/add",
