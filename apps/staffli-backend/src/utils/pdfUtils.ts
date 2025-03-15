@@ -279,9 +279,16 @@ async function loadPdfTemplate(
   const font = await pdfDoc.embedFont(customFontBytes)
 
   const templatePage = pdfDoc.getPage(0)
-  const { width, height } = templatePage.getSize()
+  let { width, height } = templatePage.getSize()
 
-  return { pdfDoc, docWidth: width, docHeight: height, font }
+  const coversDocWidth = 408.6 * mmToPoints 
+  const coversDocHeight = 206 * mmToPoints
+
+  templatePage.setSize(coversDocWidth, coversDocHeight)
+  const { width: newWidth, height: newHeight } = templatePage.getSize()
+  console.log(`Template page size after resizing: ${newWidth / mmToPoints} x ${newHeight / mmToPoints}`)
+
+  return { pdfDoc, docWidth: newWidth, docHeight: newHeight, font }
 }
 
 /**
@@ -441,3 +448,8 @@ async function drawFittedText(
     color: rgb(0, 0, 0)
   })
 }
+
+// loadPdfTemplate(
+//   "https://storage.googleapis.com/coloring-book/templates/textbook_pb_s200_s_bw_cover.pdf",
+//   "https://storage.googleapis.com/coloring-book/templates"
+// )
