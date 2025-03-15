@@ -24,7 +24,7 @@ const app = new Hono<{ Bindings: Environment }>().post("/", async (c) => {
           env: c.env,
           stripeSession: event.data.object
         })
-        return c.json({ runId: id }, 201)
+        return c.text("success", 201)
       }
       default: {
         console.log(`${event.type} event received`, event.data.object)
