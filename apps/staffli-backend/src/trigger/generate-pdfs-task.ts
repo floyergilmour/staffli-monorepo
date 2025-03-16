@@ -1,7 +1,6 @@
 import { task } from "@trigger.dev/sdk/v3"
 import { eq } from "drizzle-orm"
 
-import { createPrintOrderTask } from "./create-print-order-task"
 import { order_lines } from "../db/schema/order_lines"
 import { database } from "../db"
 import { generateCoverPDF, generatePageblockPDF } from "../utils/pdfUtils"
@@ -94,20 +93,5 @@ export const generatePdfTask = task({
         .where(eq(order_lines.orderId, payload.orderId))
     }
 
-    console.log("PDFs generated. Triggering print order task.")
-
-    createPrintOrderTask.trigger(
-      {
-        env: env,
-        orderId: payload.orderId
-      },
-      {
-        ttl: "5min",
-        queue: {
-          name: "create-print-order",
-          concurrencyLimit: 1
-        }
-      }
-    )
   }
 })
