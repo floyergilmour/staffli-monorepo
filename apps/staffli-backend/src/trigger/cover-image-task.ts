@@ -11,6 +11,8 @@ import { database } from "../db"
 import { BucketService } from "../services/bucketService"
 import { GCPStorageClient } from "../clients/google-cloud-storage"
 import { Order } from "../db/schema/orders"
+import { TriggerError } from "../errors/TriggerError"
+import { DataIntegrityError } from "../errors/DataIntegrityError"
 
 export const coverImageTask = task({
   id: "cover-image",
@@ -50,7 +52,12 @@ export const coverImageTask = task({
     if (!preferences.success) {
       logger.error("Invalid preferences", { errors: preferences.error })
       logger.error(ctx.task.id)
-      throw new Error("Invalid preferences")
+      throw new TriggerError(
+        preferences.error.name,
+        preferences.error.message,
+        422,
+        preferences.error.stack
+      )
     }
 
     let frontCoverUrl: string | null = null
@@ -72,7 +79,11 @@ export const coverImageTask = task({
       } else if (side === "back_cover") {
         backCoverUrl = bucketPath
       } else {
-        throw new Error("Invalid side")
+        throw new DataIntegrityError(
+          "InvalidImageType",
+          `${side} is not a valid type, only front_cover, back_cover and internal are supported`,
+          422
+        )
       }
 
       await database(env.DATABASE_URL)
@@ -97,7 +108,11 @@ export const coverImageTask = task({
     }
 
     if (!frontCoverUrl || !backCoverUrl) {
-      throw new Error("Failed to generate cover images")
+      throw new TriggerError(
+        "CoverImageGenerationFailed",
+        "Failed to generate cover images",
+        500
+      )
     }
   }
 })

@@ -6,6 +6,8 @@ import { database } from "../db"
 import { fromStripePaymentStatus, payments, UpdatePayment } from "../db/schema/payment"
 import dayjs from "dayjs"
 import { createPrintOrderTask } from "./create-print-order-task"
+import { TriggerError } from "../errors/TriggerError"
+import { DataIntegrityError } from "../errors/DataIntegrityError"
 
 /**
  * This task is triggered when a Stripe checkout session is completed.
@@ -26,7 +28,11 @@ export const stripePaymentIntent = task({
     const stripeIntent = payload.stripeSession
 
     if (!stripeIntent.id) {
-      throw new Error("Payment intent is null")
+      throw new TriggerError(
+        "MissingStripePaymentIntent",
+        "Payment intent is null",
+        422
+      )
     }
 
     const paymentIntentId = stripeIntent.id
@@ -46,7 +52,11 @@ export const stripePaymentIntent = task({
         .returning()
 
       if(transactions.length !== 0 && !transactions[0]){
-        throw new Error("Multiple payments found for")
+        throw new DataIntegrityError(
+          "MultiplePaymentsFound",
+          `Found ${transactions.length} of payments for paymentIntentId ${paymentIntentId}. Only one payment should be found.`,
+          422
+        )
       }
       return transactions[0].orderId
     })

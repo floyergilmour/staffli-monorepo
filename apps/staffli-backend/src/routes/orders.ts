@@ -104,7 +104,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
             })
             .returning()
 
-          coverImageTask.trigger(
+          await coverImageTask.trigger(
             {
               env: c.env,
               preferences: item?.preferences,
@@ -143,7 +143,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
               )
             })
         }
-        generatePdfTask.trigger(
+        await generatePdfTask.trigger(
           { env: c.env, orderId: order.id },
           {
             ttl: "2h",

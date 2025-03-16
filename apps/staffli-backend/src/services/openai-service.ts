@@ -1,7 +1,7 @@
 import OpenAI from "openai"
 import { z } from "zod"
 import { Environment } from "../env"
-import { OpenAIError } from "../errors/OpenAi"
+import { OpenAIError } from "../errors/OpenAiError"
 import * as HttpStatusCodes from "stoker/http-status-codes";
 
 const ImageGenerationResponseSchema = z.object({

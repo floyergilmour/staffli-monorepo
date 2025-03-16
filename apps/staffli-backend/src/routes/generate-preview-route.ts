@@ -3,7 +3,7 @@ import { PreferencesSchema } from "@staffli/commons/schemas/preference"
 import { Hono } from "hono"
 import { imageService } from "../services/image-service"
 import { ENV_VARS } from "../env"
-import { OpenAIError } from "../errors/OpenAi"
+import { OpenAIError } from "../errors/OpenAiError"
 import generatePromptFromPreferences from "@staffli/commons/utils/prompt-generator"
 
 const app = new Hono().post(
