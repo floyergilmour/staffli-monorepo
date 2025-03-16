@@ -21,10 +21,9 @@ export async function imageService(
   prompt: string
 ) {
   const { number_of_images } = preferences
-  const finalPrompt = `Create a black and white line art suitable for a coloring book: ${prompt}. The image should have clear lines, be fairly simple, and be appropriate for children to color.`
   const imagePromises = Array(number_of_images)
     .fill(null)
-    .map(() => generateImage(envVars, finalPrompt))
+    .map(() => generateImage(envVars, prompt))
   const results = await Promise.allSettled(imagePromises)
   const images = results
     .map((result) => {

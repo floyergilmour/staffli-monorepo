@@ -4,6 +4,7 @@ import { Hono } from "hono"
 import { imageService } from "../services/image-service"
 import { ENV_VARS } from "../env"
 import { OpenAIError } from "../errors/OpenAi"
+import generatePromptFromPreferences from "@staffli/commons/utils/prompt-generator"
 
 const app = new Hono().post(
   "/",
@@ -13,7 +14,7 @@ const app = new Hono().post(
       const envVars = ENV_VARS(c.env)
       const preferences = c.req.valid("json")
 
-      const prompt = `Create a coloring book page featuring ${preferences.characters} in a ${preferences.theme} setting. Make it ${preferences.style} and suitable for children.`
+      const prompt = generatePromptFromPreferences(preferences)
       const result = await imageService(envVars, preferences, prompt)
 
       return c.json(result, 201)

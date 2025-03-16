@@ -10,28 +10,7 @@ import { Environment } from "../env"
 import { BucketService } from "../services/bucketService"
 import { GCPStorageClient } from "../clients/google-cloud-storage"
 import { Order } from "../db/schema/orders"
-
-function getCombinations(input: string): string[] {
-  const elements = input.split(",").map((s) => s.trim())
-  const result: string[] = []
-
-  function combine(start: number, current: string[]): void {
-    if (current.length > 0) {
-      result.push(current.join(","))
-    }
-
-    for (let i = start; i < elements.length; i++) {
-      combine(i + 1, [...current, elements[i]])
-    }
-  }
-
-  combine(0, [])
-  return result
-}
-
-export function getPromptFromPreferences(preferences: Preferences): string {
-  return `Create a coloring book page featuring ${preferences.characters} in a ${preferences.theme} setting. Make it ${preferences.style} and suitable for children.`
-}
+import generatePromptFromPreferences from "@staffli/commons/utils/prompt-generator"
 
 export const generateImageTask = task({
   id: "generate-images",
@@ -76,14 +55,8 @@ export const generateImageTask = task({
       throw new Error("Invalid preferences")
     }
 
-    const characterCombinations = getCombinations(preferences.data.characters)
-    const combinationLength = characterCombinations.length
-
-    const characterCombo =
-      characterCombinations[payload.index % combinationLength]
-    const prompt = `Create a coloring book page featuring ${characterCombo} in a ${preferences.data.theme} setting. Make it ${preferences.data.style} and suitable for children.`
-    const finalPrompt = `Create a black and white line art suitable for a coloring book: ${prompt}. The image should have clear lines, be fairly simple, and be appropriate for children to color.`
-    const imageGenerationResult = await generateImage(env, finalPrompt)
+    const prompt = generatePromptFromPreferences(preferences.data)
+    const imageGenerationResult = await generateImage(env, prompt)
 
     const imagePath = `orderId/${payload.orderId}/orderLineId/${payload.orderLineId}/images/image_${payload.index}`
     const bucketPath = await bucketService.saveToBucket(
