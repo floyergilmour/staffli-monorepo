@@ -66,16 +66,5 @@ export const stripePaymentIntent = task({
       }
     )
 
-
-    // TODO: use the orderlines to generate images
-    //   const lines = await tx
-    //     .select({
-    //       order_line: getTableColumns(order_lines)
-    //     })
-    //     .from(orders)
-    //     .innerJoin(order_lines, eq(order_lines.orderId, orders.id))
-    //     .where(eq(orders.id, order.id))
-    //     .execute()
-    // })
   }
 })
