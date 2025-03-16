@@ -8,6 +8,7 @@ import { BucketService } from "../services/bucketService"
 import { GCPStorageClient } from "../clients/google-cloud-storage"
 import { Environment } from "../env"
 import { Order } from "../db/schema/orders"
+import { DataIntegrityError } from "../errors/DataIntegrityError"
 
 /**
  * Generate one PDF for all images in an order line by iterating over all order lines for an orderId.
@@ -46,8 +47,10 @@ export const generatePdfTask = task({
       const generatedImages = orderLine.images
 
       if (orderLine.numberOfImages < generatedImages.length) {
-        throw new Error(
-          `Not all images are generated. ${orderLine.numberOfImages} out of ${generatedImages.length} for orderLineId ${orderLine.id} and orderId ${orderLine.orderId}`
+        throw new DataIntegrityError(
+          "IncorrectNumberOfImages",
+          `Not all images are generated. ${orderLine.numberOfImages} out of ${generatedImages.length} for orderLineId ${orderLine.id} and orderId ${orderLine.orderId}`,
+          422
         )
       }
 

@@ -11,6 +11,7 @@ import { BucketService } from "../services/bucketService"
 import { GCPStorageClient } from "../clients/google-cloud-storage"
 import { Order } from "../db/schema/orders"
 import generatePromptFromPreferences from "@staffli/commons/utils/prompt-generator"
+import { TriggerError } from "../errors/TriggerError"
 
 export const generateImageTask = task({
   id: "generate-images",
@@ -46,13 +47,22 @@ export const generateImageTask = task({
 
     if (!orderId) {
       logger.error("Missing orderId")
-      throw new Error("Missing orderId")
+      throw new TriggerError(
+        "MissingOrderId",
+        `Could not process event due to missing orderId`,
+        422
+      )
     }
 
-    if (!preferences.success) {
+    if (preferences.error) {
       logger.error("Invalid preferences", { errors: preferences.error })
       logger.error(ctx.task.id)
-      throw new Error("Invalid preferences")
+      throw new TriggerError(
+        preferences.error.name,
+        preferences.error.message,
+        422,
+        preferences.error.stack
+      )
     }
 
     const prompt = generatePromptFromPreferences(preferences.data)

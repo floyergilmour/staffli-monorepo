@@ -11,6 +11,8 @@ import { getMD5 } from "../utils/cryptoUtils"
 import { database } from "../db"
 import { Environment } from "../env"
 import { Order } from "../db/schema/orders"
+import { TriggerError } from "../errors/TriggerError"
+import { DataIntegrityError } from "../errors/DataIntegrityError"
 
 export const createPrintOrderTask = task({
   id: "create-print-order",
@@ -25,14 +27,18 @@ export const createPrintOrderTask = task({
     )
 
     if (payment.paymentStatus != "succeeded") {
-      throw new Error(
-        `Order with id ${orderId} has payment status ${payment.paymentStatus}. Aborting print order creation.`
+      throw new TriggerError(
+        "PaymentNotSucceeded",
+        `Order with id ${orderId} has payment status ${payment.paymentStatus}. Aborting print order creation.`,
+        400
       )
     }
 
     if (!shippingAddress) {
-      throw new Error(
-        `Order with id ${orderId} has a falsey shipping address: ${shippingAddress}. Aborting print order creation.`
+      throw new DataIntegrityError(
+        "NoShippingAddress",
+        `Order with id ${orderId} has a falsey shipping address: ${shippingAddress}. Aborting print order creation.`,
+        400
       )
     }
 
@@ -69,14 +75,18 @@ export const createPrintOrderTask = task({
       const blockPdfUrl = orderLine.blockPdfUrl
 
       if (!coverPdfUrl) {
-        throw new Error(
-          `Order ${orderId} with orderline with id ${orderLine.id} does not have a cover PDF URL.`
+        throw new DataIntegrityError(
+          "NoCoverPdf",
+          `Order ${orderId} with orderline with id ${orderLine.id} does not have a cover PDF URL.`,
+          400
         )
       }
 
       if (!blockPdfUrl) {
-        throw new Error(
-          `Order ${orderId} with orderline with id ${orderLine.id} does not have a page block PDF URL.`
+        throw new DataIntegrityError(
+          "NoBlockPdf",
+          `Order ${orderId} with orderline with id ${orderLine.id} does not have a page block PDF URL.`,
+          400
         )
       }
 
@@ -148,7 +158,11 @@ export const createPrintOrderTask = task({
 
     if (!response.ok) {
       logger.log(`Failed to create print order: request`, printOrder)
-      throw new Error(`Failed to create print order: ${response.statusText}`)
+      throw new TriggerError(
+        "PrintOrderCreationFailed",
+        `Failed to create print order: ${response.statusText}`,
+        400
+      )
     }
 
     logger.log(`Created print order, response: ${response}`)
