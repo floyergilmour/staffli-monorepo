@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { PreferencesSchema } from "./preference"
+import { PreferencesSchema } from "./preference.js"
 
 export const CartItemSchema = z.object({
   price: z.number(),

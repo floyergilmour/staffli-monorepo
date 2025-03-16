@@ -15,7 +15,7 @@ export const payments = pgTable("payments", {
   id: text()
     .$defaultFn(() => crypto.randomUUID().toString())
     .primaryKey(),
-  paymentIntentId: text(),
+  paymentIntentId: text().unique(),
   orderId: text()
     .notNull()
     .references(() => orders.id),

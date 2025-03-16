@@ -10,7 +10,6 @@ import { order_lines } from "../db/schema/order_lines"
 import { CartItemSchema } from "@staffli/commons/schemas/cart-item"
 import { database } from "../db"
 import { z } from "zod"
-import { Preferences } from "@staffli/commons/schemas/preference"
 import { coverImageTask } from "../trigger/cover-image-task"
 import { generateImageTask } from "../trigger/generate-image-task"
 import { generatePdfTask } from "../trigger/generate-pdfs-task"
@@ -19,12 +18,9 @@ import { stripeClient } from "../clients/stripe-client"
 import { configure } from "@trigger.dev/sdk/v3"
 import { OrderError } from "../errors/OrderError"
 import { fromStripePaymentStatus, NewPayment, payments } from "../db/schema/payment"
+import generatePromptFromPreferences from "@staffli/commons/utils/prompt-generator"
 
 const FIFTEEN_SECONDS: number = 1 * 1000 * 15
-
-export function getPromptFromPreferences(preferences: Preferences): string {
-  return `Create a coloring book page featuring ${preferences.characters} in a ${preferences.theme} setting. Make it ${preferences.style} and suitable for children.`
-}
 
 const app = new Hono<{ Bindings: Environment }>().post(
   "/",
@@ -102,7 +98,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
               quantity: item.quantity,
               amountMinor: item.price,
               currency: item.currency,
-              customerPrompt: getPromptFromPreferences(item.preferences),
+              customerPrompt: generatePromptFromPreferences(item.preferences),
               numberOfImages: item.preferences.number_of_images,
               recipientName: item.preferences.recipientName
             })

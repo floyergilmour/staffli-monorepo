@@ -5,6 +5,7 @@ import { Environment } from "../env"
 import { database } from "../db"
 import { fromStripePaymentStatus, payments, UpdatePayment } from "../db/schema/payment"
 import dayjs from "dayjs"
+import { createPrintOrderTask } from "./create-print-order-task"
 
 /**
  * This task is triggered when a Stripe checkout session is completed.
@@ -37,22 +38,33 @@ export const stripePaymentIntent = task({
       paidAt: paidAt
     }
 
-    await db.transaction(async (tx) => {
-      await tx
+    const orderId = await db.transaction(async (tx) => {
+      const transactions = await tx
         .update(payments)
         .set(updatedPayment)
         .where(eq(payments.paymentIntentId, paymentIntentId))
         .returning()
+
+      if(transactions.length !== 0 && !transactions[0]){
+        throw new Error("Multiple payments found for")
+      }
+      return transactions[0].orderId
     })
-    // TODO: use the orderlines to generate images
-    //   const lines = await tx
-    //     .select({
-    //       order_line: getTableColumns(order_lines)
-    //     })
-    //     .from(orders)
-    //     .innerJoin(order_lines, eq(order_lines.orderId, orders.id))
-    //     .where(eq(orders.id, order.id))
-    //     .execute()
-    // })
+
+    console.log("Triggering print order task.")
+    await createPrintOrderTask.trigger(
+      {
+        env: env,
+        orderId: orderId
+      },
+      {
+        ttl: "5min",
+        queue: {
+          name: "create-print-order",
+          concurrencyLimit: 1
+        }
+      }
+    )
+
   }
 })
