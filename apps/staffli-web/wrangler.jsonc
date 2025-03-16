@@ -14,7 +14,7 @@
       "vars": {
         "VITE_NUMBER_OF_IMAGES": "24",
         "VITE_BASE_API_URL": "https://api.staffli.se",
-        "VITE_STRIPE_PUBLISHABLE_KEY": "pk_test_51QZre6EO7tmrfHfm3w8JbvdGjquC0xNn13PzLEZy033vusUiuBGbvFMATGNZvnquVJgqPzJptIVdpdzB4w2ZzAoX00sTEumGV8"
+        "VITE_STRIPE_PUBLISHABLE_KEY": "pk_live_51QZre6EO7tmrfHfmWIpMfhHIowWDN2GqJOkQkzt4OF3jCC7LeOEoD9ljVOrA8jbYWZWHJj51Txe932aIyfMbIDLu00ZizeGh2J"
       }
     }
   }
