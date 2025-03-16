@@ -19,7 +19,7 @@ const app = new Hono<{ Bindings: Environment }>().post("/", async (c) => {
     )
     switch (event.type) {
       case "payment_intent.succeeded": {
-        console.log(`${event.type} event received`, event.data.object)
+        console.log(`${event.type} event received. Processing`, event.data.object)
         await stripePaymentIntent.trigger({
           env: c.env,
           stripeSession: event.data.object
@@ -27,7 +27,7 @@ const app = new Hono<{ Bindings: Environment }>().post("/", async (c) => {
         return c.text("success", 201)
       }
       default: {
-        console.log(`${event.type} event received`, event.data.object)
+        console.log(`${event.type} event received. Skipping it`, event.data.object)
         break
       }
     }
