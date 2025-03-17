@@ -46,9 +46,9 @@ export const createPrintOrderTask = task({
 
     // Create print order object and fill in main details
     const printOrder: CloudPrinterOrder = {
-      apikey: process.env.CLOUDPRINTER_API_KEY!,
+      apikey: env.CLOUDPRINTER_API_KEY!,
       reference: `${orderId}`,
-      email: process.env.CLOUDPRINTER_ORDER_TRACKING_EMAIL!,
+      email: env.CLOUDPRINTER_ORDER_TRACKING_EMAIL!,
       price: (order.totalAmount / 100).toString(),
       currency: orderLines[0].currency,
       // hc: "49019900"

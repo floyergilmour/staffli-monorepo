@@ -15,7 +15,8 @@
         "IS_PRODUCTION": false,
         "STRIPE_PUBLISHABLE_KEY": "pk_test_51QZre6EO7tmrfHfm3w8JbvdGjquC0xNn13PzLEZy033vusUiuBGbvFMATGNZvnquVJgqPzJptIVdpdzB4w2ZzAoX00sTEumGV8",
         "GCP_PROJECT_ID": "coloring-book-dev",
-        "GCP_BUCKET_NAME": "coloring-book-dev"
+        "GCP_BUCKET_NAME": "coloring-book-dev",
+        "CLOUDPRINTER_ORDER_TRACKING_EMAIL": "test@staffli.se"
       }
     },
     "production": {
@@ -23,7 +24,8 @@
         "IS_PRODUCTION": true,
         "STRIPE_PUBLISHABLE_KEY": "pk_live_51QZre6EO7tmrfHfmWIpMfhHIowWDN2GqJOkQkzt4OF3jCC7LeOEoD9ljVOrA8jbYWZWHJj51Txe932aIyfMbIDLu00ZizeGh2J",
         "GCP_PROJECT_ID": "coloring-book",
-        "GCP_BUCKET_NAME": "coloring-book"
+        "GCP_BUCKET_NAME": "coloring-book",
+        "CLOUDPRINTER_ORDER_TRACKING_EMAIL": "test@staffli.se"
       }
     }
   },
