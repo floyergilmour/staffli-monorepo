@@ -123,11 +123,11 @@ export const createPrintOrderTask = task({
         options: [
           {
             type: "total_pages",
-            count: orderLine.numberOfImages.toString()
+            count: "24"
           },
           {
             type: "pageblock_100off",
-            count: orderLine.numberOfImages.toString()
+            count: "24"
           },
           {
             type: "cover_finish_matte",
