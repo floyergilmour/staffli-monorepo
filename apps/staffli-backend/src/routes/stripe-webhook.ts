@@ -24,6 +24,7 @@ const app = new Hono<{ Bindings: Environment }>().post("/", async (c) => {
           env: c.env,
           stripeSession: event.data.object
         })
+        console.log(`${event.type} event received. Registered task`, event.data.object)
         return c.text("success", 201)
       }
       default: {
@@ -33,6 +34,7 @@ const app = new Hono<{ Bindings: Environment }>().post("/", async (c) => {
     }
     return c.text("success", 201)
   } catch (error) {
+    console.error(error)
     if (error instanceof Error) {
       return c.json(
         {
