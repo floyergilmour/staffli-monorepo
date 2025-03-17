@@ -16,6 +16,13 @@ import { DataIntegrityError } from "../errors/DataIntegrityError"
 
 export const createPrintOrderTask = task({
   id: "create-print-order",
+  retry: {
+    maxAttempts: 15,
+    factor: 2,
+    minTimeoutInMs: 15_000,
+    maxTimeoutInMs: 30_000,
+    randomize: true
+  },
   run: async (payload: { env: Environment; orderId: Order["id"] }) => {
     const orderId = payload.orderId
     const env = payload.env
