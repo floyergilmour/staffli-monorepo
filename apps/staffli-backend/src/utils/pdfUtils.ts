@@ -2,6 +2,7 @@ import fontkit from "@pdf-lib/fontkit"
 import { PDFDocument, PDFFont, PDFPage, rgb } from "pdf-lib"
 
 import { getFileBytes } from "./fileUtils"
+import { DataIntegrityError } from "../errors/DataIntegrityError"
 
 // This is the conversion factor from mm to points.
 const mmToPoints = 2.83465
@@ -18,7 +19,8 @@ const mmToPoints = 2.83465
  */
 export async function generatePageblockPDF(
   templateUrl: string,
-  imageUrls: string[]
+  imageUrls: string[],
+  isProduction: boolean
 ) {
   const templateBytes = await getFileBytes(templateUrl)
   const pdfDoc = await PDFDocument.load(templateBytes)
@@ -57,6 +59,16 @@ export async function generatePageblockPDF(
   // Remove the original template page, assuming it's not needed as part of the final PDF.
   // Comment this line if you want to compare the template and the new pages in the output PDF.
   pdfDoc.removePage(0)
+
+  if(isProduction && imageUrls.length != 24) throw new DataIntegrityError("InsufficientNumberOfImages", "We need 24 images", 500)
+
+  // If we only have one or a few images, we want to repeat the first image on all pages to get 24 pages total.
+  if(imageUrls.length < 24){
+    const page = pdfDoc.getPage(0)
+    for (let i = imageUrls.length; i < 24; i++) {
+      pdfDoc.addPage(page)
+    }
+  }
 
   // Save the updated PDF
   return await pdfDoc.save()

@@ -62,6 +62,9 @@ export const stripePaymentIntent = task({
     })
 
     console.log("Triggering print order task.")
+
+    const NOW = Date.now()
+    const TWENTY_SECONDS = 20 * 1000
     await createPrintOrderTask.trigger(
       {
         env: env,
@@ -72,7 +75,8 @@ export const stripePaymentIntent = task({
         queue: {
           name: "create-print-order",
           concurrencyLimit: 1
-        }
+        },
+        delay: new Date(NOW + TWENTY_SECONDS)
       }
     )
 

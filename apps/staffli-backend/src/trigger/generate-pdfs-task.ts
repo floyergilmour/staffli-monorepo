@@ -56,7 +56,8 @@ export const generatePdfTask = task({
 
       const pageBlockPdf = await generatePageblockPDF(
         `${bucketService.bucketBasePath}/templates/textbook_s200_s_bw_book.pdf`,
-        generatedImages.map((image) => image.storageUrl)
+        generatedImages.map((image) => image.storageUrl),
+        env.IS_PRODUCTION
       )
       const orderDir = `orderId/${payload.orderId}/orderLineId/${orderLineId}`
       const pdfDir = `${orderDir}/pdf`

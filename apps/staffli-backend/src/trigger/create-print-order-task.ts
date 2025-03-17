@@ -16,6 +16,13 @@ import { DataIntegrityError } from "../errors/DataIntegrityError"
 
 export const createPrintOrderTask = task({
   id: "create-print-order",
+  retry: {
+    maxAttempts: 15,
+    factor: 2,
+    minTimeoutInMs: 15_000,
+    maxTimeoutInMs: 30_000,
+    randomize: true
+  },
   run: async (payload: { env: Environment; orderId: Order["id"] }) => {
     const orderId = payload.orderId
     const env = payload.env
@@ -46,9 +53,9 @@ export const createPrintOrderTask = task({
 
     // Create print order object and fill in main details
     const printOrder: CloudPrinterOrder = {
-      apikey: process.env.CLOUDPRINTER_API_KEY!,
+      apikey: env.CLOUDPRINTER_API_KEY!,
       reference: `${orderId}`,
-      email: process.env.CLOUDPRINTER_ORDER_TRACKING_EMAIL!,
+      email: env.CLOUDPRINTER_ORDER_TRACKING_EMAIL!,
       price: (order.totalAmount / 100).toString(),
       currency: orderLines[0].currency,
       // hc: "49019900"
@@ -123,11 +130,11 @@ export const createPrintOrderTask = task({
         options: [
           {
             type: "total_pages",
-            count: orderLine.numberOfImages.toString()
+            count: "24"
           },
           {
             type: "pageblock_100off",
-            count: orderLine.numberOfImages.toString()
+            count: "24"
           },
           {
             type: "cover_finish_matte",
