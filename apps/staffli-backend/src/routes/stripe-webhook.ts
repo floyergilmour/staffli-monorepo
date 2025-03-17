@@ -2,6 +2,7 @@ import { Hono } from "hono"
 import { Environment } from "../env"
 import Stripe from "stripe"
 import { stripePaymentIntent } from "../trigger/stripe-payment-intent"
+import { configure } from "@trigger.dev/sdk/v3"
 
 const app = new Hono<{ Bindings: Environment }>().post("/", async (c) => {
   const { STRIPE_SECRET_KEY, STRIPE_SIGNING_SECRET } = c.env
@@ -11,6 +12,11 @@ const app = new Hono<{ Bindings: Environment }>().post("/", async (c) => {
     if (!signature) {
       return c.text("", 400)
     }
+
+    configure({
+      accessToken: c.env.TRIGGER_SECRET_KEY
+    })
+
     const body = await c.req.text()
     const event = await stripe.webhooks.constructEventAsync(
       body,
