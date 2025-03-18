@@ -8,6 +8,10 @@ import dayjs from "dayjs"
 import { TriggerError } from "../errors/TriggerError"
 import { DataIntegrityError } from "../errors/DataIntegrityError"
 import { generatePdfTask } from "./generate-pdfs-task"
+import { generateImageTask } from "./generate-image-task"
+import { order_lines } from "../db/schema/order_lines"
+
+const TWENTY_SECONDS = 20 * 1000
 
 /**
  * This task is triggered when a Stripe checkout session is completed.
@@ -23,7 +27,6 @@ export const stripePaymentIntent = task({
     const env = payload.env
     const orderId = output.orderId
     const NOW = Date.now()
-    const TWENTY_SECONDS = 20 * 1000
 
     await generatePdfTask.trigger(
       { env: env, orderId: orderId },
@@ -80,6 +83,42 @@ export const stripePaymentIntent = task({
       return transactions[0].orderId
     })
 
+    const orderLine = await db.query.order_lines.findMany({
+      where: eq(order_lines.orderId, orderId)
+    })
+
+    if(!orderLine) {
+      throw new DataIntegrityError(
+        "OrderLineNotFoundError",
+        `Could not find order line for orderId ${orderId}`,
+        422,
+      )
+    }
+
+    const NOW = Date.now()
+
+    orderLine.forEach((orderLine) => {
+      Array(orderLine.numberOfImages)
+        .fill(null)
+        .forEach((_, index) => {
+          generateImageTask.trigger(
+            {
+              env: env,
+              orderId: orderId,
+              orderLineId: orderLine.id,
+              index: index
+            },
+            {
+              ttl: "10h",
+              queue: {
+                name: "generate-images",
+                concurrencyLimit: 1
+              },
+              delay: new Date(NOW + TWENTY_SECONDS * index)
+            }
+          )
+        })
+    })
     return {
       orderId: orderId
     }
