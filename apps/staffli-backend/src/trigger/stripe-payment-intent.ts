@@ -80,8 +80,6 @@ export const stripePaymentIntent = task({
       return transactions[0].orderId
     })
 
-    console.log("Triggering print order task.")
-
     return {
       orderId: orderId
     }
