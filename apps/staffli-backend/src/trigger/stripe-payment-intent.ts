@@ -5,9 +5,9 @@ import { Environment } from "../env"
 import { database } from "../db"
 import { fromStripePaymentStatus, payments, UpdatePayment } from "../db/schema/payment"
 import dayjs from "dayjs"
-import { createPrintOrderTask } from "./create-print-order-task"
 import { TriggerError } from "../errors/TriggerError"
 import { DataIntegrityError } from "../errors/DataIntegrityError"
+import { generatePdfTask } from "./generate-pdfs-task"
 
 /**
  * This task is triggered when a Stripe checkout session is completed.
@@ -19,6 +19,25 @@ import { DataIntegrityError } from "../errors/DataIntegrityError"
  */
 export const stripePaymentIntent = task({
   id: "stripe-payment-intent",
+  onSuccess: async (payload, output) => {
+    const env = payload.env
+    const orderId = output.orderId
+    const NOW = Date.now()
+    const TWENTY_SECONDS = 20 * 1000
+
+    await generatePdfTask.trigger(
+      { env: env, orderId: orderId },
+      {
+        ttl: "2h",
+        queue: {
+          name: "generate-pdfs",
+          concurrencyLimit: 1
+        },
+        delay: new Date(NOW + TWENTY_SECONDS)
+      }
+    )
+
+  },
   run: async (payload: {
     stripeSession: stripe.PaymentIntent
     env: Environment
@@ -62,23 +81,6 @@ export const stripePaymentIntent = task({
     })
 
     console.log("Triggering print order task.")
-
-    const NOW = Date.now()
-    const TWENTY_SECONDS = 20 * 1000
-    await createPrintOrderTask.trigger(
-      {
-        env: env,
-        orderId: orderId
-      },
-      {
-        ttl: "5min",
-        queue: {
-          name: "create-print-order",
-          concurrencyLimit: 1
-        },
-        delay: new Date(NOW + TWENTY_SECONDS)
-      }
-    )
 
     return {
       orderId: orderId

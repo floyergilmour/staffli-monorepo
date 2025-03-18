@@ -12,7 +12,6 @@ import { database } from "../db"
 import { z } from "zod"
 import { coverImageTask } from "../trigger/cover-image-task"
 import { generateImageTask } from "../trigger/generate-image-task"
-import { generatePdfTask } from "../trigger/generate-pdfs-task"
 import { createPaymentService } from "../services/stripe"
 import { stripeClient } from "../clients/stripe-client"
 import { configure } from "@trigger.dev/sdk/v3"
@@ -143,17 +142,6 @@ const app = new Hono<{ Bindings: Environment }>().post(
               )
             })
         }
-        await generatePdfTask.trigger(
-          { env: c.env, orderId: order.id },
-          {
-            ttl: "2h",
-            queue: {
-              name: "generate-pdfs",
-              concurrencyLimit: 1
-            },
-            delay: new Date(NOW + FIFTEEN_SECONDS * 5)
-          }
-        )
 
         await tx
           .insert(shipping_addresses)
