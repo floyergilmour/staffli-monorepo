@@ -126,7 +126,6 @@ const app = new Hono<{ Bindings: Environment }>().post(
               generateImageTask.trigger(
                 {
                   env: c.env,
-                  preferences: item?.preferences,
                   orderId: order.id,
                   orderLineId: order_line.id,
                   index: index
