@@ -1,4 +1,3 @@
-import { Preferences } from "@staffli/commons/schemas/preference"
 import { generateImage } from "./openai-service"
 import { Environment } from "../env"
 
@@ -17,11 +16,9 @@ import { Environment } from "../env"
  */
 export async function imageService(
   envVars: Environment,
-  preferences: Preferences,
   prompt: string
 ) {
-  const { number_of_images } = preferences
-  const imagePromises = Array(number_of_images)
+  const imagePromises = Array(2)
     .fill(null)
     .map(() => generateImage(envVars, prompt))
   const results = await Promise.allSettled(imagePromises)
