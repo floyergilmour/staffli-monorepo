@@ -80,5 +80,8 @@ export const stripePaymentIntent = task({
       }
     )
 
+    return {
+      orderId: orderId
+    }
   }
 })

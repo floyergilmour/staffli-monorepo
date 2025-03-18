@@ -27,6 +27,7 @@ export const generatePdfTask = task({
   run: async (payload: { env: Environment; orderId: Order["id"] }) => {
     const env = payload.env
     const db = database(env.DATABASE_URL)
+    const orderId = payload.orderId
     const bucketClient = new GCPStorageClient({
       keyFilename: env.GCP_KEY_FILENAME,
       projectId: env.GCP_PROJECT_ID,
@@ -95,6 +96,10 @@ export const generatePdfTask = task({
           coverPdfUrl: pdf_cover_url
         })
         .where(eq(order_lines.orderId, payload.orderId))
+    }
+
+    return {
+      orderId: orderId
     }
 
   }
