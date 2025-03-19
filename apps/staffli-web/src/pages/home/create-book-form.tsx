@@ -34,7 +34,7 @@ const DEFAULT_CART_ITEM: CartItem = {
     theme: "",
     characters: "",
     style: "simple and fun", // Default style here
-    number_of_images: Number(import.meta.env.VITE_NUMBER_OF_IMAGES) // Default number here
+    number_of_images: 24 // Default number here
   },
   product_name: "Målarbok",
   product_id: "0"
@@ -135,9 +135,7 @@ export default function CreateBookForm() {
             theme: isTestEnv() ? "Rymden" : "",
             characters: isTestEnv() ? "Enhörningar" : "",
             style: isTestEnv() ? "simple and fun" : "",
-            number_of_images: isTestEnv()
-              ? Number(import.meta.env.VITE_NUMBER_OF_IMAGES)
-              : 24
+            number_of_images: 24
           }
         }
       : DEFAULT_CART_ITEM

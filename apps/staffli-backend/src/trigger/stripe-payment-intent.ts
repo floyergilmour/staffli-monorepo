@@ -98,7 +98,10 @@ export const stripePaymentIntent = task({
     const NOW = Date.now()
 
     orderLine.forEach((orderLine) => {
-      Array(orderLine.numberOfImages)
+
+      const imagesToGenerate = env.IS_PRODUCTION ? orderLine.numberOfImages : 1
+
+      Array(imagesToGenerate)
         .fill(null)
         .forEach((_, index) => {
           generateImageTask.trigger(
