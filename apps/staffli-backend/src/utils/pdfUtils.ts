@@ -15,6 +15,7 @@ const mmToPoints = 2.83465
  *
  * @param {string} templateUrl - The file path to the PDF template.
  * @param {string[]} imageUrls - The list of urls to images to embed in the PDF.
+ * @param {boolean} isProduction - if code is running production environment or not.
  * @returns {Promise<Uint8Array>} - A promise that resolves to the generated PDF as a Uint8Array.
  */
 export async function generatePageblockPDF(
