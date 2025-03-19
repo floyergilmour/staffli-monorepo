@@ -5,8 +5,6 @@ import { database } from "../db"
 import { Environment } from "../env"
 import { BucketService } from "../services/bucketService"
 import { GCPStorageClient } from "../clients/google-cloud-storage"
-import { Order } from "../db/schema/orders"
-import { TriggerError } from "../errors/TriggerError"
 import { eq } from "drizzle-orm"
 import { order_lines } from "../db/schema/order_lines"
 import { DataIntegrityError } from "../errors/DataIntegrityError"
@@ -23,12 +21,10 @@ export const generateImageTask = task({
   run: async (
     payload: {
       env: Environment
-      orderId: Order["id"]
       index: number
       orderLineId: string
     }
   ) => {
-    const orderId = payload.orderId
     const env = payload.env
     const db = database(env.DATABASE_URL)
     const bucketClient = new GCPStorageClient({
@@ -40,14 +36,6 @@ export const generateImageTask = task({
 
     logger.log("Starting image generation v2 with preferences", payload)
 
-    if (!orderId) {
-      logger.error("Missing orderId")
-      throw new TriggerError(
-        "MissingOrderId",
-        `Could not process event due to missing orderId`,
-        422
-      )
-    }
     const orderLine = await db.query.order_lines.findFirst({
       where: eq(order_lines.id, payload.orderLineId)
     })
@@ -71,7 +59,7 @@ export const generateImageTask = task({
 
     const imageGenerationResult = await generateImage(env, prompt)
 
-    const imagePath = `orderId/${payload.orderId}/orderLineId/${payload.orderLineId}/images/image_${payload.index}`
+    const imagePath = `orderId/${orderLine.orderId}/orderLineId/${payload.orderLineId}/images/image_${payload.index}`
     const bucketPath = await bucketService.saveToBucket(
       imageGenerationResult.url,
       imagePath,
@@ -81,7 +69,7 @@ export const generateImageTask = task({
     await db
       .insert(images)
       .values({
-        orderId: orderId,
+        orderId: orderLine.orderId,
         orderLineId: payload.orderLineId,
         originalUrl: imageGenerationResult.url,
         storageUrl: bucketPath,

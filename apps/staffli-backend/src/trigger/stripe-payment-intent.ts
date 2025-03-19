@@ -107,7 +107,6 @@ export const stripePaymentIntent = task({
           generateImageTask.trigger(
             {
               env: env,
-              orderId: orderId,
               orderLineId: orderLine.id,
               index: index
             },
