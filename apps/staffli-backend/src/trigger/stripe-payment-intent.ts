@@ -5,9 +5,14 @@ import { Environment } from "../env"
 import { database } from "../db"
 import { fromStripePaymentStatus, payments, UpdatePayment } from "../db/schema/payment"
 import dayjs from "dayjs"
-import { createPrintOrderTask } from "./create-print-order-task"
 import { TriggerError } from "../errors/TriggerError"
 import { DataIntegrityError } from "../errors/DataIntegrityError"
+import { generatePdfTask } from "./generate-pdfs-task"
+import { generateImageTask } from "./generate-image-task"
+import { order_lines } from "../db/schema/order_lines"
+
+const TWENTY_SECONDS = 20 * 1000
+const SIX_MINUTES = 6 * 60 * 1000
 
 /**
  * This task is triggered when a Stripe checkout session is completed.
@@ -19,6 +24,24 @@ import { DataIntegrityError } from "../errors/DataIntegrityError"
  */
 export const stripePaymentIntent = task({
   id: "stripe-payment-intent",
+  onSuccess: async (payload, output) => {
+    const env = payload.env
+    const orderId = output.orderId
+    const NOW = Date.now()
+
+    await generatePdfTask.trigger(
+      { env: env, orderId: orderId },
+      {
+        ttl: "2h",
+        queue: {
+          name: "generate-pdfs",
+          concurrencyLimit: 1
+        },
+        delay: new Date(NOW + SIX_MINUTES)
+      }
+    )
+
+  },
   run: async (payload: {
     stripeSession: stripe.PaymentIntent
     env: Environment
@@ -61,24 +84,46 @@ export const stripePaymentIntent = task({
       return transactions[0].orderId
     })
 
-    console.log("Triggering print order task.")
+    const orderLine = await db.query.order_lines.findMany({
+      where: eq(order_lines.orderId, orderId)
+    })
+
+    if(!orderLine) {
+      throw new DataIntegrityError(
+        "OrderLineNotFoundError",
+        `Could not find order line for orderId ${orderId}`,
+        422,
+      )
+    }
 
     const NOW = Date.now()
-    const TWENTY_SECONDS = 20 * 1000
-    await createPrintOrderTask.trigger(
-      {
-        env: env,
-        orderId: orderId
-      },
-      {
-        ttl: "5min",
-        queue: {
-          name: "create-print-order",
-          concurrencyLimit: 1
-        },
-        delay: new Date(NOW + TWENTY_SECONDS)
-      }
-    )
 
+    orderLine.forEach((orderLine) => {
+
+      const imagesToGenerate = env.IS_PRODUCTION ? orderLine.numberOfImages : 1
+
+      Array(imagesToGenerate)
+        .fill(null)
+        .forEach((_, index) => {
+          generateImageTask.trigger(
+            {
+              env: env,
+              orderLineId: orderLine.id,
+              index: index
+            },
+            {
+              ttl: "10h",
+              queue: {
+                name: "generate-images",
+                concurrencyLimit: 1
+              },
+              delay: new Date(NOW + TWENTY_SECONDS * index)
+            }
+          )
+        })
+    })
+    return {
+      orderId: orderId
+    }
   }
 })

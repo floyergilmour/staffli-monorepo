@@ -1,17 +1,13 @@
 import { logger, task } from "@trigger.dev/sdk/v3"
-import {
-  Preferences,
-  PreferencesSchema
-} from "@staffli/commons/schemas/preference"
 import { generateImage } from "../services/openai-service"
 import { images } from "../db/schema/images"
 import { database } from "../db"
 import { Environment } from "../env"
 import { BucketService } from "../services/bucketService"
 import { GCPStorageClient } from "../clients/google-cloud-storage"
-import { Order } from "../db/schema/orders"
-import generatePromptFromPreferences from "@staffli/commons/utils/prompt-generator"
-import { TriggerError } from "../errors/TriggerError"
+import { eq } from "drizzle-orm"
+import { order_lines } from "../db/schema/order_lines"
+import { DataIntegrityError } from "../errors/DataIntegrityError"
 
 export const generateImageTask = task({
   id: "generate-images",
@@ -25,15 +21,10 @@ export const generateImageTask = task({
   run: async (
     payload: {
       env: Environment
-      preferences: Preferences
-      orderId: Order["id"]
       index: number
       orderLineId: string
-    },
-    { ctx }
+    }
   ) => {
-    const preferences = PreferencesSchema.safeParse(payload.preferences)
-    const orderId = payload.orderId
     const env = payload.env
     const db = database(env.DATABASE_URL)
     const bucketClient = new GCPStorageClient({
@@ -45,30 +36,30 @@ export const generateImageTask = task({
 
     logger.log("Starting image generation v2 with preferences", payload)
 
-    if (!orderId) {
-      logger.error("Missing orderId")
-      throw new TriggerError(
-        "MissingOrderId",
-        `Could not process event due to missing orderId`,
-        422
-      )
-    }
+    const orderLine = await db.query.order_lines.findFirst({
+      where: eq(order_lines.id, payload.orderLineId)
+    })
 
-    if (preferences.error) {
-      logger.error("Invalid preferences", { errors: preferences.error })
-      logger.error(ctx.task.id)
-      throw new TriggerError(
-        preferences.error.name,
-        preferences.error.message,
+    if(!orderLine) {
+      throw new DataIntegrityError(
+        "OrderLineNotFoundError",
+        `Could not find order line with id ${payload.orderLineId}`,
         422,
-        preferences.error.stack
+      )
+    }
+    if(!orderLine.customerPrompt) {
+      throw new DataIntegrityError(
+        "CustomerPromptNotSetError",
+        `Could not find a customer prompt for order line with id ${payload.orderLineId}`,
+        422,
       )
     }
 
-    const prompt = generatePromptFromPreferences(preferences.data)
+    const prompt = orderLine.customerPrompt
+
     const imageGenerationResult = await generateImage(env, prompt)
 
-    const imagePath = `orderId/${payload.orderId}/orderLineId/${payload.orderLineId}/images/image_${payload.index}`
+    const imagePath = `orderId/${orderLine.orderId}/orderLineId/${payload.orderLineId}/images/image_${payload.index}`
     const bucketPath = await bucketService.saveToBucket(
       imageGenerationResult.url,
       imagePath,
@@ -78,7 +69,7 @@ export const generateImageTask = task({
     await db
       .insert(images)
       .values({
-        orderId: orderId,
+        orderId: orderLine.orderId,
         orderLineId: payload.orderLineId,
         originalUrl: imageGenerationResult.url,
         storageUrl: bucketPath,

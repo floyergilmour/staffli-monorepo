@@ -81,6 +81,14 @@ export const createPrintOrderTask = task({
       const coverPdfUrl = orderLine.coverPdfUrl
       const blockPdfUrl = orderLine.blockPdfUrl
 
+      if(orderLine.numberOfImages != 24) {
+        throw new DataIntegrityError(
+          "IncorrectNumberOfImagesError",
+          `Number of images that we expect is hard coded to 24 for this product. Please respect it. Current value of orderLine.numberOfImages is set to ${orderLine.numberOfImages}`,
+          500
+        )
+      }
+
       if (!coverPdfUrl) {
         throw new DataIntegrityError(
           "NoCoverPdf",
@@ -130,11 +138,11 @@ export const createPrintOrderTask = task({
         options: [
           {
             type: "total_pages",
-            count: "24"
+            count: String(orderLine.numberOfImages)
           },
           {
             type: "pageblock_100off",
-            count: "24"
+            count: String(orderLine.numberOfImages)
           },
           {
             type: "cover_finish_matte",

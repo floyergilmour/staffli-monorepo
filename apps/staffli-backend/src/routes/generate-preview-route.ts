@@ -15,7 +15,7 @@ const app = new Hono().post(
       const preferences = c.req.valid("json")
 
       const prompt = generatePromptFromPreferences(preferences)
-      const result = await imageService(envVars, preferences, prompt)
+      const result = await imageService(envVars, prompt)
 
       return c.json(result, 201)
     } catch (error) {
