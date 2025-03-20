@@ -68,7 +68,7 @@ export const generatePdfTask = task({
       const orderLineId = orderLine.id
       const generatedImages = orderLine.images
 
-      if (orderLine.numberOfImages < generatedImages.length) {
+      if (orderLine.numberOfImages !== generatedImages.length) {
         throw new DataIntegrityError(
           "IncorrectNumberOfImages",
           `Not all images are generated. ${orderLine.numberOfImages} out of ${generatedImages.length} for orderLineId ${orderLine.id} and orderId ${orderLine.orderId}`,
