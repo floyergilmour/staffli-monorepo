@@ -12,6 +12,7 @@ import { generateImageTask } from "./generate-image-task"
 import { order_lines } from "../db/schema/order_lines"
 
 const TWENTY_SECONDS = 20 * 1000
+const SIX_MINUTES = 6 * 60 * 1000
 
 /**
  * This task is triggered when a Stripe checkout session is completed.
@@ -36,7 +37,7 @@ export const stripePaymentIntent = task({
           name: "generate-pdfs",
           concurrencyLimit: 1
         },
-        delay: new Date(NOW + TWENTY_SECONDS)
+        delay: new Date(NOW + SIX_MINUTES)
       }
     )
 
