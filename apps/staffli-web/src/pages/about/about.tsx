@@ -49,13 +49,13 @@ export default function About() {
                 className="data-[state=active]:bg-primary data-[state=active]:text-background"
                 value="refund_policy"
               >
-                Retur & återbetalningspolicy
+                Returer & återbetalningspolicy
               </TabsTrigger>
               <TabsTrigger
                 className="data-[state=active]:bg-primary data-[state=active]:text-background"
                 value="terms_and_conditions"
               >
-                Vilkor
+                Användarvillkor
               </TabsTrigger>
             </TabsList>
             <TabsContent value="about">
