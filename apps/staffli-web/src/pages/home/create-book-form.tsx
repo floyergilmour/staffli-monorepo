@@ -26,7 +26,7 @@ import { cn } from "@staffli/ui/lib/utils"
 import { trackEvent } from "src/lib/analytics"
 
 const DEFAULT_CART_ITEM: CartItem = {
-  price: 300,
+  price: 29900,
   currency: "SEK",
   quantity: 1,
   preferences: {
