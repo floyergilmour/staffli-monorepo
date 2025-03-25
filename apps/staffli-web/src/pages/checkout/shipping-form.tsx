@@ -43,7 +43,7 @@ export default function ShippingAddressForm({ setPaymentData }: Props) {
           phone: "+46701234567"
         }
       : {
-          country: "Sverige"
+          country: "SE"
         }
   })
 

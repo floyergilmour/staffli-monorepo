@@ -29,7 +29,8 @@ export const shipping_addresses = pgTable("shipping_addresses", {
 export const insertShippingAddressSchema = createInsertSchema(
   shipping_addresses
 ).extend({
-  email: z.string().email()
+  email: z.string().email(),
+  country: z.string().length(2),
 })
 export const selectShippingAddressSchema =
   createSelectSchema(shipping_addresses)
