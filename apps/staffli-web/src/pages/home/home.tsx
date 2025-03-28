@@ -27,7 +27,7 @@ export default function Home() {
           </span>
         </BackgroundPattern>
 
-        <div className="min-w-6xl flex flex-col items-center justify-center space-y-8">
+        <div className="min-w-6xl flex flex-col items-center justify-center space-y-8 mx-2 md:mx-0">
           <Card className="w-full md:w-2/3 lg:w-1/2">
             <CardHeader>
               <CardTitle className="text-3xl font-bold text-center text-foreground">
