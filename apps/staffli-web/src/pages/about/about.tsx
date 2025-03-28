@@ -15,7 +15,7 @@ import { ArrowLeft } from "lucide-react"
 
 function StyledMarkdown(props: { child: ComponentType }) {
   return (
-    <div className="prose">
+    <div className="prose-sm md:prose">
       <MDXProvider>
         <props.child />
       </MDXProvider>
