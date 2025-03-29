@@ -200,10 +200,14 @@ export default function CreateBookForm() {
   }
 
   return (
+     <div className="relative">
+      <div className={cn("absolute inset-0 flex flex-col gap-y-12 items-center justify-center z-[100] opacity-100 duration-700", !isPending && "opacity-0 hidden")}>
+        <div className="preview-loader"/>
+      </div>
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(handleSubmit)}
-        className="space-y-8 max-w-3xl mx-auto"
+        className={cn(isPending ? "opacity-10": "opacity-100", "space-y-8 max-w-3xl mx-auto duration-500")}
       >
         <FormMessage></FormMessage>
         <FormField
@@ -304,5 +308,6 @@ export default function CreateBookForm() {
         </Button>
       </form>
     </Form>
+    </div>
   )
 }

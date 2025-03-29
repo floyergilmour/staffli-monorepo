@@ -4,6 +4,7 @@ import { createRouter, RouterProvider } from "@tanstack/react-router"
 import "./index.css"
 import "./background.css"
 import "./wavy-loader.css"
+import "./preview-animation.css"
 // Import the generated route tree
 import { routeTree } from "./routeTree.gen"
 import { Toaster } from "sonner"
