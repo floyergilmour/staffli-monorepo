@@ -14,7 +14,8 @@ export function PreviewImages(props: { images: ImageGenerationResponse[] }) {
   return (
     <Card className="bg-card backdrop-blur mt-6 w-full md:w-2/3 lg:w-1/2">
       <CardContent className="p-6">
-        <h2 className="text-xl font-bold text-center mb-6">Exempelsidor</h2>
+        <h2 className="text-xl font-bold text-center mb-6">Exempelbilder</h2>
+        <p className="text-center mb-6">Så här kan det se ut! Notera att dessa exempelbilder inte kommer vara med i din bok.</p>
 
         <Carousel className="w-full max-w-xl mx-auto">
           <CarouselContent>
