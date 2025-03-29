@@ -1,8 +1,9 @@
 import { Order } from "../db/schema/orders"
-import { OrderLine } from "../db/schema/order_lines"
+import { order_lines, OrderLine } from "../db/schema/order_lines"
 import { ShippingAddress } from "../db/schema/shipping_address"
 import { DatabaseClient } from "../db"
 import { Payment } from "../db/schema/payment"
+import { eq } from "drizzle-orm"
 
 export class OrdersService {
   private db: DatabaseClient
@@ -10,6 +11,13 @@ export class OrdersService {
   constructor(drizzleInstance: DatabaseClient) {
     this.db = drizzleInstance
     console.log("DbClient initialized.")
+  }
+
+  async getOrderLinesByOrderId (orderId: Order["id"]): Promise<OrderLine[]>{
+    return await this.db.query.order_lines.findMany({
+      where: eq(order_lines.orderId, orderId)
+    })
+
   }
 /**
  * Retrieves an order along with its order lines and shipping addresses from the database.

@@ -9,7 +9,7 @@ import { TriggerError } from "../errors/TriggerError"
 import { DataIntegrityError } from "../errors/DataIntegrityError"
 import { generatePdfTask } from "./generate-pdfs-task"
 import { generateImageTask } from "./generate-image-task"
-import { order_lines } from "../db/schema/order_lines"
+import { OrdersService } from "../services/ordersService"
 
 const TWENTY_SECONDS = 20 * 1000
 const SIX_MINUTES = 6 * 60 * 1000
@@ -49,6 +49,7 @@ export const stripePaymentIntent = task({
     const env = payload.env
     const db = database(env.DATABASE_URL)
     const stripeIntent = payload.stripeSession
+    const orderService = new OrdersService(db)
 
     if (!stripeIntent.id) {
       throw new TriggerError(
@@ -84,9 +85,7 @@ export const stripePaymentIntent = task({
       return transactions[0].orderId
     })
 
-    const orderLine = await db.query.order_lines.findMany({
-      where: eq(order_lines.orderId, orderId)
-    })
+    const orderLine = await orderService.getOrderLinesByOrderId(orderId)
 
     if(!orderLine) {
       throw new DataIntegrityError(
