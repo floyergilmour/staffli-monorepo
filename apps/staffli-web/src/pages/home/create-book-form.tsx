@@ -123,7 +123,12 @@ const InputWithDescription = ({
   )
 }
 
-export default function CreateBookForm() {
+type Props = {
+  setIsloading: (value: boolean) => void
+}
+
+export default function CreateBookForm(props: Props) {
+  const { setIsloading } = props
   const { addToCart } = useCartStore()
   const form = useForm<CartItem>({
     resolver: zodResolver(CartItemSchema),
@@ -141,9 +146,11 @@ export default function CreateBookForm() {
       : DEFAULT_CART_ITEM
   })
 
-  const { mutate, isPending } = useGenerateImage()
+  const { mutateAsync, isPending } = useGenerateImage()
 
   async function handleSubmit() {
+    setIsloading(true)
+    try{
     const cart = CartItemSchema.safeParse(form.getValues())
     if (!cart.success) {
       toast.error(
@@ -161,7 +168,10 @@ export default function CreateBookForm() {
       value: DEFAULT_CART_ITEM.price,
     })
 
-    mutate(cart.data.preferences)
+    await mutateAsync(cart.data.preferences)
+    } finally {
+      setIsloading(false)
+    }
   }
 
   const handleAddToCart = () => {

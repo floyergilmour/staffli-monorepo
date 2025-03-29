@@ -10,9 +10,12 @@ import { usePreviewStore } from "../../stores/preview-store"
 import Footer from "@staffli/ui/components/footer"
 import BackgroundPattern from "./background-pattern.tsx"
 import { TopBar } from "../../components/topbar.tsx"
+import { useState } from "react"
+import { Wand2 } from "lucide-react"
 
 export default function Home() {
   const { images } = usePreviewStore()
+  const [isLoading, setIsLoading] = useState<boolean>(false)
 
   return (
     <>
@@ -31,11 +34,17 @@ export default function Home() {
           <Card className="w-full md:w-2/3 lg:w-1/2">
             <CardHeader>
               <CardTitle className="text-3xl font-bold text-center text-foreground">
-                Skapa din unika målarbok
+                {isLoading ?
+                  <span className="flex items-center justify-center gap-x-3">
+                    <text>Skapar test bilder</text>
+                    <Wand2/>
+                  </span> :
+                  "Skapa din unika målarbok"
+                }
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <CreateBookForm />
+              <CreateBookForm setIsloading={setIsLoading} />
             </CardContent>
           </Card>
           {images.length > 0 && <PreviewImages images={images} />}
