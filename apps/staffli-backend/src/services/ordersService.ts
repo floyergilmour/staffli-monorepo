@@ -4,6 +4,13 @@ import { ShippingAddress } from "../db/schema/shipping_address"
 import { DatabaseClient } from "../db"
 import { Payment } from "../db/schema/payment"
 
+export class OrdersService {
+  private db: DatabaseClient
+
+  constructor(drizzleInstance: DatabaseClient) {
+    this.db = drizzleInstance
+    console.log("DbClient initialized.")
+  }
 /**
  * Retrieves an order along with its order lines and shipping addresses from the database.
  *
@@ -12,8 +19,7 @@ import { Payment } from "../db/schema/payment"
  * @returns A promise that resolves to an object containing the order, its order lines, and shipping addresses.
  * @throws An error if the order, order lines, or shipping addresses are not found.
  */
-export async function getOrder(
-  db: DatabaseClient,
+async getOrder(
   orderId: Order["id"]
 ): Promise<{
   order: Order
@@ -21,7 +27,7 @@ export async function getOrder(
   shippingAddress: ShippingAddress
   payment: Payment
 }> {
-  const result = await db.query.orders.findFirst({
+  const result = await this.db.query.orders.findFirst({
     with: {
       shippingAddress: true,
       orderLines: true,
@@ -66,4 +72,5 @@ export async function getOrder(
     shippingAddress: shippingAddress,
     payment: payment
   }
+}
 }

@@ -1,7 +1,6 @@
 import { logger, task } from "@trigger.dev/sdk/v3"
 
 import { z } from "zod"
-import { getOrder } from "../services/ordersService"
 import {
   CloudPrinterOrder,
   ItemType,
@@ -13,6 +12,7 @@ import { Environment } from "../env"
 import { Order } from "../db/schema/orders"
 import { TriggerError } from "../errors/TriggerError"
 import { DataIntegrityError } from "../errors/DataIntegrityError"
+import { OrdersService } from "../services/ordersService"
 
 export const createPrintOrderTask = task({
   id: "create-print-order",
@@ -27,9 +27,9 @@ export const createPrintOrderTask = task({
     const orderId = payload.orderId
     const env = payload.env
     const db = database(env.DATABASE_URL)
+    const orderService = new OrdersService(db)
 
-    const { order, orderLines, shippingAddress, payment } = await getOrder(
-      db,
+    const { order, orderLines, shippingAddress, payment } = await orderService.getOrder(
       orderId
     )
 
