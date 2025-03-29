@@ -15,7 +15,7 @@ import { ArrowLeft } from "lucide-react"
 
 function StyledMarkdown(props: { child: ComponentType }) {
   return (
-    <div className="prose">
+    <div className="prose-sm md:prose">
       <MDXProvider>
         <props.child />
       </MDXProvider>
@@ -32,7 +32,7 @@ export default function About() {
       <div className="max-w-4xl mx-auto space-y-8">
         <div className="flex items-center justify-center w-full">
           <Tabs defaultValue="about">
-            <TabsList className="flex justify-center w-full mb-10 bg-transparent">
+            <TabsList className="flex items-center flex-wrap h-auto space-y-1 justify-center w-full mb-10 bg-transparent">
               <TabsTrigger
                 className="data-[state=active]:bg-primary data-[state=active]:text-background"
                 value="about"
