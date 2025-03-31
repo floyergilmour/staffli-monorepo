@@ -13,7 +13,7 @@ const steps: Step[] = [
   {
     icon: Lightbulb,
     title: "1. Bestäm",
-    description: "Vilka karaktärer och miljöer vill du ha?"
+    description: "Välj karaktärer och miljöer helt fritt"
   },
   {
     icon: ShoppingBag,
@@ -28,22 +28,19 @@ const steps: Step[] = [
   {
     icon: Brush,
     title: "4. Måla",
-    description: "Njut av en lugn stund med din personliga målarbok"
+    description: "Njut av en lugn stund med din personliga och helt unika målarbok"
   }
 ]
 
 export function Steps() {
   return (
     <div className="flex flex-col items-center justify-center space-y-8">
-    <h1 className="text-primary text-3xl font-bold text-center">Vägen till dina drömmars målarbok</h1>
       {steps.map((step, index) => {
         const Icon = step.icon // We'll render the icon component
         return (
           <div key={index} className="flex flex-col items-center text-center max-w-sm">
-            <Icon className="mb-2 h-12 w-12" />
-
+            <Icon className="mb-2 h-12 w-12 text-primary " />
             <h2 className="font-bold text-2xl mb-1">{step.title}</h2>
-
             <p className="text-lg text-foreground/80">{step.description}</p>
           </div>
         )
