@@ -12,6 +12,7 @@ import BackgroundPattern from "./background-pattern.tsx"
 import { TopBar } from "../../components/topbar.tsx"
 import { useState } from "react"
 import { Wand2 } from "lucide-react"
+import { Steps } from "src/components/steps.tsx"
 
 export default function Home() {
   const { images } = usePreviewStore()
@@ -29,6 +30,19 @@ export default function Home() {
             magiska målarböcker
           </span>
         </BackgroundPattern>
+
+        <div className="min-w-6xl flex flex-col items-center justify-center space-y-8 mx-2 md:mx-0">
+          <Card className="w-full md:w-2/3 lg:w-1/2">
+            <CardHeader>
+              <CardTitle className="text-3xl font-bold text-center text-foreground">
+              Vägen till dina drömmars målarbok
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+            <Steps /> 
+            </CardContent>
+          </Card>
+          </div>
 
         <div className="min-w-6xl flex flex-col items-center justify-center space-y-8 mx-2 md:mx-0">
           <Card className="w-full md:w-2/3 lg:w-1/2">
