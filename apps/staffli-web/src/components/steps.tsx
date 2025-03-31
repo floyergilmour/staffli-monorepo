@@ -35,7 +35,7 @@ const steps: Step[] = [
 export function Steps() {
   return (
     <div className="flex flex-col items-center justify-center space-y-8">
-    <h1 className="text-primary text-3xl font-bold text-center mb-4">Vägen till dina drömmars målarbok</h1>
+    <h1 className="text-primary text-3xl font-bold text-center">Vägen till dina drömmars målarbok</h1>
       {steps.map((step, index) => {
         const Icon = step.icon // We'll render the icon component
         return (
