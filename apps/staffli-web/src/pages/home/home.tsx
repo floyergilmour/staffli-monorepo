@@ -12,6 +12,7 @@ import BackgroundPattern from "./background-pattern.tsx"
 import { TopBar } from "../../components/topbar.tsx"
 import { useState } from "react"
 import { Wand2 } from "lucide-react"
+import { Steps } from "src/components/steps.tsx"
 
 export default function Home() {
   const { images } = usePreviewStore()
@@ -20,7 +21,7 @@ export default function Home() {
   return (
     <>
       <TopBar></TopBar>
-      <div className="min-h-[calc(100vh-65px)] flex flex-col justify-between gap-y-48">
+      <div className="min-h-[calc(100vh-65px)] flex flex-col justify-between gap-y-8">
         <BackgroundPattern className="flex flex-col items-center align-middle justify-center gap-y-10">
           <span className="h-full font-bold text-6xl md:text-9xl text-background drop-shadow-[0_3.2px_8.2px_rgba(10,0,10,1)] animate-slidein-300 opacity-0">
             staffli
@@ -29,6 +30,19 @@ export default function Home() {
             magiska målarböcker
           </span>
         </BackgroundPattern>
+
+        <div className="min-w-6xl flex flex-col items-center justify-center space-y-8 mx-2 md:mx-0">
+          <Card className="w-full md:w-2/3 lg:w-1/2">
+            <CardHeader>
+              <CardTitle className="text-3xl font-bold text-center text-foreground">
+              Vägen till dina drömmars målarbok
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+            <Steps /> 
+            </CardContent>
+          </Card>
+          </div>
 
         <div className="min-w-6xl flex flex-col items-center justify-center space-y-8 mx-2 md:mx-0">
           <Card className="w-full md:w-2/3 lg:w-1/2">

@@ -6,7 +6,8 @@ import { Cart } from "./cart.tsx"
 
 const menuItems = [
   { name: "Målarböcker", to: "/", icon: Home, active: true },
-  { name: "Barnböcker", to: "/", icon: Home, active: false }
+  { name: "Barnböcker", to: "/", icon: Home, active: false },
+  { name: "Om oss", to: "/about", icon: Home, active: true }
 ] as const
 
 export function TopBar() {
