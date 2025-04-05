@@ -50,5 +50,9 @@ export const imageRelations = relations(images, ({ one }) => ({
   author: one(order_lines, {
     fields: [images.orderLineId],
     references: [order_lines.id]
+  }),
+  order: one(orders, {
+    fields: [images.orderId],
+    references: [orders.id]
   })
 }))
