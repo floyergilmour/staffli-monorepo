@@ -4,6 +4,7 @@ import { ShippingAddress } from "../db/schema/shipping_address"
 import { DatabaseClient } from "../db"
 import { Payment } from "../db/schema/payment"
 import { eq } from "drizzle-orm"
+import { Image } from "../db/schema/images"
 
 export class OrdersService {
   private db: DatabaseClient
@@ -24,6 +25,7 @@ export class OrdersService {
  *
  * @param db - The database client instance.
  * @param orderId - The ID of the order to retrieve.
+ * @param includeImages - Whether to include images in the order.
  * @returns A promise that resolves to an object containing the order, its order lines, and shipping addresses.
  * @throws An error if the order, order lines, or shipping addresses are not found.
  */
@@ -31,7 +33,8 @@ async getOrder(
   orderId: Order["id"]
 ): Promise<{
   order: Order
-  orderLines: OrderLine[]
+  orderLines: OrderLine[],
+  images: Image[],
   shippingAddress: ShippingAddress
   payment: Payment
 }> {
@@ -39,7 +42,8 @@ async getOrder(
     with: {
       shippingAddress: true,
       orderLines: true,
-      payment: true
+      payment: true,
+      images: true
     },
     where: (order, { eq }) => eq(order.id, orderId)
   })
@@ -51,6 +55,7 @@ async getOrder(
   const shippingAddress = result?.shippingAddress
   const orderLines = result?.orderLines
   const payment = result?.payment
+  const images = result?.images
 
   if (!shippingAddress) {
     throw new Error(`Shipping address for order ${orderId} not found`)
@@ -77,6 +82,7 @@ async getOrder(
   return {
     order: result,
     orderLines: orderLines,
+    images: images ? images : [],
     shippingAddress: shippingAddress,
     payment: payment
   }
