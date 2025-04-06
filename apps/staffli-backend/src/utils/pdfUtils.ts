@@ -5,9 +5,6 @@ import { DataIntegrityError } from "../errors/DataIntegrityError"
 
 const pdfApiUrl = "https://staffli--pdf-api-cover-pdf.modal.run"
 
-// This is the conversion factor from mm to points.
-const mmToPoints = 2.83465
-
 /**
  * Generates a PDF by embedding images and creating new pages in an existing PDF template file.
  * The images are read from a directory and must all be PNG files of the same size.
