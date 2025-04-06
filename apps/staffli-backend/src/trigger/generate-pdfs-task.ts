@@ -10,6 +10,7 @@ import { Environment } from "../env"
 import { Order } from "../db/schema/orders"
 import { DataIntegrityError } from "../errors/DataIntegrityError"
 import { createPrintOrderTask } from "./create-print-order-task"
+
 /**
  * Generate one PDF for all images in an order line by iterating over all order lines for an orderId.
  * The PDF is saved to the bucket and the URL is saved to the order line table.
@@ -68,7 +69,7 @@ export const generatePdfTask = task({
       const orderLineId = orderLine.id
       const generatedImages = orderLine.images
 
-      if (orderLine.numberOfImages !== generatedImages.length) {
+      if (orderLine.numberOfImages !== generatedImages.length && env.IS_PRODUCTION) {
         throw new DataIntegrityError(
           "IncorrectNumberOfImages",
           `Not all images are generated. ${orderLine.numberOfImages} out of ${generatedImages.length} for orderLineId ${orderLine.id} and orderId ${orderLine.orderId}`,
@@ -95,12 +96,10 @@ export const generatePdfTask = task({
           blockPdfUrl: blockPdfUrl
         })
         .where(eq(order_lines.id, orderLineId))
-
+      
       const coverPdf = await generateCoverPDF(
-        `${bucketService.bucketBasePath}/templates/textbook_pb_s200_s_bw_cover.pdf`,
         `${bucketService.bucketBasePath}/orderId/${payload.orderId}/orderLineId/${orderLineId}/covers/front_cover`,
         `${bucketService.bucketBasePath}/orderId/${payload.orderId}/orderLineId/${orderLineId}/covers/back_cover`,
-        `${bucketService.bucketBasePath}/templates`,
         orderLine.recipientName!
       )
 
