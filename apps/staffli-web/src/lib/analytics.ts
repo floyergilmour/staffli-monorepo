@@ -1,5 +1,7 @@
+import posthog from "posthog-js";
+
 /**
- * Tracks an event using Facebook Pixel if tracking is enabled.
+ * Tracks an event using PostHog (always) and Facebook Pixel if tracking is enabled.
  *
  * This function checks if tracking is disabled via the "disable_fb_pixel" cookie.
  * If tracking is enabled, it verifies that the Facebook Pixel (`fbq`) is loaded
@@ -26,6 +28,12 @@
  */
 export const trackEvent = (eventName: string, eventData: Record<string, any> = {}) => {
     
+    // PostHog can filter on domains so we always track everything.
+    posthog.capture(
+        eventName, 
+        eventData
+      );
+
     // Check if the disable_fb_pixel cookie is set
     const cookies = document.cookie.split("; ").reduce((acc, cookie) => {
         const [name, value] = cookie.split("=");
