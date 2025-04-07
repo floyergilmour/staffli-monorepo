@@ -1,6 +1,8 @@
 import { StrictMode } from "react"
 import ReactDOM from "react-dom/client"
 import { createRouter, RouterProvider } from "@tanstack/react-router"
+import { PostHogProvider } from "posthog-js/react"
+
 import "./index.css"
 import "./background.css"
 import "./wavy-loader.css"
@@ -25,8 +27,15 @@ if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
   root.render(
     <StrictMode>
-      <Toaster richColors={true} position="bottom-center" />
-      <RouterProvider router={router} />
+      <PostHogProvider
+        apiKey={import.meta.env.VITE_PUBLIC_POSTHOG_KEY}
+        options={{
+          api_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST
+        }}
+      >
+        <Toaster richColors={true} position="bottom-center" />
+        <RouterProvider router={router} />
+      </PostHogProvider>
     </StrictMode>
   )
 }
