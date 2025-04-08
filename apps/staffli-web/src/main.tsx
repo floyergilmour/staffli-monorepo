@@ -29,9 +29,7 @@ if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
   root.render(
     <StrictMode>
-      <PostHogProvider
-        client={posthog}
-      >
+      <PostHogProvider client={posthog}>
         <Toaster richColors={true} position="bottom-center" />
         <RouterProvider router={router} />
       </PostHogProvider>
