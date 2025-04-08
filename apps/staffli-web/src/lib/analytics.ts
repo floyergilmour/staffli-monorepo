@@ -1,4 +1,4 @@
-import posthog from "posthog-js";
+import posthog from "./posthog";
 
 /**
  * Tracks an event using PostHog (always) and Facebook Pixel if tracking is enabled.
