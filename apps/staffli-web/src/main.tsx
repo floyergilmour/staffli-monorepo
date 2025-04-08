@@ -9,7 +9,7 @@ import "./wavy-loader.css"
 import "./preview-animation.css"
 // Import the generated route tree
 import { routeTree } from "./routeTree.gen"
-import { Toaster } from "sonner"
+import posthog from "./lib/posthog"
 
 // Create a new router instance
 const router = createRouter({ routeTree })
@@ -28,10 +28,7 @@ if (!rootElement.innerHTML) {
   root.render(
     <StrictMode>
       <PostHogProvider
-        apiKey={import.meta.env.VITE_PUBLIC_POSTHOG_KEY}
-        options={{
-          api_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST
-        }}
+        client={posthog}
       >
         <Toaster richColors={true} position="bottom-center" />
         <RouterProvider router={router} />
