@@ -83,18 +83,20 @@ def generate_cover_pdf(front_cover_path, back_cover_path, font_path, text_bg_pat
 
     pageWidth = (docWidth - spineWidth) / 2
 
-    # Front cover
-    draw_image(c,
-        front_cover_path,
+    # Back cover
+    draw_image(
+        c,
+        back_cover_path,
         bleed,
         bleed,
         pageWidth - 2 * bleed,
         docHeight - 2 * bleed
     )
 
-    # Back cover
-    draw_image(c,
-        back_cover_path,
+    # Front cover
+    draw_image(
+        c,
+        front_cover_path,
         pageWidth + spineWidth + bleed,
         bleed,
         pageWidth - 2 * bleed,
@@ -106,7 +108,7 @@ def generate_cover_pdf(front_cover_path, back_cover_path, font_path, text_bg_pat
     textBgWidth = pageWidth * 0.6 - 2 * bleed
     textBgHeight = docHeight * (2 / 3)
 
-    # Calculate lower-center position on the front cover (left half).
+    # Calculate lower-center position on the front cover (right half).
     bgLWidth = pageWidth * 0.75 - (2 * bleed)
     bgLHeight = docHeight * (1 / 5)
     bgLX = spineWidth + (pageWidth - bgLWidth) / 2
@@ -114,7 +116,7 @@ def generate_cover_pdf(front_cover_path, back_cover_path, font_path, text_bg_pat
     
     draw_image(c,
                text_bg_path,
-               bgLX,
+               bgLX + pageWidth,
                bgLY,
                bgLWidth,
                bgLHeight
@@ -127,7 +129,7 @@ def generate_cover_pdf(front_cover_path, back_cover_path, font_path, text_bg_pat
     textMarginX = 20
 
     # Calculate the starting Y position at the top of the rectangle
-    textXstart = bgLX + textMarginX # Small padding from the left. X-axis grows towards the right of the page.
+    textXstart = bgLX + textMarginX + pageWidth # Small padding from the left. X-axis grows towards the right of the page.
     textYStart = 13 * mmToPoints # Start at the top of the rectangle. Y-axis grows towards top of page.
 
     # Set the starting point of text, slightly to the right of the rectangle's left edge.
@@ -153,7 +155,7 @@ def generate_cover_pdf(front_cover_path, back_cover_path, font_path, text_bg_pat
         )
 
     # Text background rectangle (back)
-    bgX = pageWidth + spineWidth + (pageWidth - textBgWidth) / 2
+    bgX = bleed + (pageWidth - textBgWidth) / 2
     bgY = (docHeight - textBgHeight) / 2
     
     draw_image(
@@ -168,13 +170,13 @@ def generate_cover_pdf(front_cover_path, back_cover_path, font_path, text_bg_pat
     # Text settings
     lineHeight = 22
     textMarginTopY = 20
-    textMarginX = 20
+    textMarginX = 13
 
-    # Calculate the starting Y position at the top of the rectangle
+    # Set the starting point of text, slightly to the right of the rectangle's left edge.
     textXstart = bgX + textMarginX # Small padding from the left. X-axis grows towards the right of the page.
     headerTextYStart = bgY + textBgHeight - lineHeight - textMarginTopY
 
-    # Set the starting point of text, slightly rto the ight of the rectangle's left edge.
+    # Calculate the starting Y position at the top of the rectangle
     textYStart = headerTextYStart - 2 * textMarginTopY
 
     headerFontSize = 24
@@ -183,7 +185,7 @@ def generate_cover_pdf(front_cover_path, back_cover_path, font_path, text_bg_pat
         c,
         headerText,
         "custom-bold",
-        90 * mmToPoints,
+        textXstart,
         55 * mmToPoints,
         textBgHeight,
         headerFontSize,
@@ -206,7 +208,7 @@ def generate_cover_pdf(front_cover_path, back_cover_path, font_path, text_bg_pat
     dig själv eller någon du tycker om -
     besök www.staffli.se!"""
     fontSize = 16
-    t = c.beginText(255 * mmToPoints, 145 * mmToPoints)
+    t = c.beginText(textXstart + 28 * mmToPoints, 145 * mmToPoints)
     t.setFont("custom-regular", fontSize)
     t.textLines(text)
     c.drawText(t)
@@ -217,7 +219,7 @@ def generate_cover_pdf(front_cover_path, back_cover_path, font_path, text_bg_pat
         c,
         copyrightText,
         "custom-regular",
-        89 * mmToPoints,
+        textXstart - 3 * mmToPoints,
         bgY + 2 * mmToPoints,
         textBgWidth,
         copyrightFontSize,
@@ -251,7 +253,7 @@ if __name__ == "__main__":
         font_path=os.path.join(assets_directory, "Chalkboard.ttc"),
         text_bg_path=os.path.join(assets_directory, "cover-text-background.png"),
         logo_path=os.path.join(assets_directory, "staffli-logo-text.png"),
-        recipient_name="Alice",
+        recipient_name="Valter & Stella",
         output_pdf=os.path.join(assets_directory, "cover_local.pdf")
     )
 
