@@ -1,7 +1,7 @@
 import posthog from "posthog-js"
 
-const key = import.meta.env.VITE_PUBLIC_POSTHOG_KEY
-const host = import.meta.env.VITE_PUBLIC_POSTHOG_HOST
+const key = import.meta.env.VITE_POSTHOG_KEY
+const host = import.meta.env.VITE_POSTHOG_HOST
 
 if (!key || !host) {
   console.warn("[PostHog] Missing PostHog env variables:", { key, host })
