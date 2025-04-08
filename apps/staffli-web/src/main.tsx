@@ -1,7 +1,9 @@
 import { StrictMode } from "react"
 import ReactDOM from "react-dom/client"
+
 import { createRouter, RouterProvider } from "@tanstack/react-router"
 import { PostHogProvider } from "posthog-js/react"
+import { Toaster } from "sonner"
 
 import "./index.css"
 import "./background.css"
