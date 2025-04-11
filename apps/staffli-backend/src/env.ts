@@ -14,7 +14,8 @@ const EnvironmentSchema = z.object({
   DATABASE_URL: z.string(),
   GCP_KEY_FILENAME: z.string(),
   TRIGGER_SECRET_KEY: z.string(),
-  CLOUDPRINTER_API_KEY: z.string()
+  CLOUDPRINTER_API_KEY: z.string(),
+  RESEND_API_KEY: z.string()
 })
 
 export type Environment = z.infer<typeof EnvironmentSchema>
