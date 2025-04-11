@@ -24,6 +24,11 @@ export const generatePdfTask = task({
     const NOW = Date.now()
     const TWENTY_SECONDS = 20 * 1000
 
+    if (true){
+      console.log("Auto print order is disabled. Skipping create print order task after generate-pdfs-task.")
+      return
+    }
+
     await createPrintOrderTask.trigger(
       {
         env: env,
