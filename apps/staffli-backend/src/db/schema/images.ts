@@ -47,7 +47,7 @@ export type NewImage = z.infer<typeof insertImagesSchema>
 export type Image = z.infer<typeof selectImagesSchema>
 
 export const imageRelations = relations(images, ({ one }) => ({
-  author: one(order_lines, {
+  order_lines: one(order_lines, {
     fields: [images.orderLineId],
     references: [order_lines.id]
   }),
