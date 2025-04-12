@@ -70,6 +70,8 @@ export const generatePdfTask = task({
       where: (ol, { eq }) => eq(ol.orderId, payload.orderId)
     })
 
+    console.log("Fetched images...")
+
     for (const orderLine of result) {
       const orderLineId = orderLine.id
       const generatedImages = orderLine.images
@@ -82,11 +84,14 @@ export const generatePdfTask = task({
         )
       }
 
+      console.log("Generating page block PDF...")
       const pageBlockPdf = await generatePageblockPDF(
         `${bucketService.bucketBasePath}/templates/textbook_s200_s_bw_book.pdf`,
         generatedImages.map((image) => image.storageUrl),
         env.IS_PRODUCTION
       )
+
+      console.log("Saving cover block URL to bucket...")
       const orderDir = `orderId/${payload.orderId}/orderLineId/${orderLineId}`
       const pdfDir = `${orderDir}/pdf`
       const blockPdfUrl = await bucketService.saveToBucket(
@@ -95,6 +100,7 @@ export const generatePdfTask = task({
         "application/pdf"
       )
 
+      console.log("Saving cover block PDF URL to DB...")
       await db
         .update(order_lines)
         .set({
@@ -102,12 +108,14 @@ export const generatePdfTask = task({
         })
         .where(eq(order_lines.id, orderLineId))
       
+      console.log("Generating cover PDF...")
       const coverPdf = await generateCoverPDF(
         `${bucketService.bucketBasePath}/orderId/${payload.orderId}/orderLineId/${orderLineId}/covers/front_cover`,
         `${bucketService.bucketBasePath}/orderId/${payload.orderId}/orderLineId/${orderLineId}/covers/back_cover`,
         orderLine.recipientName!
       )
 
+      console.log("Saving cover PDF URL to bucket...")
       const pdf_path = `orderId/${payload.orderId}/orderLineId/${orderLineId}/pdf/cover.pdf`
       const pdf_cover_url = await bucketService.saveToBucket(
         coverPdf,
@@ -115,6 +123,7 @@ export const generatePdfTask = task({
         "application/pdf"
       )
 
+      console.log("Saving cover PDF URL to DB...")
       await db
         .update(order_lines)
         .set({
