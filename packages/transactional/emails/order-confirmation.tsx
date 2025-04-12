@@ -20,6 +20,7 @@ import { ShippingAddress } from "@staffli/staffli-backend/src/db/schema/shipping
 import { prettyCurrency } from "./../../commons/src/utils/currency"
 import dayjs from "dayjs"
 import { Image } from "@staffli/staffli-backend/src/db/schema/images"
+import { Payment } from "@staffli/staffli-backend/src/db/schema/payment"
 
 var advancedFormat = require("dayjs/plugin/advancedFormat")
 require("dayjs/locale/sv")
@@ -29,11 +30,13 @@ export const DAY_MONTH_YEAR = "dddd Do MMMM YYYY"
 
 export type OrderConfirmationProps = {
   order: Order
-  orderLines: OrderLine[]
-  images: Image[]
+  lines: {
+    orderLines: OrderLine,
+    images: Image[],
+  }[]
   shippingAddress: ShippingAddress
+  payment: Payment
 }
-
 function getFrontCoverUrlFromOrderLineId(
   orderId: Order["id"],
   orderLineId: OrderLine["id"],
@@ -53,7 +56,10 @@ function getFrontCoverUrlFromOrderLineId(
 }
 
 function OrderConfirmation(props: OrderConfirmationProps) {
-  const { order, orderLines, images, shippingAddress } = props
+  const { order, lines, shippingAddress } = props
+  const orderLines = lines.map(line => line.orderLines)
+  const images = lines.map(line => line.images)
+
 
   return (
     <Html>
