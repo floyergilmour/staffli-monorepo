@@ -37,7 +37,7 @@ export default function Checkout() {
   }
 
   return (
-    <div className="mx-2 md:mx-0 py-8">
+    <div className="container mx-2 md:mx-0 py-8">
       <div className="sm:flex gap-3 space-y-3">
         <Button onClick={() => window.history.back()}>
           <ArrowLeft></ArrowLeft>
