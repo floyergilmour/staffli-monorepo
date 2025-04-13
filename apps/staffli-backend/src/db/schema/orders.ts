@@ -6,6 +6,7 @@ import { images } from "./images"
 import { order_lines } from "./order_lines"
 import { shipping_addresses } from "./shipping_address"
 import { payments } from "./payment"
+import { z } from "zod"
 
 export const orders = pgTable("orders", {
   id: text()
@@ -25,8 +26,8 @@ export const selectOrderSchema = createSelectSchema(orders).extend({
   deletedAt: nullableDateTransformer,
 })
 
-export type NewOrder = typeof orders.$inferInsert
-export type Order = typeof orders.$inferSelect
+export type NewOrder = z.infer<typeof insertOrderSchema>
+export type Order = z.infer<typeof selectOrderSchema>
 
 export const orderRelations = relations(orders, ({ many, one }) => ({
   orderLines: many(order_lines),
