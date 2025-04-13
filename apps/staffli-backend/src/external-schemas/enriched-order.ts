@@ -1,0 +1,20 @@
+import { z } from "zod"
+import { selectOrderSchema } from "../db/schema/orders"
+import { selectOrderLinesSchema } from "../db/schema/order_lines"
+import { selectImagesSchema } from "../db/schema/images"
+import { selectShippingAddressSchema } from "../db/schema/shipping_address"
+import { selectPaymentSchema } from "../db/schema/payment"
+
+export const enrichedOrderSchema = z.object({
+  order: selectOrderSchema,
+  lines: z.array(
+    z.object({
+      orderLines: selectOrderLinesSchema,
+      images: z.array(selectImagesSchema)
+    })
+  ),
+  shippingAddress: selectShippingAddressSchema,
+  payment: selectPaymentSchema
+})
+
+export type EnrichedOrder = z.infer<typeof enrichedOrderSchema>
