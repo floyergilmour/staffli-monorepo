@@ -5,6 +5,7 @@ import { DatabaseClient } from "../db"
 import { Payment } from "../db/schema/payment"
 import { eq } from "drizzle-orm"
 import { Image } from "../db/schema/images"
+import { EnrichedOrder } from "../external-schemas/enriched-order"
 
 export class OrdersService {
   private db: DatabaseClient
@@ -20,7 +21,52 @@ export class OrdersService {
     })
 
   }
-/**
+  async getOrders(
+    limit: number = 20,
+    page: number = 1,
+  ): Promise<EnrichedOrder[]> {
+    const offset = (page - 1) * limit
+
+    const result = await this.db.query.orders.findMany({
+      with: {
+        shippingAddress: true,
+        orderLines: {
+          with: {
+            images: true
+          }
+        },
+        payment: true,
+      },
+      limit: limit,
+      offset: offset,
+      orderBy: (order, { desc }) => desc(order.updatedAt),
+    })
+
+    return result.map(res => {
+      const {orderLines, shippingAddress, payment, ...rest} = res
+      const order = { ...rest }
+
+      const lines = orderLines.map( lines => {
+        const {images, ...orderLines} = lines
+        return {
+          orderLines: {
+            ...orderLines
+          },
+          images: images ? images : []
+        }
+      })
+
+      return {
+        order: order,
+        lines: lines,
+        shippingAddress: shippingAddress,
+        payment: payment
+      }
+    })
+  }
+
+
+  /**
  * Retrieves an order along with its order lines and shipping addresses from the database.
  *
  * @param db - The database client instance.
