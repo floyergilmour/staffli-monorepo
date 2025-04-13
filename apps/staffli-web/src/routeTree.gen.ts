@@ -10,67 +10,81 @@
 
 // Import Routes
 
-import { Route as rootRoute } from "./routes/__root"
-import { Route as ConfirmationImport } from "./routes/confirmation"
-import { Route as CheckoutImport } from "./routes/checkout"
-import { Route as AboutImport } from "./routes/about"
-import { Route as IndexImport } from "./routes/index"
+import { Route as rootRoute } from './routes/__root'
+import { Route as ConfirmationImport } from './routes/confirmation'
+import { Route as CheckoutImport } from './routes/checkout'
+import { Route as AdminImport } from './routes/admin'
+import { Route as AboutImport } from './routes/about'
+import { Route as IndexImport } from './routes/index'
 
 // Create/Update Routes
 
 const ConfirmationRoute = ConfirmationImport.update({
-  id: "/confirmation",
-  path: "/confirmation",
-  getParentRoute: () => rootRoute
+  id: '/confirmation',
+  path: '/confirmation',
+  getParentRoute: () => rootRoute,
 } as any)
 
 const CheckoutRoute = CheckoutImport.update({
-  id: "/checkout",
-  path: "/checkout",
-  getParentRoute: () => rootRoute
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const AdminRoute = AdminImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRoute,
 } as any)
 
 const AboutRoute = AboutImport.update({
-  id: "/about",
-  path: "/about",
-  getParentRoute: () => rootRoute
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRoute,
 } as any)
 
 const IndexRoute = IndexImport.update({
-  id: "/",
-  path: "/",
-  getParentRoute: () => rootRoute
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRoute,
 } as any)
 
 // Populate the FileRoutesByPath interface
 
-declare module "@tanstack/react-router" {
+declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    "/": {
-      id: "/"
-      path: "/"
-      fullPath: "/"
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
       preLoaderRoute: typeof IndexImport
       parentRoute: typeof rootRoute
     }
-    "/about": {
-      id: "/about"
-      path: "/about"
-      fullPath: "/about"
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
       preLoaderRoute: typeof AboutImport
       parentRoute: typeof rootRoute
     }
-    "/checkout": {
-      id: "/checkout"
-      path: "/checkout"
-      fullPath: "/checkout"
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminImport
+      parentRoute: typeof rootRoute
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
       preLoaderRoute: typeof CheckoutImport
       parentRoute: typeof rootRoute
     }
-    "/confirmation": {
-      id: "/confirmation"
-      path: "/confirmation"
-      fullPath: "/confirmation"
+    '/confirmation': {
+      id: '/confirmation'
+      path: '/confirmation'
+      fullPath: '/confirmation'
       preLoaderRoute: typeof ConfirmationImport
       parentRoute: typeof rootRoute
     }
@@ -80,39 +94,43 @@ declare module "@tanstack/react-router" {
 // Create and export the route tree
 
 export interface FileRoutesByFullPath {
-  "/": typeof IndexRoute
-  "/about": typeof AboutRoute
-  "/checkout": typeof CheckoutRoute
-  "/confirmation": typeof ConfirmationRoute
+  '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
+  '/checkout': typeof CheckoutRoute
+  '/confirmation': typeof ConfirmationRoute
 }
 
 export interface FileRoutesByTo {
-  "/": typeof IndexRoute
-  "/about": typeof AboutRoute
-  "/checkout": typeof CheckoutRoute
-  "/confirmation": typeof ConfirmationRoute
+  '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
+  '/checkout': typeof CheckoutRoute
+  '/confirmation': typeof ConfirmationRoute
 }
 
 export interface FileRoutesById {
   __root__: typeof rootRoute
-  "/": typeof IndexRoute
-  "/about": typeof AboutRoute
-  "/checkout": typeof CheckoutRoute
-  "/confirmation": typeof ConfirmationRoute
+  '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
+  '/checkout': typeof CheckoutRoute
+  '/confirmation': typeof ConfirmationRoute
 }
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: "/" | "/about" | "/checkout" | "/confirmation"
+  fullPaths: '/' | '/about' | '/admin' | '/checkout' | '/confirmation'
   fileRoutesByTo: FileRoutesByTo
-  to: "/" | "/about" | "/checkout" | "/confirmation"
-  id: "__root__" | "/" | "/about" | "/checkout" | "/confirmation"
+  to: '/' | '/about' | '/admin' | '/checkout' | '/confirmation'
+  id: '__root__' | '/' | '/about' | '/admin' | '/checkout' | '/confirmation'
   fileRoutesById: FileRoutesById
 }
 
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRoute
   CheckoutRoute: typeof CheckoutRoute
   ConfirmationRoute: typeof ConfirmationRoute
 }
@@ -120,8 +138,9 @@ export interface RootRouteChildren {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AdminRoute: AdminRoute,
   CheckoutRoute: CheckoutRoute,
-  ConfirmationRoute: ConfirmationRoute
+  ConfirmationRoute: ConfirmationRoute,
 }
 
 export const routeTree = rootRoute
@@ -136,6 +155,7 @@ export const routeTree = rootRoute
       "children": [
         "/",
         "/about",
+        "/admin",
         "/checkout",
         "/confirmation"
       ]
@@ -145,6 +165,9 @@ export const routeTree = rootRoute
     },
     "/about": {
       "filePath": "about.tsx"
+    },
+    "/admin": {
+      "filePath": "admin.tsx"
     },
     "/checkout": {
       "filePath": "checkout.tsx"

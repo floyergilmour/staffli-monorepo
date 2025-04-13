@@ -138,6 +138,9 @@ importers:
       '@tanstack/react-router':
         specifier: ^1.90.0
         version: 1.112.15(react-dom@18.3.1)(react@18.3.1)
+      '@tanstack/react-table':
+        specifier: ^8.17.3
+        version: 8.21.2(react-dom@18.3.1)(react@18.3.1)
       '@types/facebook-pixel':
         specifier: ^0.0.31
         version: 0.0.31
@@ -147,6 +150,9 @@ importers:
       clsx:
         specifier: ^2.1.0
         version: 2.1.1
+      dayjs:
+        specifier: ^1.11.11
+        version: 1.11.13
       drizzle-orm:
         specifier: ^0.38.2
         version: 0.38.4(@types/react@18.3.18)(react@18.3.1)
@@ -265,6 +271,9 @@ importers:
       clsx:
         specifier: ^2.1.0
         version: 2.1.1
+      dayjs:
+        specifier: ^1.11.11
+        version: 1.11.13
       lucide-react:
         specifier: ^0.314.0
         version: 0.314.0(react@18.3.1)
