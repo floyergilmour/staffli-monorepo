@@ -1,6 +1,6 @@
 import { zValidator } from "@hono/zod-validator"
 import { Hono } from "hono"
-import { Environment } from "../env"
+import { ENV_VARS, Environment } from "../env"
 import {
   insertShippingAddressSchema,
   shipping_addresses
@@ -17,6 +17,7 @@ import { configure } from "@trigger.dev/sdk/v3"
 import { OrderError } from "../errors/OrderError"
 import { fromStripePaymentStatus, NewPayment, payments } from "../db/schema/payment"
 import generatePromptFromPreferences from "@staffli/commons/utils/prompt-generator"
+import { OrdersService } from "../services/ordersService"
 
 const FIFTEEN_SECONDS: number = 1 * 1000 * 15
 
@@ -183,6 +184,50 @@ const app = new Hono<{ Bindings: Environment }>().post(
         500
       )
     }
+  }
+).get(
+  "/",
+  async (c) => {
+    const env = ENV_VARS(c.env)
+    const db = database(env.DATABASE_URL)
+    const orderService = new OrdersService(db)
+    try {
+      const enrichedOrders = await orderService.getOrders()
+      return c.json({
+        data: enrichedOrders
+      }, 201)
+    } catch (error) {
+      console.error("Order creation error:", error)
+      if (error instanceof OrderError) {
+        return c.json(
+          {
+            name: error.name,
+            message: error.message
+          },
+          error.status
+        )
+      }
+
+      if (error instanceof Error) {
+        return c.json(
+          {
+            name: error.name,
+            message: error.message
+          },
+          400
+        )
+      }
+
+      return c.json(
+        {
+          name: "Failed to fetch orders",
+          message:
+            error instanceof Error ? error.message : "Unknown error occurred"
+        },
+        500
+      )
+    }
+
   }
 )
 
