@@ -1,6 +1,6 @@
 import { integer, pgTable, text, timestamp } from "drizzle-orm/pg-core"
 import { createInsertSchema, createSelectSchema } from "drizzle-zod"
-import { DATETIME_FIELDS } from "../datetime-fields"
+import { DATETIME_FIELDS, dateTransformer, nullableDateTransformer } from "../datetime-fields"
 import { relations } from "drizzle-orm"
 import { orders } from "./orders"
 import { z } from "zod"
@@ -30,7 +30,13 @@ export const payments = pgTable("payments", {
 export const insertPaymentSchema = createInsertSchema(payments).extend({
   paymentStatus: PaymentStatusSchema
 })
-export const selectPaymentSchema = createSelectSchema(payments)
+export const selectPaymentSchema = createSelectSchema(payments).extend({
+  paidAt: nullableDateTransformer,
+  createdAt: dateTransformer,
+  updatedAt: dateTransformer,
+  deletedAt: nullableDateTransformer,
+})
+
 export const updatePaymentSchema = insertPaymentSchema.pick({
   paymentStatus: true,
   paidAt: true

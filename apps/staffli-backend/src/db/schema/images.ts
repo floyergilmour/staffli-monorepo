@@ -1,7 +1,7 @@
 import { pgTable, text, unique } from "drizzle-orm/pg-core"
 import { createInsertSchema, createSelectSchema } from "drizzle-zod"
 import { orders } from "./orders"
-import { DATETIME_FIELDS } from "../datetime-fields"
+import { DATETIME_FIELDS, dateTransformer, nullableDateTransformer } from "../datetime-fields"
 import { z } from "zod"
 import { order_lines } from "./order_lines"
 import { relations } from "drizzle-orm"
@@ -41,7 +41,12 @@ export const images = pgTable(
 )
 
 export const insertImagesSchema = createInsertSchema(images)
-export const selectImagesSchema = createSelectSchema(images)
+export const selectImagesSchema = createSelectSchema(images).extend({
+  createdAt: dateTransformer,
+  updatedAt: dateTransformer,
+  deletedAt: nullableDateTransformer,
+})
+
 
 export type NewImage = z.infer<typeof insertImagesSchema>
 export type Image = z.infer<typeof selectImagesSchema>

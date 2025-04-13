@@ -2,7 +2,7 @@ import { pgTable, text } from "drizzle-orm/pg-core"
 
 import { createInsertSchema, createSelectSchema } from "drizzle-zod"
 import { orders } from "./orders"
-import { DATETIME_FIELDS } from "../datetime-fields"
+import { DATETIME_FIELDS, dateTransformer, nullableDateTransformer } from "../datetime-fields"
 import { z } from "zod"
 import { relations } from "drizzle-orm"
 
@@ -33,7 +33,12 @@ export const insertShippingAddressSchema = createInsertSchema(
   country: z.string().length(2),
 })
 export const selectShippingAddressSchema =
-  createSelectSchema(shipping_addresses)
+  createSelectSchema(shipping_addresses).extend({
+    createdAt: dateTransformer,
+    updatedAt: dateTransformer,
+    deletedAt: nullableDateTransformer,
+  })
+
 
 export type NewShippingAddress = z.infer<typeof insertShippingAddressSchema>
 export type ShippingAddress = z.infer<typeof selectShippingAddressSchema>
