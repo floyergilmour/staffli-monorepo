@@ -4,7 +4,7 @@ import { ShippingAddress } from "../db/schema/shipping_address"
 import { DatabaseClient } from "../db"
 import { Payment } from "../db/schema/payment"
 import { eq } from "drizzle-orm"
-import { Image } from "../db/schema/images"
+import { Image, selectImagesSchema } from "../db/schema/images"
 import { EnrichedOrder } from "../external-schemas/enriched-order"
 
 export class OrdersService {
@@ -52,7 +52,7 @@ export class OrdersService {
           orderLines: {
             ...orderLines
           },
-          images: images ? images : []
+          images: images ? images.map(i => selectImagesSchema.parse(i)) : []
         }
       })
 
@@ -110,7 +110,7 @@ async getOrder(
       orderLines: {
         ...orderLines
       },
-      images: images ? images : []
+      images: images ? images.map(i => selectImagesSchema.parse(i)) : []
     }
   })
 

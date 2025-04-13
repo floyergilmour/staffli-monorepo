@@ -19,7 +19,7 @@ import { OrderLine } from "@staffli/staffli-backend/src/db/schema/order_lines"
 import { ShippingAddress } from "@staffli/staffli-backend/src/db/schema/shipping_address"
 import { prettyCurrency } from "./../../commons/src/utils/currency"
 import dayjs from "dayjs"
-import { Image } from "@staffli/staffli-backend/src/db/schema/images"
+import { Image, selectImagesSchema } from "@staffli/staffli-backend/src/db/schema/images"
 import { Payment } from "@staffli/staffli-backend/src/db/schema/payment"
 
 var advancedFormat = require("dayjs/plugin/advancedFormat")
@@ -58,7 +58,7 @@ function getFrontCoverUrlFromOrderLineId(
 function OrderConfirmation(props: OrderConfirmationProps) {
   const { order, lines, shippingAddress } = props
   const orderLines = lines.map(line => line.orderLines)
-  const images = lines.map(line => line.images)
+  const images = lines.map(line => selectImagesSchema.parse(line.images))
 
 
   return (

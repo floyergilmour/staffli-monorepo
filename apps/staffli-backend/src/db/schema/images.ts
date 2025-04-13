@@ -7,8 +7,10 @@ import { order_lines } from "./order_lines"
 import { relations } from "drizzle-orm"
 
 //TODO: Implement images schema
-export type ImageType = "front_cover" | "back_cover" | "internal"
+export const ImageTypeSchema = z.enum(["front_cover", "back_cover", "internal"])
 
+// Infer the TypeScript type from the schema
+export type ImageType = z.infer<typeof ImageTypeSchema>
 export const images = pgTable(
   "images",
   {
@@ -45,6 +47,7 @@ export const selectImagesSchema = createSelectSchema(images).extend({
   createdAt: dateTransformer,
   updatedAt: dateTransformer,
   deletedAt: nullableDateTransformer,
+  type: ImageTypeSchema
 })
 
 
