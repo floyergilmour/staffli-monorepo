@@ -19,7 +19,7 @@ DATABASE_URL=<DB_URL>
 
 OPENAI_API_KEY=<OPENAI_API_KEY>
 STRIPE_SECRET_KEY=<STRIPE_KEY>
-
+STRIPE_SIGNING_SECRET=whsec_<THE_SECRTET_PART>
 # GCP
 GCP_KEY_FILENAME=<GCP base64 encoded key>
 
@@ -28,6 +28,8 @@ TRIGGER_SECRET_KEY=<your personal trigger.dev secrect key>
 
 # CloudPrinter Test environment (sandbox)
 CLOUDPRINTER_API_KEY=<Cloud printer API key>
+
+RESEND_API_KEY=re_<THE_SCRET_PART>
 
 ```
 

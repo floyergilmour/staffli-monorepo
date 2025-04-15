@@ -1,3 +1,15 @@
+# Setup
+## Environment variables
+Secret environment variables are stored in `.env` files. The `.env` file is ignored by git, so you need to create it yourself.
+```dotenv
+DATABASE_URL=<DB URL>
+
+VITE_STRIPE_PUBLISHABLE_KEY=pk_test_<FOO>
+
+VITE_AUTH_URL=https://<SOME_NUMBER>.propelauthtest.com
+
+```
+
 # Routing
 
 Routing is done with [Tanstack router](https://tanstack.com/router/latest/docs/framework/react/quick-start).
