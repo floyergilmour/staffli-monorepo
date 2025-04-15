@@ -16,6 +16,7 @@
     "@hookform/resolvers": "^3.9.1",
     "@mdx-js/react": "^3.1.0",
     "@mdx-js/rollup": "^3.1.0",
+    "@propelauth/react": "^2.0.29",
     "@staffli/commons": "workspace:*",
     "@staffli/staffli-backend": "workspace:*",
     "@staffli/ui": "workspace:*",

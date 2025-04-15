@@ -10,6 +10,8 @@ import {
 import { columnsCompressed } from "./columns-compressed.tsx"
 import useEnrichedOrders from "./use-enriched-orders.tsx"
 import { DetailsPanel } from "./details-panel/details-panel.tsx"
+import { WithAuthInfoProps, withAuthInfo, RedirectToLogin, useLogoutFunction } from "@propelauth/react"
+import { Button } from "@staffli/ui/components/button"
 
 export const getStatusColor = (status: string) => {
   switch (status.toLowerCase()) {
@@ -24,7 +26,16 @@ export const getStatusColor = (status: string) => {
   }
 }
 
-export default function OrdersAdminPage() {
+function OrdersAdminPage(props: WithAuthInfoProps) {
+
+  const { isLoggedIn }= props
+
+  const logout = useLogoutFunction()
+
+  if (!isLoggedIn) {
+   return <RedirectToLogin />
+  }
+
   const [selectedOrderIndex, setSelectedOrderIndex] = useState<number | null>(
     null
   )
@@ -40,7 +51,10 @@ export default function OrdersAdminPage() {
 
   return (
     <div className="mx-auto px-6 py-6">
+      <div className="flex items-center justify-between mb-4">
       <h1 className="text-2xl font-bold mb-6">Orders Administration</h1>
+        <Button onClick={()=>  logout(false)}>Logout</Button>
+      </div>
 
       <ResizablePanelGroup direction="horizontal" className="min-h-[600px]">
         <ResizablePanel defaultSize={isDetailOpen ? 60 : 100}>
@@ -65,3 +79,5 @@ export default function OrdersAdminPage() {
     </div>
   )
 }
+
+export default withAuthInfo(OrdersAdminPage)
