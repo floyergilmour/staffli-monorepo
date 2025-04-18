@@ -58,7 +58,10 @@ function getFrontCoverUrlFromOrderLineId(
 function OrderConfirmation(props: OrderConfirmationProps) {
   const { order, lines, shippingAddress } = props
   const orderLines = lines.map(line => line.orderLines)
-  const images = lines.map(line => selectImagesSchema.parse(line.images))
+  const images: Image[] = lines.flatMap(line =>
+    line.images.map(image => selectImagesSchema.parse(image))
+  )
+
 
 
   return (
