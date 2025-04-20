@@ -59,7 +59,7 @@ export const generateImageTask = task({
 
     const imageGenerationResult = await generateImage(env, prompt)
 
-    const imagePath = `orderId/${orderLine.orderId}/orderLineId/${payload.orderLineId}/images/image_${payload.index}`
+    const imagePath = `orderId/${orderLine.orderId}/orderLineId/${payload.orderLineId}/images/image_${payload.index}.png`
     const bucketPath = await bucketService.saveToBucket(
       imageGenerationResult.url,
       imagePath,

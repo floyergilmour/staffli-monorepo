@@ -1,4 +1,5 @@
 import { timestamp } from "drizzle-orm/pg-core"
+import { z } from "zod"
 
 export const DATETIME_FIELDS = {
   createdAt: timestamp({ mode: "date" }).defaultNow().notNull(),
@@ -8,3 +9,14 @@ export const DATETIME_FIELDS = {
     .notNull(),
   deletedAt: timestamp({ mode: "date" })
 }
+
+export const dateTransformer = z
+  .string()
+  .or(z.date())
+  .transform((val) => (typeof val === "string" ? new Date(val) : val))
+
+export const nullableDateTransformer = z
+  .string()
+  .or(z.date())
+  .nullable()
+  .transform((val) => (val && typeof val === "string" ? new Date(val) : val))

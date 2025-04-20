@@ -12,6 +12,7 @@ import "./preview-animation.css"
 // Import the generated route tree
 import { routeTree } from "./routeTree.gen"
 import posthog from "./lib/posthog"
+import { AuthProvider } from "@propelauth/react"
 
 // Create a new router instance
 const router = createRouter({ routeTree })
@@ -28,11 +29,13 @@ const rootElement = document.getElementById("root")!
 if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
   root.render(
+    <AuthProvider authUrl={import.meta.env.VITE_AUTH_URL!}>
     <StrictMode>
       <PostHogProvider client={posthog}>
         <Toaster richColors={true} position="bottom-center" />
         <RouterProvider router={router} />
       </PostHogProvider>
     </StrictMode>
+    </AuthProvider>
   )
 }

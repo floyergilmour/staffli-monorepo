@@ -44,6 +44,34 @@ const app = new Hono()
   .route("/status", status)
   .route("/webhooks/stripe", stripeWebhook)
   .route("/payments", payments)
+  // .get("/email", async (c) => {
+  //   const env = ENV_VARS(c.env)
+  //   const db = database(env.DATABASE_URL)
+  //   const orderService = new OrdersService(db)
+  //
+  //   const resend = new Resend(env.RESEND_API_KEY);
+  //
+  //   const enrichedOrder = await orderService.getOrder("99df4e40-71e8-490e-a830-d4a9e449feaf")
+  //
+  //   const  images = enrichedOrder
+  //     .lines
+  //     .map(x =>
+  //       x.images.map(i => selectImagesSchema.safeParse(i)
+  //       ))
+  //   const htmlEmail = await orderConfirmationHtml(enrichedOrder)
+  //   const {error} = await resend.emails.send({
+  //     from: "Staffli <hej@staffli.se>",
+  //     to: [enrichedOrder.shippingAddress.email, "dieu.donny.ho@gmail.com"],
+  //     subject: `Staffli - Orderbekräftelse för din beställning (${enrichedOrder.order.id}) ${new Date().toISOString()}`,
+  //     html: htmlEmail
+  //     // text: `${JSON.stringify(enrichedOrder.order)}`
+  //   })
+  //
+  //   if(error){
+  //     console.error(error)
+  //   }
+  //   return c.json(images)
+  // })
   .onError(onError)
 
 export default app

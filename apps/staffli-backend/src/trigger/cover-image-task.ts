@@ -67,7 +67,7 @@ export const coverImageTask = task({
       const prompt = `Create the an image in bold and playful colors with the following characters ${preferences.data.characters}. They should be in a ${preferences.data.theme} setting. Make it ${preferences.data.style} and suitable for children. Don't be shy on the colors, make it really pop!`
       const result = await generateImage(env, prompt)
 
-      const image_name = `orderId/${payload.orderId}/orderLineId/${payload.orderLineId}/covers/${side}`
+      const image_name = `orderId/${payload.orderId}/orderLineId/${payload.orderLineId}/covers/${side}.png`
       const bucketPath = await bucketService.saveToBucket(
         result.url,
         image_name,

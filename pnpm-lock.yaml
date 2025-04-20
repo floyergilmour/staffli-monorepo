@@ -52,16 +52,19 @@ importers:
         version: 1.11.13
       drizzle-orm:
         specifier: 0.38.4
-        version: 0.38.4(@cloudflare/workers-types@4.20250303.0)(@neondatabase/serverless@0.10.4)(@opentelemetry/api@1.9.0)(postgres@3.4.5)(react@18.3.1)
+        version: 0.38.4(@cloudflare/workers-types@4.20250303.0)(@neondatabase/serverless@0.10.4)(@opentelemetry/api@1.9.0)(postgres@3.4.5)(react@18.2.0)
       drizzle-zod:
         specifier: 0.6.1
         version: 0.6.1(drizzle-orm@0.38.4)(zod@3.24.2)
       hono:
         specifier: ^4.7.2
         version: 4.7.4
+      import-in-the-middle:
+        specifier: 1.11.0
+        version: 1.11.0
       next:
         specifier: 14.2.28
-        version: 14.2.28(@opentelemetry/api@1.9.0)(react-dom@18.3.1)(react@18.3.1)
+        version: 14.2.28(@opentelemetry/api@1.9.0)(react-dom@18.2.0)(react@18.2.0)
       openai:
         specifier: ^4.85.3
         version: 4.86.1(ws@8.18.1)(zod@3.24.2)
@@ -70,7 +73,7 @@ importers:
         version: 1.17.1
       resend:
         specifier: 4.1.2
-        version: 4.1.2(react-dom@18.3.1)(react@18.3.1)
+        version: 4.1.2(react-dom@18.2.0)(react@18.2.0)
       stoker:
         specifier: ^1.4.2
         version: 1.4.2(@asteasolutions/zod-to-openapi@7.3.0)(hono@4.7.4)(openapi3-ts@4.4.0)
@@ -117,6 +120,9 @@ importers:
       '@mdx-js/rollup':
         specifier: ^3.1.0
         version: 3.1.0(acorn@8.14.1)(rollup@4.34.9)
+      '@propelauth/react':
+        specifier: ^2.0.29
+        version: 2.0.29(react-dom@18.3.1)(react@18.3.1)
       '@staffli/commons':
         specifier: workspace:*
         version: link:../../packages/commons
@@ -138,6 +144,9 @@ importers:
       '@tanstack/react-router':
         specifier: ^1.90.0
         version: 1.112.15(react-dom@18.3.1)(react@18.3.1)
+      '@tanstack/react-table':
+        specifier: ^8.17.3
+        version: 8.21.2(react-dom@18.3.1)(react@18.3.1)
       '@types/facebook-pixel':
         specifier: ^0.0.31
         version: 0.0.31
@@ -147,6 +156,9 @@ importers:
       clsx:
         specifier: ^2.1.0
         version: 2.1.1
+      dayjs:
+        specifier: ^1.11.11
+        version: 1.11.13
       drizzle-orm:
         specifier: ^0.38.2
         version: 0.38.4(@types/react@18.3.18)(react@18.3.1)
@@ -265,6 +277,9 @@ importers:
       clsx:
         specifier: ^2.1.0
         version: 2.1.1
+      dayjs:
+        specifier: ^1.11.11
+        version: 1.11.13
       lucide-react:
         specifier: ^0.314.0
         version: 0.314.0(react@18.3.1)
@@ -331,7 +346,7 @@ importers:
         version: 1.1.0
       next:
         specifier: ^14.0.3
-        version: 14.2.28(react-dom@18.2.0)(react@18.2.0)
+        version: 14.2.28(@opentelemetry/api@1.9.0)(react-dom@18.2.0)(react@18.2.0)
       prettier:
         specifier: ^3.1.0
         version: 3.5.3
@@ -2988,7 +3003,7 @@ packages:
       '@opentelemetry/api': 1.9.0
       '@opentelemetry/api-logs': 0.52.1
       '@types/shimmer': 1.2.0
-      import-in-the-middle: 1.13.1
+      import-in-the-middle: 1.11.0
       require-in-the-middle: 7.5.2
       semver: 7.7.1
       shimmer: 1.2.1
@@ -3175,6 +3190,23 @@ packages:
     resolution: {integrity: sha512-cq8o4cWH0ibXh9VGi5P20Tu9XF/0fFXl9EUinr9QfTM7a7p0oTA4iJRCQWppXR1Pg8dSM0UCItCkPwsk9qWWYA==}
     engines: {node: ^12.20.0 || ^14.18.0 || >=16.0.0}
     dev: true
+
+  /@propelauth/javascript@2.0.21:
+    resolution: {integrity: sha512-2QIlEyQIPJs1aBB0YJV6U0oKaSxxgdPPcF7rsfUZJOIOnfJBVq0LfYB/czSstnRKy3FK3TgDjA3xrYDWwMrceg==}
+    dev: false
+
+  /@propelauth/react@2.0.29(react-dom@18.3.1)(react@18.3.1):
+    resolution: {integrity: sha512-WO6zDcnMa1/DD/+ESOwLdmVPf6A3Pw1ekdmvOEMhqkeNCcZkf9dgFT6gF5wOKFnSsMPE23BuN4woKHxEXYQVhg==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    dependencies:
+      '@propelauth/javascript': 2.0.21
+      hoist-non-react-statics: 3.3.2
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+      utility-types: 3.11.0
+    dev: false
 
   /@protobufjs/aspromise@1.1.2:
     resolution: {integrity: sha512-j+gKExEuLmKwvz3OgROXtrJ2UG2x8Ch2YZUxahh+s1F2HZ+wAceUNLkvy6zKCPVRkU++ZWQrdxsUeQXmcg4uoQ==}
@@ -5483,7 +5515,7 @@ packages:
       react-dom: 18.2.0(react@18.2.0)
     dev: false
 
-  /@react-email/render@1.0.1(react-dom@18.3.1)(react@18.3.1):
+  /@react-email/render@1.0.1(react-dom@18.2.0)(react@18.2.0):
     resolution: {integrity: sha512-W3gTrcmLOVYnG80QuUp22ReIT/xfLsVJ+n7ghSlG2BITB8evNABn1AO2rGQoXuK84zKtDAlxCdm3hRyIpZdGSA==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
@@ -5492,8 +5524,8 @@ packages:
     dependencies:
       html-to-text: 9.0.5
       js-beautify: 1.15.4
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
+      react: 18.2.0
+      react-dom: 18.2.0(react@18.2.0)
       react-promise-suspense: 0.3.4
     dev: false
 
@@ -6413,7 +6445,7 @@ packages:
   /@types/webpack@5.28.5(@swc/core@1.3.101)(esbuild@0.19.11):
     resolution: {integrity: sha512-wR87cgvxj3p6D0Crt1r5avwqffqPXUkNlnQ1mjU93G7gCuFjufZR4I6j8cz5g1F1tTYpfOOFvly+cmIQwL9wvw==}
     dependencies:
-      '@types/node': 22.13.9
+      '@types/node': 20.17.23
       tapable: 2.2.1
       webpack: 5.99.3(@swc/core@1.3.101)(esbuild@0.19.11)
     transitivePeerDependencies:
@@ -7923,7 +7955,7 @@ packages:
       - supports-color
     dev: true
 
-  /drizzle-orm@0.38.4(@cloudflare/workers-types@4.20250303.0)(@neondatabase/serverless@0.10.4)(@opentelemetry/api@1.9.0)(postgres@3.4.5)(react@18.3.1):
+  /drizzle-orm@0.38.4(@cloudflare/workers-types@4.20250303.0)(@neondatabase/serverless@0.10.4)(@opentelemetry/api@1.9.0)(postgres@3.4.5)(react@18.2.0):
     resolution: {integrity: sha512-s7/5BpLKO+WJRHspvpqTydxFob8i1vo2rEx4pY6TGY7QSMuUfWUuzaY0DIpXCkgHOo37BaFC+SJQb99dDUXT3Q==}
     peerDependencies:
       '@aws-sdk/client-rds-data': '>=3'
@@ -8019,7 +8051,7 @@ packages:
       '@neondatabase/serverless': 0.10.4
       '@opentelemetry/api': 1.9.0
       postgres: 3.4.5
-      react: 18.3.1
+      react: 18.2.0
     dev: false
 
   /drizzle-orm@0.38.4(@types/react@18.3.18)(react@18.3.1):
@@ -8124,7 +8156,7 @@ packages:
       drizzle-orm: '>=0.36.0'
       zod: '>=3.0.0'
     dependencies:
-      drizzle-orm: 0.38.4(@cloudflare/workers-types@4.20250303.0)(@neondatabase/serverless@0.10.4)(@opentelemetry/api@1.9.0)(postgres@3.4.5)(react@18.3.1)
+      drizzle-orm: 0.38.4(@cloudflare/workers-types@4.20250303.0)(@neondatabase/serverless@0.10.4)(@opentelemetry/api@1.9.0)(postgres@3.4.5)(react@18.2.0)
       zod: 3.24.2
     dev: false
 
@@ -9694,6 +9726,12 @@ packages:
       '@types/hast': 3.0.4
     dev: false
 
+  /hoist-non-react-statics@3.3.2:
+    resolution: {integrity: sha512-/gGivxi8JPKWNm/W0jSmzcMPpfpPLc3dY/6GxhX2hQ9iGj3aDfklV4ET7NjKpSinLpJ5vafa9iiGIEZg10SfBw==}
+    dependencies:
+      react-is: 16.13.1
+    dev: false
+
   /hono@4.7.4:
     resolution: {integrity: sha512-Pst8FuGqz3L7tFF+u9Pu70eI0xa5S3LPUmrNd5Jm8nTHze9FxLTK9Kaj5g/k4UcwuJSXTP65SyHOPLrffpcAJg==}
     engines: {node: '>=16.9.0'}
@@ -9787,8 +9825,8 @@ packages:
       parent-module: 1.0.1
       resolve-from: 4.0.0
 
-  /import-in-the-middle@1.13.1:
-    resolution: {integrity: sha512-k2V9wNm9B+ysuelDTHjI9d5KPc4l8zAZTGqj+pcynvWkypZd857ryzN8jNC7Pg2YZXNMJcHRPpaDyCBbNyVRpA==}
+  /import-in-the-middle@1.11.0:
+    resolution: {integrity: sha512-5DimNQGoe0pLUHbR9qK84iWaWjjbsxiqXnw6Qz64+azRgleqv9k2kTt5fw7QsOpmaGYtuxxursnPPsnTKEx10Q==}
     dependencies:
       acorn: 8.14.1
       acorn-import-attributes: 1.9.5(acorn@8.14.1)
@@ -9985,7 +10023,7 @@ packages:
     resolution: {integrity: sha512-7vuh85V5cdDofPyxn58nrPjBktZo0u9x1g8WtjQol+jZDaE+fhN+cIvTj11GndBnMnyfrUOG1sZQxCdjKh+DKg==}
     engines: {node: '>= 10.13.0'}
     dependencies:
-      '@types/node': 22.13.9
+      '@types/node': 20.17.23
       merge-stream: 2.0.0
       supports-color: 8.1.1
     dev: false
@@ -11021,7 +11059,7 @@ packages:
       - babel-plugin-macros
     dev: false
 
-  /next@14.2.28(@opentelemetry/api@1.9.0)(react-dom@18.3.1)(react@18.3.1):
+  /next@14.2.28(@opentelemetry/api@1.9.0)(react-dom@18.2.0)(react@18.2.0):
     resolution: {integrity: sha512-QLEIP/kYXynIxtcKB6vNjtWLVs3Y4Sb+EClTC/CSVzdLD1gIuItccpu/n1lhmduffI32iPGEK2cLLxxt28qgYA==}
     engines: {node: '>=18.17.0'}
     hasBin: true
@@ -11041,48 +11079,6 @@ packages:
     dependencies:
       '@next/env': 14.2.28
       '@opentelemetry/api': 1.9.0
-      '@swc/helpers': 0.5.5
-      busboy: 1.6.0
-      caniuse-lite: 1.0.30001702
-      graceful-fs: 4.2.11
-      postcss: 8.4.31
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-      styled-jsx: 5.1.1(react@18.3.1)
-    optionalDependencies:
-      '@next/swc-darwin-arm64': 14.2.28
-      '@next/swc-darwin-x64': 14.2.28
-      '@next/swc-linux-arm64-gnu': 14.2.28
-      '@next/swc-linux-arm64-musl': 14.2.28
-      '@next/swc-linux-x64-gnu': 14.2.28
-      '@next/swc-linux-x64-musl': 14.2.28
-      '@next/swc-win32-arm64-msvc': 14.2.28
-      '@next/swc-win32-ia32-msvc': 14.2.28
-      '@next/swc-win32-x64-msvc': 14.2.28
-    transitivePeerDependencies:
-      - '@babel/core'
-      - babel-plugin-macros
-    dev: false
-
-  /next@14.2.28(react-dom@18.2.0)(react@18.2.0):
-    resolution: {integrity: sha512-QLEIP/kYXynIxtcKB6vNjtWLVs3Y4Sb+EClTC/CSVzdLD1gIuItccpu/n1lhmduffI32iPGEK2cLLxxt28qgYA==}
-    engines: {node: '>=18.17.0'}
-    hasBin: true
-    peerDependencies:
-      '@opentelemetry/api': ^1.1.0
-      '@playwright/test': ^1.41.2
-      react: ^18.2.0
-      react-dom: ^18.2.0
-      sass: ^1.3.0
-    peerDependenciesMeta:
-      '@opentelemetry/api':
-        optional: true
-      '@playwright/test':
-        optional: true
-      sass:
-        optional: true
-    dependencies:
-      '@next/env': 14.2.28
       '@swc/helpers': 0.5.5
       busboy: 1.6.0
       caniuse-lite: 1.0.30001702
@@ -12210,11 +12206,11 @@ packages:
       - supports-color
     dev: false
 
-  /resend@4.1.2(react-dom@18.3.1)(react@18.3.1):
+  /resend@4.1.2(react-dom@18.2.0)(react@18.2.0):
     resolution: {integrity: sha512-km0btrAj/BqIaRlS+SoLNMaCAUUWEgcEvZpycfVvoXEwAHCxU+vp/ikxPgKRkyKyiR2iDcdUq5uIBTDK9oSSSQ==}
     engines: {node: '>=18'}
     dependencies:
-      '@react-email/render': 1.0.1(react-dom@18.3.1)(react@18.3.1)
+      '@react-email/render': 1.0.1(react-dom@18.2.0)(react@18.2.0)
     transitivePeerDependencies:
       - react
       - react-dom
@@ -13411,6 +13407,11 @@ packages:
 
   /util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
+
+  /utility-types@3.11.0:
+    resolution: {integrity: sha512-6Z7Ma2aVEWisaL6TvBCy7P8rm2LQoPv6dJ7ecIaIixHcwfbJ0x7mWdbcwlIM5IGQxPZSFYeqRCqlOOeKoJYMkw==}
+    engines: {node: '>= 4'}
+    dev: false
 
   /uuid@8.3.2:
     resolution: {integrity: sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg==}

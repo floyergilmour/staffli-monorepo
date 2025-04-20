@@ -29,9 +29,11 @@ export const createPrintOrderTask = task({
     const db = database(env.DATABASE_URL)
     const orderService = new OrdersService(db)
 
-    const { order, orderLines, shippingAddress, payment } = await orderService.getOrder(
+    const { order, lines, shippingAddress, payment } = await orderService.getOrder(
       orderId
     )
+
+    const orderLines = lines.map(line => line.orderLines)
 
     if (payment.paymentStatus != "succeeded") {
       throw new TriggerError(

@@ -2,6 +2,9 @@ import { defineConfig } from "@trigger.dev/sdk/v3"
 
 export default defineConfig({
   project: "proj_cttgobnjlkdoyiyouxvb",
+  build: {
+    external: ["@react-email/render", "@react-email/components", "react-dom", "react"],
+  },
   runtime: "node",
   logLevel: "log",
   // The max compute seconds a task is allowed to run. If the task run exceeds this duration, it will be stopped.

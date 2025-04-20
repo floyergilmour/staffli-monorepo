@@ -25,7 +25,7 @@ export default function Confirmation() {
     const purchaseData = {
       content_ids: items.map((item) => item.product_id),
       content_type: "product",
-      value: items.reduce((acc, item) => acc + item.price * item.quantity, 0),
+      value: items.reduce((acc, item) => acc + item.price * item.quantity, 0) / 100,
       currency: items[0].currency,
       contents: items.map((item) => {
         return { id: item.product_id, quantity: item.quantity }

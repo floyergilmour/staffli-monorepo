@@ -1,14 +1,16 @@
 import { pgTable, text, unique } from "drizzle-orm/pg-core"
 import { createInsertSchema, createSelectSchema } from "drizzle-zod"
 import { orders } from "./orders"
-import { DATETIME_FIELDS } from "../datetime-fields"
+import { DATETIME_FIELDS, dateTransformer, nullableDateTransformer } from "../datetime-fields"
 import { z } from "zod"
 import { order_lines } from "./order_lines"
 import { relations } from "drizzle-orm"
 
 //TODO: Implement images schema
-export type ImageType = "front_cover" | "back_cover" | "internal"
+export const ImageTypeSchema = z.enum(["front_cover", "back_cover", "internal"])
 
+// Infer the TypeScript type from the schema
+export type ImageType = z.infer<typeof ImageTypeSchema>
 export const images = pgTable(
   "images",
   {
@@ -41,13 +43,19 @@ export const images = pgTable(
 )
 
 export const insertImagesSchema = createInsertSchema(images)
-export const selectImagesSchema = createSelectSchema(images)
+export const selectImagesSchema = createSelectSchema(images).extend({
+  createdAt: dateTransformer,
+  updatedAt: dateTransformer,
+  deletedAt: nullableDateTransformer,
+  type: ImageTypeSchema
+})
+
 
 export type NewImage = z.infer<typeof insertImagesSchema>
 export type Image = z.infer<typeof selectImagesSchema>
 
 export const imageRelations = relations(images, ({ one }) => ({
-  author: one(order_lines, {
+  order_lines: one(order_lines, {
     fields: [images.orderLineId],
     references: [order_lines.id]
   }),

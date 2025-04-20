@@ -4,7 +4,8 @@ import { ShippingAddress } from "../db/schema/shipping_address"
 import { DatabaseClient } from "../db"
 import { Payment } from "../db/schema/payment"
 import { eq } from "drizzle-orm"
-import { Image } from "../db/schema/images"
+import { Image, selectImagesSchema } from "../db/schema/images"
+import { EnrichedOrder } from "../external-schemas/enriched-order"
 
 export class OrdersService {
   private db: DatabaseClient
@@ -20,7 +21,52 @@ export class OrdersService {
     })
 
   }
-/**
+  async getOrders(
+    limit: number = 20,
+    page: number = 1,
+  ): Promise<EnrichedOrder[]> {
+    const offset = (page - 1) * limit
+
+    const result = await this.db.query.orders.findMany({
+      with: {
+        shippingAddress: true,
+        orderLines: {
+          with: {
+            images: true
+          }
+        },
+        payment: true,
+      },
+      limit: limit,
+      offset: offset,
+      orderBy: (order, { desc }) => desc(order.updatedAt),
+    })
+
+    return result.map(res => {
+      const {orderLines, shippingAddress, payment, ...rest} = res
+      const order = { ...rest }
+
+      const lines = orderLines.map( lines => {
+        const {images, ...orderLines} = lines
+        return {
+          orderLines: {
+            ...orderLines
+          },
+          images: images ? images.map(i => selectImagesSchema.parse(i)) : []
+        }
+      })
+
+      return {
+        order: order,
+        lines: lines,
+        shippingAddress: shippingAddress,
+        payment: payment
+      }
+    })
+  }
+
+
+  /**
  * Retrieves an order along with its order lines and shipping addresses from the database.
  *
  * @param db - The database client instance.
@@ -33,17 +79,22 @@ async getOrder(
   orderId: Order["id"]
 ): Promise<{
   order: Order
-  orderLines: OrderLine[],
-  images: Image[],
+  lines: {
+    orderLines: OrderLine,
+    images: Image[],
+  }[]
   shippingAddress: ShippingAddress
   payment: Payment
 }> {
   const result = await this.db.query.orders.findFirst({
     with: {
       shippingAddress: true,
-      orderLines: true,
+      orderLines: {
+        with: {
+          images: true
+        }
+      },
       payment: true,
-      images: true
     },
     where: (order, { eq }) => eq(order.id, orderId)
   })
@@ -53,9 +104,17 @@ async getOrder(
   }
 
   const shippingAddress = result?.shippingAddress
-  const orderLines = result?.orderLines
+  const lines = result?.orderLines.map( lines => {
+    const {images, ...orderLines} = lines
+    return {
+      orderLines: {
+        ...orderLines
+      },
+      images: images ? images.map(i => selectImagesSchema.parse(i)) : []
+    }
+  })
+
   const payment = result?.payment
-  const images = result?.images
 
   if (!shippingAddress) {
     throw new Error(`Shipping address for order ${orderId} not found`)
@@ -65,7 +124,7 @@ async getOrder(
     throw new Error(`Payment for order ${orderId} not found`)
   }
 
-  if (!orderLines || orderLines.length === 0) {
+  if (!lines || lines.length === 0) {
     throw new Error(`Order lines for order ${orderId} not found`)
   }
 
@@ -75,14 +134,13 @@ async getOrder(
     )
   }
 
-  if (!orderLines.every((orderLine) => orderLine.orderId === orderId)) {
+  if (!lines.every((orderLine) => orderLine.orderLines.orderId === orderId)) {
     throw new Error(`Some order lines do not belong to orderId ${orderId}`)
   }
 
   return {
     order: result,
-    orderLines: orderLines,
-    images: images ? images : [],
+    lines: lines,
     shippingAddress: shippingAddress,
     payment: payment
   }

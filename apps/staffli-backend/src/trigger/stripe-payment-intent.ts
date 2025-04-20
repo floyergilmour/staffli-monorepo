@@ -10,6 +10,7 @@ import { DataIntegrityError } from "../errors/DataIntegrityError"
 import { generatePdfTask } from "./generate-pdfs-task"
 import { generateImageTask } from "./generate-image-task"
 import { OrdersService } from "../services/ordersService"
+import { orderConfirmationEmailTask } from "./order-confirmation-email-task"
 
 const TWENTY_SECONDS = 20 * 1000
 const SIX_MINUTES = 6 * 60 * 1000
@@ -84,6 +85,8 @@ export const stripePaymentIntent = task({
       }
       return transactions[0].orderId
     })
+
+    await orderConfirmationEmailTask.trigger({ orderId: orderId, env: env})
 
     const orderLine = await orderService.getOrderLinesByOrderId(orderId)
 
