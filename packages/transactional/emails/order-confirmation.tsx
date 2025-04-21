@@ -225,7 +225,7 @@ function OrderConfirmation(props: OrderConfirmationProps) {
   )
 }
 
-OrderConfirmation.PreviewProps = {
+const previewProps: OrderConfirmationProps = {
   order: {
     id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
     orderStatus: "pending",
@@ -308,4 +308,6 @@ OrderConfirmation.PreviewProps = {
   }
 }
 
+
+OrderConfirmation.PreviewProps = previewProps
 export default OrderConfirmation
