@@ -20,7 +20,6 @@ import { ShippingAddress } from "@staffli/staffli-backend/src/db/schema/shipping
 import { prettyCurrency } from "./../../commons/src/utils/currency"
 import dayjs from "dayjs"
 import { Image, selectImagesSchema } from "@staffli/staffli-backend/src/db/schema/images"
-import { Payment } from "@staffli/staffli-backend/src/db/schema/payment"
 
 var advancedFormat = require("dayjs/plugin/advancedFormat")
 require("dayjs/locale/sv")
@@ -35,7 +34,6 @@ export type OrderConfirmationProps = {
     images: Image[],
   }[]
   shippingAddress: ShippingAddress
-  payment: Payment
 }
 function getFrontCoverUrlFromOrderLineId(
   orderId: Order["id"],
