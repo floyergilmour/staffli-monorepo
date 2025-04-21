@@ -34,14 +34,14 @@ const steps: Step[] = [
 
 export function Steps() {
   return (
-    <div className="flex flex-col items-center justify-center space-y-8">
+    <div className="grid md:grid-cols-2 gap-12">
       {steps.map((step, index) => {
         const Icon = step.icon // We'll render the icon component
         return (
-          <div key={index} className="flex flex-col items-center text-center max-w-sm">
+          <div key={index} className="flex flex-col items-center text-center">
             <Icon className="mb-2 h-12 w-12 text-primary " />
-            <h2 className="font-bold text-2xl mb-1">{step.title}</h2>
-            <p className="text-lg text-foreground/80">{step.description}</p>
+            <h2 className="font-bold text-2xl space-y-1">{step.title}</h2>
+            <p className="text-lg text-foreground/80 max-w-md mx-auto">{step.description}</p>
           </div>
         )
       })}

@@ -31,7 +31,7 @@ export default function Home() {
           </span>
         </BackgroundPattern>
 
-        <div className="min-w-6xl flex flex-col items-center justify-center space-y-8 mx-2 md:mx-0">
+        <div className="min-w-6xl flex flex-col items-center justify-center space-y-8 mx-2 md:mx-0 my-20">
               <CardTitle className="text-3xl font-bold text-center text-foreground">
               Vägen till dina drömmars målarbok
               </CardTitle>
