@@ -20,7 +20,6 @@ import { ShippingAddress } from "@staffli/staffli-backend/src/db/schema/shipping
 import { prettyCurrency } from "./../../commons/src/utils/currency"
 import dayjs from "dayjs"
 import { Image, selectImagesSchema } from "@staffli/staffli-backend/src/db/schema/images"
-import { Payment } from "@staffli/staffli-backend/src/db/schema/payment"
 
 var advancedFormat = require("dayjs/plugin/advancedFormat")
 require("dayjs/locale/sv")
@@ -35,7 +34,6 @@ export type OrderConfirmationProps = {
     images: Image[],
   }[]
   shippingAddress: ShippingAddress
-  payment: Payment
 }
 function getFrontCoverUrlFromOrderLineId(
   orderId: Order["id"],
@@ -225,7 +223,7 @@ function OrderConfirmation(props: OrderConfirmationProps) {
   )
 }
 
-OrderConfirmation.PreviewProps = {
+const previewProps: OrderConfirmationProps = {
   order: {
     id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
     orderStatus: "pending",
@@ -233,65 +231,113 @@ OrderConfirmation.PreviewProps = {
     currency: "SEK",
     cloudprinterOrderId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
     createdAt: new Date(),
-    updatedAt: new Date()
+    updatedAt: new Date(),
+    deletedAt: null
   },
-  orderLines: [
+  lines: [
     {
-      id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba-order_line",
-      orderId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
-      productId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
-      productName: "Coloring Book",
-      quantity: 1,
-      amountMinor: 29900,
-      currency: "SEK",
-      customerPrompt: "",
-      numberOfImages: 24,
-      recipientName: "Donny",
-      coverPdfUrl:
-        "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
-      blockPdfUrl:
-        "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/images/image_23"
+      orderLines:  {
+          id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba-order_line",
+          orderId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
+          productId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
+          productName: "Coloring Book",
+          quantity: 1,
+          amountMinor: 29900,
+          currency: "SEK",
+          customerPrompt: "",
+          numberOfImages: 24,
+          recipientName: "Donny",
+          coverPdfUrl:
+            "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
+          blockPdfUrl:
+            "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/images/image_23",
+          createdAt: new Date(),
+          updatedAt: new Date(),
+          deletedAt: null
+        },
+      images: [
+        {
+          id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
+          orderId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
+          orderLineId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba-order_line",
+          originalUrl:
+            "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
+          storageUrl:
+            "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
+          prompt: "Hello",
+          type: "front_cover",
+          createdAt: new Date(),
+          updatedAt: new Date(),
+          deletedAt: null
+        },
+        {
+          id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
+          orderId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
+          orderLineId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba-order_line-2",
+          originalUrl:
+            "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
+          storageUrl:
+            "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
+          prompt: "Hello",
+          type: "front_cover",
+          createdAt: new Date(),
+          updatedAt: new Date(),
+          deletedAt: null
+        }
+      ]
     },
     {
-      id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba-order_line-2",
-      orderId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
-      productId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
-      productName: "Coloring Book",
-      quantity: 1,
-      amountMinor: 29900,
-      currency: "SEK",
-      customerPrompt: "",
-      numberOfImages: 24,
-      recipientName: "Donny",
-      coverPdfUrl:
-        "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
-      blockPdfUrl:
-        "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/images/image_23"
+      orderLines: {
+        id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba-order_line-2",
+        orderId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
+        productId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
+        productName: "Coloring Book",
+        quantity: 1,
+        amountMinor: 29900,
+        currency: "SEK",
+        customerPrompt: "",
+        numberOfImages: 24,
+        recipientName: "Donny",
+        coverPdfUrl:
+          "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
+        blockPdfUrl:
+          "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/images/image_23",
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        deletedAt: null
+      },
+      images: [
+        {
+          id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
+          orderId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
+          orderLineId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba-order_line",
+          originalUrl:
+            "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
+          storageUrl:
+            "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
+          prompt: "Hello",
+          type: "front_cover",
+          createdAt: new Date(),
+          updatedAt: new Date(),
+          deletedAt: null
+        },
+        {
+          id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
+          orderId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
+          orderLineId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba-order_line-2",
+          originalUrl:
+            "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
+          storageUrl:
+            "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
+          prompt: "Hello",
+          type: "front_cover",
+          createdAt: new Date(),
+          updatedAt: new Date(),
+          deletedAt: null
+        }
+      ]
     }
-  ],
-  images: [
-    {
-      id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
-      orderId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
-      orderLineId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba-order_line",
-      originalUrl:
-        "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
-      storageUrl:
-        "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
-      prompt: "Hello",
-      type: "front_cover"
-    },
-    {
-      id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
-      orderId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
-      orderLineId: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba-order_line-2",
-      originalUrl:
-        "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
-      storageUrl:
-        "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
-      prompt: "Hello",
-      type: "front_cover"
-    }
+
   ],
   shippingAddress: {
     id: "123",
@@ -304,8 +350,13 @@ OrderConfirmation.PreviewProps = {
     city: "Stockholm",
     state: "Stockholm",
     zip: "133 70",
-    country: "SE"
+    country: "SE",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
   }
 }
 
+
+OrderConfirmation.PreviewProps = previewProps
 export default OrderConfirmation
