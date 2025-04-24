@@ -19,6 +19,7 @@ import { CartItem, CartItemSchema } from "@staffli/commons/schemas/cart-item"
 import { useState } from "react"
 import { cn } from "@staffli/ui/lib/utils"
 import { trackEvent } from "src/lib/analytics"
+import { Badge } from "@staffli/ui/components/badge"
 
 const DEFAULT_CART_ITEM: CartItem = {
   price: 29900,
@@ -38,17 +39,17 @@ const DEFAULT_CART_ITEM: CartItem = {
 const fieldDescriptions = {
   recipientName: {
     text: "Namnet på mottagaren till målarboken",
-    examples: "Exempel: Valter, Stella, Henry & Elmer",
+    examples: ["Valter", "Stella", "Henry & Elmer"],
     additional: "Separera med &-tecken om flera"
   },
   theme: {
     text: "Omgivningen som karaktärerna ska befinna sig i",
-    examples: "Exempel: Öken, rymden, sagoland",
+    examples: ["Öken", "rymden", "sagoland"],
     additional: "Separera med kommatecken om fler än en"
   },
   characters: {
     text: "Karaktärer som ska vara med i boken",
-    examples: "Exempel: dinosaurier, prinsessor, grodor, enhörningar",
+    examples: ["dinosaurier", "prinsessor", "grodor och enhörningar"],
     additional: "Separera med kommatecken om fler än en"
   }
 }
@@ -58,7 +59,7 @@ type InputWithDescriptionProps = {
   label: string
   description: {
     text: string
-    examples: string
+    examples: string[]
     additional?: string
   }
   disabled?: boolean
@@ -91,7 +92,15 @@ const InputWithDescription = ({
               />
             </FormControl>
             <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>{description.text}</FormDescription>
-            <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>{description.examples}</FormDescription>
+            <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>
+              <div className="flex gap-x-2">
+                <text>Exempel</text>
+                {
+                  description.examples
+                    .map((item) => <Badge variant="outline">{ item}</Badge>)
+                }
+              </div>
+            </FormDescription>
           </div>
     </div>
   )
