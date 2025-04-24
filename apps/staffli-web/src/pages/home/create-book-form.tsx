@@ -265,6 +265,7 @@ export default function CreateBookForm(props: Props) {
             </FormItem>
           )}
         />
+        <div className="space-y-6">
         <div className="flex items-center gap-4 mt-6">
           <FormField
             control={form.control}
@@ -316,6 +317,7 @@ export default function CreateBookForm(props: Props) {
             {buttonText}
           </>
         </Button>
+        </div>
       </form>
     </Form>
     </div>
