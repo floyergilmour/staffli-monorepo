@@ -1,4 +1,4 @@
-import { Home, Menu, LucideIcon } from "lucide-react"
+import { Menu, LucideIcon } from "lucide-react"
 import { Link } from "@tanstack/react-router"
 import { Button } from "@staffli/ui/components/button"
 import { Sheet, SheetContent, SheetTrigger } from "@staffli/ui/components/sheet"
@@ -12,9 +12,6 @@ type MenuItem = {
 }
 
 const menuItems: MenuItem[] = [
-  { name: "Målarböcker", to: "/", icon: Home, active: true },
-  { name: "Barnböcker", to: "/", icon: Home, active: false },
-  { name: "Om oss", to: "/about", icon: Home, active: true }
 ] as const
 
 export function TopBar() {
