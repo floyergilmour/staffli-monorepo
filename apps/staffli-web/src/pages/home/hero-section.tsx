@@ -1,5 +1,3 @@
-import { Button } from "@staffli/ui/components/button"
-import { ChevronRight } from "lucide-react"
 import halfColoredImage from "../../assets/half_colored_image.png"
 import halfColoredRabit from "../../assets/half_colored_rabit.png"
 import halfColoredBusyCafe from "../../assets/half_colored_busy_cafe.png"
@@ -60,7 +58,11 @@ function TextSection() {
   )
 }
 
-export function HeroSection() {
+type Props = {
+  children: React.ReactNode
+}
+
+export function HeroSection(props: Props) {
   const isMobile = useIsMobile()
 
   let content = null
@@ -69,10 +71,7 @@ export function HeroSection() {
       <div className="container flex flex-col gap-y-8">
         <TextSection />
         <ImageSection />
-        <Button size="lg" className="text-lg">
-          Skapa din egen målarbok nu!
-          <ChevronRight className="ml-2 h-4 w-4" />
-        </Button>
+        {props.children}
       </div>
     )
   } else {
@@ -80,10 +79,7 @@ export function HeroSection() {
       <>
         <div className="flex flex-col gap-4">
           <TextSection />
-          <Button size="lg" className="text-lg w-fit">
-            Skapa din egen målarbok nu!
-            <ChevronRight className="ml-2 h-4 w-4" />
-          </Button>
+          {props.children}
         </div>
         <ImageSection />
       </>
