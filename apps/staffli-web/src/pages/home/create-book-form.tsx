@@ -314,7 +314,7 @@ export default function CreateBookForm(props: Props) {
           <Button
             type="button"
             onClick={handleAddToCart}
-            disabled={isPending}
+            disabled={disableFormActions}
             className="ml-auto"
           >
             <ShoppingBag className="mr-2 h-4 w-4" />
