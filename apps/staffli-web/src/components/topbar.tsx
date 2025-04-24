@@ -1,10 +1,17 @@
-import { Home, Menu } from "lucide-react"
+import { Home, Menu, LucideIcon } from "lucide-react"
 import { Link } from "@tanstack/react-router"
 import { Button } from "@staffli/ui/components/button"
 import { Sheet, SheetContent, SheetTrigger } from "@staffli/ui/components/sheet"
 import { Cart } from "./cart.tsx"
 
-const menuItems = [
+type MenuItem = {
+  name: string
+  to: string
+  icon: LucideIcon
+  active: boolean
+}
+
+const menuItems: MenuItem[] = [
   { name: "Målarböcker", to: "/", icon: Home, active: true },
   { name: "Barnböcker", to: "/", icon: Home, active: false },
   { name: "Om oss", to: "/about", icon: Home, active: true }
