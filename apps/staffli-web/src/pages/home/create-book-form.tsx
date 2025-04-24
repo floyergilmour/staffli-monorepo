@@ -16,11 +16,6 @@ import useCartStore from "../../stores/cart-store"
 import { toast } from "sonner"
 import useGenerateImage from "./use-generate-image"
 import { CartItem, CartItemSchema } from "@staffli/commons/schemas/cart-item"
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger
-} from "@staffli/ui/components/hover-card"
 import { useState } from "react"
 import { cn } from "@staffli/ui/lib/utils"
 import { trackEvent } from "src/lib/analytics"
@@ -77,14 +72,11 @@ const InputWithDescription = ({
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <div className="relative">
+    <div>
       <FormLabel>{label}</FormLabel>
-      <HoverCard open={isOpen} onOpenChange={setIsOpen}>
-        <HoverCardTrigger asChild>
           <div
-            onMouseEnter={() => setIsOpen(true)}
-            onMouseLeave={() => setIsOpen(false)}
-            className="w-full"
+            onBlur={() => setIsOpen(false)}
+            className="w-full flex flex-col gap-y-1"
           >
             <FormControl>
               <Input
@@ -95,30 +87,10 @@ const InputWithDescription = ({
                 onFocus={() => setIsOpen(true)}
                 onBlur={(e) => {
                   field.onBlur(e)
-                  setIsOpen(false)
                 }}
               />
             </FormControl>
           </div>
-        </HoverCardTrigger>
-        <HoverCardContent
-          side="bottom"
-          align="start"
-          className="w-full p-3 border"
-        >
-          <div className="flex flex-col gap-y-2">
-            <p className="text-sm">{description.text}</p>
-            <span className="text-primary text-sm italic">
-              {description.examples}
-            </span>
-            {description.additional && (
-              <span className="text-primary text-sm italic">
-                {description.additional}
-              </span>
-            )}
-          </div>
-        </HoverCardContent>
-      </HoverCard>
     </div>
   )
 }
