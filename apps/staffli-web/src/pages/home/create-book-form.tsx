@@ -146,7 +146,22 @@ export default function CreateBookForm(props: Props) {
       : DEFAULT_CART_ITEM
   })
 
+  const { isValid } = form.formState
+
+
   const { mutateAsync, isPending } = useGenerateImage()
+
+  let buttonText = ""
+
+  if (isValid){
+    if(isPending){
+      buttonText = "Blandar färger"
+    } else {
+      buttonText = "Förhandsgranska bilder"
+    }
+  } else {
+    buttonText = "Fyll i formuläret för att förhandsgranska"
+  }
 
   async function handleSubmit() {
     setIsloading(true)
@@ -307,13 +322,13 @@ export default function CreateBookForm(props: Props) {
         <Button
           type="submit"
           className={`w-full transition duration-500 ease-in-out`}
-          disabled={isPending}
+          disabled={isPending || !isValid}
         >
           <>
             <Wand2
               className={cn("mr-2 h-4 w-4", isPending && "animate-spin")}
             />
-            {isPending ? "Blandar färger" : "Förhandsgranska"}
+            {buttonText}
           </>
         </Button>
       </form>
