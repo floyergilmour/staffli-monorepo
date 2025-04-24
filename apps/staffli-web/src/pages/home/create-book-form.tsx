@@ -151,6 +151,8 @@ export default function CreateBookForm(props: Props) {
 
   const { mutateAsync, isPending } = useGenerateImage()
 
+  const disableFormActions = isPending || !isValid
+
   let buttonText = ""
 
   if (isValid){
@@ -322,7 +324,7 @@ export default function CreateBookForm(props: Props) {
         <Button
           type="submit"
           className={`w-full transition duration-500 ease-in-out`}
-          disabled={isPending || !isValid}
+          disabled={disableFormActions}
         >
           <>
             <Wand2
