@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   Form,
-  FormControl,
+  FormControl, FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -90,6 +90,8 @@ const InputWithDescription = ({
                 }}
               />
             </FormControl>
+            <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>{description.text}</FormDescription>
+            <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>{description.examples}</FormDescription>
           </div>
     </div>
   )
@@ -206,7 +208,7 @@ export default function CreateBookForm(props: Props) {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(handleSubmit)}
-        className={cn(isPending ? "opacity-10": "opacity-100", "space-y-8 max-w-3xl mx-auto duration-500")}
+        className={cn(isPending ? "opacity-10": "opacity-100", "space-y-1 max-w-3xl mx-auto duration-500")}
       >
         <FormMessage></FormMessage>
         <FormField
