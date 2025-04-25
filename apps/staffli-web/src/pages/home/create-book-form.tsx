@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   Form,
-  FormControl,
+  FormControl, FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -16,14 +16,10 @@ import useCartStore from "../../stores/cart-store"
 import { toast } from "sonner"
 import useGenerateImage from "./use-generate-image"
 import { CartItem, CartItemSchema } from "@staffli/commons/schemas/cart-item"
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger
-} from "@staffli/ui/components/hover-card"
 import { useState } from "react"
 import { cn } from "@staffli/ui/lib/utils"
 import { trackEvent } from "src/lib/analytics"
+import { Badge } from "@staffli/ui/components/badge"
 
 const DEFAULT_CART_ITEM: CartItem = {
   price: 29900,
@@ -43,17 +39,17 @@ const DEFAULT_CART_ITEM: CartItem = {
 const fieldDescriptions = {
   recipientName: {
     text: "Namnet på mottagaren till målarboken",
-    examples: "Exempel: Valter, Stella, Henry & Elmer",
+    examples: ["Valter", "Stella", "Henry & Elmer"],
     additional: "Separera med &-tecken om flera"
   },
   theme: {
     text: "Omgivningen som karaktärerna ska befinna sig i",
-    examples: "Exempel: Öken, rymden, sagoland",
+    examples: ["Öken", "rymden", "sagoland"],
     additional: "Separera med kommatecken om fler än en"
   },
   characters: {
     text: "Karaktärer som ska vara med i boken",
-    examples: "Exempel: dinosaurier, prinsessor, grodor, enhörningar",
+    examples: ["dinosaurier", "prinsessor", "grodor och enhörningar"],
     additional: "Separera med kommatecken om fler än en"
   }
 }
@@ -63,7 +59,7 @@ type InputWithDescriptionProps = {
   label: string
   description: {
     text: string
-    examples: string
+    examples: string[]
     additional?: string
   }
   disabled?: boolean
@@ -77,14 +73,11 @@ const InputWithDescription = ({
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <div className="relative">
+    <div>
       <FormLabel>{label}</FormLabel>
-      <HoverCard open={isOpen} onOpenChange={setIsOpen}>
-        <HoverCardTrigger asChild>
           <div
-            onMouseEnter={() => setIsOpen(true)}
-            onMouseLeave={() => setIsOpen(false)}
-            className="w-full"
+            onBlur={() => setIsOpen(false)}
+            className="w-full flex flex-col gap-y-1"
           >
             <FormControl>
               <Input
@@ -95,30 +88,20 @@ const InputWithDescription = ({
                 onFocus={() => setIsOpen(true)}
                 onBlur={(e) => {
                   field.onBlur(e)
-                  setIsOpen(false)
                 }}
               />
             </FormControl>
+            <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>{description.text}</FormDescription>
+            <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>
+              <div className="flex gap-x-2">
+                <text>Exempel</text>
+                {
+                  description.examples
+                    .map((item) => <Badge variant="outline">{ item}</Badge>)
+                }
+              </div>
+            </FormDescription>
           </div>
-        </HoverCardTrigger>
-        <HoverCardContent
-          side="bottom"
-          align="start"
-          className="w-full p-3 border"
-        >
-          <div className="flex flex-col gap-y-2">
-            <p className="text-sm">{description.text}</p>
-            <span className="text-primary text-sm italic">
-              {description.examples}
-            </span>
-            {description.additional && (
-              <span className="text-primary text-sm italic">
-                {description.additional}
-              </span>
-            )}
-          </div>
-        </HoverCardContent>
-      </HoverCard>
     </div>
   )
 }
@@ -146,7 +129,24 @@ export default function CreateBookForm(props: Props) {
       : DEFAULT_CART_ITEM
   })
 
+  const { isValid } = form.formState
+
+
   const { mutateAsync, isPending } = useGenerateImage()
+
+  const disableFormActions = isPending || !isValid
+
+  let buttonText = ""
+
+  if (isValid){
+    if(isPending){
+      buttonText = "Blandar färger"
+    } else {
+      buttonText = "Förhandsgranska bilder"
+    }
+  } else {
+    buttonText = "Fyll i formuläret för att förhandsgranska"
+  }
 
   async function handleSubmit() {
     setIsloading(true)
@@ -217,7 +217,7 @@ export default function CreateBookForm(props: Props) {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(handleSubmit)}
-        className={cn(isPending ? "opacity-10": "opacity-100", "space-y-8 max-w-3xl mx-auto duration-500")}
+        className={cn(isPending ? "opacity-10": "opacity-100", "space-y-1 max-w-3xl mx-auto duration-500")}
       >
         <FormMessage></FormMessage>
         <FormField
@@ -265,6 +265,7 @@ export default function CreateBookForm(props: Props) {
             </FormItem>
           )}
         />
+        <div className="space-y-6">
         <div className="flex items-center gap-4 mt-6">
           <FormField
             control={form.control}
@@ -297,7 +298,7 @@ export default function CreateBookForm(props: Props) {
           <Button
             type="button"
             onClick={handleAddToCart}
-            disabled={isPending}
+            disabled={disableFormActions}
             className="ml-auto"
           >
             <ShoppingBag className="mr-2 h-4 w-4" />
@@ -307,15 +308,16 @@ export default function CreateBookForm(props: Props) {
         <Button
           type="submit"
           className={`w-full transition duration-500 ease-in-out`}
-          disabled={isPending}
+          disabled={disableFormActions}
         >
           <>
             <Wand2
               className={cn("mr-2 h-4 w-4", isPending && "animate-spin")}
             />
-            {isPending ? "Blandar färger" : "Förhandsgranska"}
+            {buttonText}
           </>
         </Button>
+        </div>
       </form>
     </Form>
     </div>

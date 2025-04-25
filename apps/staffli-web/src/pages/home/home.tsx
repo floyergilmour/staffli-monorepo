@@ -8,43 +8,43 @@ import { PreviewImages } from "./preview-images"
 import CreateBookForm from "./create-book-form"
 import { usePreviewStore } from "../../stores/preview-store"
 import Footer from "@staffli/ui/components/footer"
-import BackgroundPattern from "./background-pattern.tsx"
 import { TopBar } from "../../components/topbar.tsx"
-import { useState } from "react"
-import { Wand2 } from "lucide-react"
+import { useRef, useState } from "react"
+import { ChevronRight, Wand2 } from "lucide-react"
 import { Steps } from "src/components/steps.tsx"
+import { HeroSection } from "./hero-section.tsx"
+import { ProductShowcase } from "./product-showcase.tsx"
+import { CustomerTestimonials } from "./customer-testimonials.tsx"
+import { Button } from "@staffli/ui/components/button"
 
 export default function Home() {
   const { images } = usePreviewStore()
   const [isLoading, setIsLoading] = useState<boolean>(false)
+  const scrollToRef = useRef<HTMLDivElement>(null)
+
+  const handleScrollToForm = () => {
+    scrollToRef.current?.scrollIntoView({ behavior: "smooth" })
+  }
 
   return (
     <>
       <TopBar></TopBar>
+      <HeroSection >
+        <Button size="lg" className="text-lg" onClick={handleScrollToForm}>
+          Skapa din egen målarbok nu!
+          <ChevronRight className="ml-2 h-4 w-4" />
+        </Button>
+      </HeroSection>
+      <ProductShowcase />
       <div className="min-h-[calc(100vh-65px)] flex flex-col justify-between gap-y-8">
-        <BackgroundPattern className="flex flex-col items-center align-middle justify-center gap-y-10">
-          <span className="h-full font-bold text-6xl md:text-9xl text-background drop-shadow-[0_3.2px_8.2px_rgba(10,0,10,1)] animate-slidein-300 opacity-0">
-            staffli
-          </span>
-          <span className="h-full font-bold text-4xl md:text-7xl text-background drop-shadow-[0_3.2px_8.2px_rgba(10,0,10,1)] animate-slidein-700 opacity-0 text-center mx-auto">
-            magiska målarböcker
-          </span>
-        </BackgroundPattern>
-
-        <div className="min-w-6xl flex flex-col items-center justify-center space-y-8 mx-2 md:mx-0">
-          <Card className="w-full md:w-2/3 lg:w-1/2">
-            <CardHeader>
+        <div className="min-w-6xl flex flex-col items-center justify-center space-y-8 mx-2 md:mx-0 my-20">
               <CardTitle className="text-3xl font-bold text-center text-foreground">
               Vägen till dina drömmars målarbok
               </CardTitle>
-            </CardHeader>
-            <CardContent>
-            <Steps /> 
-            </CardContent>
-          </Card>
+            <Steps />
           </div>
 
-        <div className="min-w-6xl flex flex-col items-center justify-center space-y-8 mx-2 md:mx-0">
+        <div ref={scrollToRef} className="min-w-6xl flex flex-col items-center justify-center space-y-8 mx-2 md:mx-0 py-32">
           <Card className="w-full md:w-2/3 lg:w-1/2">
             <CardHeader>
               <CardTitle className="text-3xl font-bold text-center text-foreground">
@@ -63,7 +63,7 @@ export default function Home() {
           </Card>
           {images.length > 0 && <PreviewImages images={images} />}
         </div>
-
+        <CustomerTestimonials />
         <Footer />
       </div>
     </>
