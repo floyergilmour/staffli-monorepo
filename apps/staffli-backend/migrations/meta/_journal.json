@@ -15,6 +15,13 @@
       "when": 1741464207232,
       "tag": "0001_tense_senator_kelly",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1745598028962,
+      "tag": "0002_petite_jack_power",
+      "breakpoints": true
     }
   ]
 }

@@ -12,6 +12,7 @@ export const orders = pgTable("orders", {
   id: text()
     .$defaultFn(() => crypto.randomUUID().toString())
     .primaryKey(),
+  userId: text(),
   orderStatus: text().notNull().default("pending"),
   totalAmount: integer().notNull(),
   currency: text().notNull(),

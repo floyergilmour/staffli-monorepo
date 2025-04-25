@@ -5,6 +5,8 @@ import * as orderLinesSchema from "./schema/order_lines"
 import * as imagesSchema from "./schema/images"
 import * as shippingAddressSchema from "./schema/shipping_address"
 import * as paymentSchema from "./schema/payment"
+import * as preferences from "./schema/preferences"
+import * as previews from "./schema/previews"
 
 const schema = {
   ...ordersSchema,
@@ -12,7 +14,9 @@ const schema = {
   ...orderLinesSchema,
   ...imagesSchema,
   ...shippingAddressSchema,
-  ...paymentSchema
+  ...paymentSchema,
+  ...preferences,
+  ...previews,
 }
 
 export const database = (databaseUrl: string) =>
