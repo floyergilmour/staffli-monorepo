@@ -102,13 +102,13 @@ const app = new Hono<{ Bindings: Environment }>().post(
               currency: item.currency,
               customerPrompt: generatePromptFromPreferences(item.preferences),
               numberOfImages: item.preferences.number_of_images,
-              recipientName: item.preferences.recipientName
+              recipientName: item.preferences.title
             })
             .returning()
 
           const pref ={
             orderLineId: order_line.id,
-            title: item.preferences.recipientName,
+            title: item.preferences.title,
             theme: item.preferences.theme,
             characters: item.preferences.characters.split(","),
             style: item.preferences.style,

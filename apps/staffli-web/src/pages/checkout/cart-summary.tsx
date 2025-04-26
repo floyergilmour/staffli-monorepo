@@ -24,7 +24,7 @@ export default function CartSummary() {
           >
             <div>
               <h3 className="font-medium">{item.product_name}</h3>
-              <h3 className="font-medium">{item.preferences.recipientName}</h3>
+              <h3 className="font-medium">{item.preferences.title}</h3>
               <h3 className="font-medium">{item.preferences.theme}</h3>
               <h3 className="font-medium">{item.preferences.characters}</h3>
             </div>

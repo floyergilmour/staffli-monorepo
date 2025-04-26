@@ -26,7 +26,7 @@ const DEFAULT_CART_ITEM: CartItem = {
   currency: "SEK",
   quantity: 1,
   preferences: {
-    recipientName: "",
+    title: "",
     theme: "",
     characters: "",
     style: "simple and fun", // Default style here
@@ -37,10 +37,10 @@ const DEFAULT_CART_ITEM: CartItem = {
 }
 
 const fieldDescriptions = {
-  recipientName: {
-    text: "Namnet på mottagaren till målarboken",
+  title: {
+    text: "Titlen på boken",
     examples: ["Valter", "Stella", "Henry & Elmer"],
-    additional: "Separera med &-tecken om flera"
+    additional: "Max 13 tecken"
   },
   theme: {
     text: "Omgivningen som karaktärerna ska befinna sig i",
@@ -119,7 +119,7 @@ export default function CreateBookForm(props: Props) {
       ? {
           ...DEFAULT_CART_ITEM,
           preferences: {
-            recipientName: isTestEnv() ? "Donny" : "",
+            title: isTestEnv() ? "Donny" : "",
             theme: isTestEnv() ? "Rymden" : "",
             characters: isTestEnv() ? "Enhörningar" : "",
             style: isTestEnv() ? "simple and fun" : "",
@@ -164,7 +164,7 @@ export default function CreateBookForm(props: Props) {
 
     trackEvent("Search", {
       currency: cart.data.currency,
-      search_string: `${cart.data.preferences.recipientName} | ${cart.data.preferences.theme} | ${cart.data.preferences.characters}`,
+      search_string: `${cart.data.preferences.title} | ${cart.data.preferences.theme} | ${cart.data.preferences.characters}`,
       value: DEFAULT_CART_ITEM.price,
     })
 
@@ -222,13 +222,13 @@ export default function CreateBookForm(props: Props) {
         <FormMessage></FormMessage>
         <FormField
           control={form.control}
-          name="preferences.recipientName"
+          name="preferences.title"
           render={({ field }) => (
             <FormItem>
               <InputWithDescription
                 field={field}
-                label="Mottagare"
-                description={fieldDescriptions.recipientName}
+                label="Titel på målarbok"
+                description={fieldDescriptions.title}
                 disabled={isPending}
               />
               <FormMessage />

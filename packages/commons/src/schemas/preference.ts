@@ -1,7 +1,7 @@
 import { z } from "zod"
 
 export const PreferencesSchema = z.object({
-  recipientName: z.string().min(3).max(10),
+  title: z.string().min(3).max(13),
   theme: z.string().min(2),
   characters: z.string().min(1),
   style: z.string().min(1),
