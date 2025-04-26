@@ -5,7 +5,7 @@ import {
   insertShippingAddressSchema,
   shipping_addresses
 } from "../db/schema/shipping_address"
-import { orders } from "../db/schema/orders"
+import { insertOrderSchema, orders } from "../db/schema/orders"
 import { order_lines } from "../db/schema/order_lines"
 import { CartItemSchema } from "@staffli/commons/schemas/cart-item"
 import { database } from "../db"
@@ -18,6 +18,7 @@ import { OrderError } from "../errors/OrderError"
 import { fromStripePaymentStatus, NewPayment, payments } from "../db/schema/payment"
 import generatePromptFromPreferences from "@staffli/commons/utils/prompt-generator"
 import { OrdersService } from "../services/ordersService"
+import { NewPreference, preferences } from "../db/schema/preferences"
 
 const FIFTEEN_SECONDS: number = 1 * 1000 * 15
 
@@ -26,12 +27,13 @@ const app = new Hono<{ Bindings: Environment }>().post(
   zValidator(
     "json",
     z.object({
+      userId: insertOrderSchema.shape.userId,
       cartItems: z.array(CartItemSchema),
       shippingAddress: insertShippingAddressSchema
     })
   ),
   async (c) => {
-    const { cartItems, shippingAddress } = c.req.valid("json")
+    const { cartItems, shippingAddress, userId } = c.req.valid("json")
 
     configure({
       accessToken: c.env.TRIGGER_SECRET_KEY
@@ -52,6 +54,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
         const [order] = await tx
           .insert(orders)
           .values({
+            userId: userId,
             orderStatus: "pending",
             totalAmount: amount,
             currency: currency
@@ -101,6 +104,20 @@ const app = new Hono<{ Bindings: Environment }>().post(
               numberOfImages: item.preferences.number_of_images,
               recipientName: item.preferences.recipientName
             })
+            .returning()
+
+          const pref ={
+            orderLineId: order_line.id,
+            title: item.preferences.recipientName,
+            theme: item.preferences.theme,
+            characters: item.preferences.characters.split(","),
+            style: item.preferences.style,
+            number_of_images: item.preferences.number_of_images
+          } satisfies NewPreference
+
+          await tx
+            .insert(preferences)
+            .values(pref)
             .returning()
 
           await coverImageTask.trigger(

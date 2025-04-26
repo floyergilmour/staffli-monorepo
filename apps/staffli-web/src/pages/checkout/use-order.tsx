@@ -7,6 +7,7 @@ import { useNavigate } from "@tanstack/react-router"
 import { hcWithType } from "@staffli/staffli-backend/src/hono-client.ts"
 import { Order } from "@staffli/staffli-backend/src/db/schema/orders.ts"
 import { ApiError } from "../../errors/ApiError.ts"
+import posthog from "../../lib/posthog.ts"
 
 export interface OrderCreated {
   orderId: Order["id"]
@@ -25,6 +26,7 @@ export async function createOrder(
     const response = await client.orders.$post(
       {
         json: {
+          userId: posthog.get_distinct_id(),
           cartItems: cartItems,
           shippingAddress: shippingAddress
         }
