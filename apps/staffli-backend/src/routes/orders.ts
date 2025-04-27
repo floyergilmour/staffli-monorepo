@@ -100,7 +100,11 @@ const app = new Hono<{ Bindings: Environment }>().post(
               quantity: item.quantity,
               amountMinor: item.price,
               currency: item.currency,
-              customerPrompt: generatePromptFromPreferences(item.preferences),
+              customerPrompt: generatePromptFromPreferences({
+                characters: item.preferences.characters.split(","),
+                theme: item.preferences.theme,
+                style: item.preferences.style,
+              }),
               numberOfImages: item.preferences.number_of_images,
               recipientName: item.preferences.title
             })
