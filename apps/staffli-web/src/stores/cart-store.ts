@@ -1,6 +1,6 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
-import { Preferences } from "@staffli/commons/schemas/preference"
+import { PreferenceProperties } from "@staffli/staffli-backend/src/db/schema/preferences.ts"
 import { CartItem } from "@staffli/commons/schemas/cart-item"
 
 export interface CartStore {
@@ -19,12 +19,12 @@ export interface CartStore {
   setQuantity: (value: number) => void
 }
 
-const arePreferencesEqual = (p1: Preferences, p2: Preferences): boolean => {
+const arePreferencesEqual = (p1: PreferenceProperties, p2: PreferenceProperties): boolean => {
   return Object.keys(p1).every((key) => {
-    const value1 = p1[key as keyof Preferences]
-    const value2 = p2[key as keyof Preferences]
+    const value1 = p1[key as keyof PreferenceProperties]
+    const value2 = p2[key as keyof PreferenceProperties]
 
-    if (typeof value1 === "object" && value1 !== null) {
+    if (typeof value1 === "object" && value1 !== null ) {
       return JSON.stringify(value1) === JSON.stringify(value2)
     }
 

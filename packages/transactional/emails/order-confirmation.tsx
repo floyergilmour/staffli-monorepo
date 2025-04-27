@@ -226,6 +226,7 @@ function OrderConfirmation(props: OrderConfirmationProps) {
 const previewProps: OrderConfirmationProps = {
   order: {
     id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
+    userId: "some_user_id",
     orderStatus: "pending",
     totalAmount: 59800,
     currency: "SEK",

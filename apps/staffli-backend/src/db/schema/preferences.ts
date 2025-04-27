@@ -1,0 +1,51 @@
+import { integer, pgTable, text } from "drizzle-orm/pg-core"
+import { createInsertSchema, createSelectSchema } from "drizzle-zod"
+import {
+  DATETIME_FIELDS,
+  dateTransformer,
+  nullableDateTransformer
+} from "../datetime-fields"
+import { relations, sql } from "drizzle-orm"
+import { z } from "zod"
+import { order_lines } from "./order_lines"
+
+export const PREFERENCE_FIELDS = {
+  title: text().notNull(),
+  theme: text().notNull(),
+  characters: text().array().notNull().default(sql`ARRAY
+    []::text[]`),
+  style: text().notNull(),
+  number_of_images: integer().notNull(),
+}
+
+export const preferences = pgTable("preferences", {
+  id: text()
+    .$defaultFn(() => crypto.randomUUID().toString())
+    .primaryKey(),
+  orderLineId: text()
+    .notNull()
+    .references(() => order_lines.id),
+  ...PREFERENCE_FIELDS,
+  ...DATETIME_FIELDS
+})
+
+export const insertPreferencesSchema = createInsertSchema(preferences)
+export const insertPreferencePropertiesSchema = insertPreferencesSchema.pick({ title: true, theme: true, characters: true, style: true, number_of_images: true })
+export const selectPreferencesSchema = createSelectSchema(preferences).extend({
+  createdAt: dateTransformer,
+  updatedAt: dateTransformer,
+  deletedAt: nullableDateTransformer
+})
+
+export type NewPreference = z.infer<typeof insertPreferencesSchema>
+
+export type PreferenceProperties = z.infer<typeof insertPreferencePropertiesSchema>
+
+export type Preference = z.infer<typeof selectPreferencesSchema>
+
+export const previewRelations = relations(preferences, ({ one }) => ({
+  users: one(order_lines, {
+    fields: [preferences.orderLineId],
+    references: [order_lines.id]
+  })
+}))
