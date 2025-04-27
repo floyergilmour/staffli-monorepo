@@ -84,7 +84,7 @@ const InputWithDescription = ({
               <Input
                 className="hover:outline-0"
                 disabled={disabled}
-                placeholder=""
+                placeholder={description.text}
                 type="text"
                 {...field}
                 onFocus={() => setIsOpen(true)}
@@ -93,7 +93,6 @@ const InputWithDescription = ({
                 }}
               />
             </FormControl>
-            <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>{description.text}</FormDescription>
             <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>
               <div className="flex gap-x-2">
                 <text>Exempel</text>
