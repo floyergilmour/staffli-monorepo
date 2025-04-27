@@ -78,7 +78,7 @@ const InputWithDescription = ({
       <FormLabel>{label}</FormLabel>
           <div
             onBlur={() => setIsOpen(false)}
-            className="w-full flex flex-col gap-y-1"
+            className="w-full flex flex-col gap-y-3"
           >
             <FormControl>
               <Input
@@ -116,7 +116,7 @@ const MultiSelector = ({ setValue, characters}: {characters: string[], setValue:
       <div
         onBlur={() => setIsOpen(false)}
         onFocus={() => setIsOpen(true)}
-        className="w-full flex flex-col gap-y-2"
+        className="w-full flex flex-col gap-y-3"
       >
         <MultipleSelector
           value={characters?.map((char) => ({ value: char, label: char }))}
@@ -130,7 +130,6 @@ const MultiSelector = ({ setValue, characters}: {characters: string[], setValue:
           placeholder="Lägg till figurer"
           creatable
         />
-        <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>{"Figurer som ska vara med i din ritbok"}</FormDescription>
         <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>
           <div className="flex gap-x-2">
             <text>Exempel</text>
@@ -259,7 +258,7 @@ export default function CreateBookForm(props: Props) {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(handleSubmit)}
-        className={cn(isPending ? "opacity-10": "opacity-100", "space-y-1 max-w-3xl mx-auto duration-500")}
+        className={cn(isPending ? "opacity-10": "opacity-100", "space-y-3 max-w-3xl mx-auto duration-500")}
       >
         <FormMessage></FormMessage>
         <FormField
