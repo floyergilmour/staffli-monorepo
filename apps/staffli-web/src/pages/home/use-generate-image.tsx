@@ -6,6 +6,7 @@ import { ImageGenerationResponse } from "@staffli/commons/schemas/image-generati
 import { toast } from "sonner"
 import { hcWithType } from "@staffli/staffli-backend/src/hono-client"
 import { ApiError } from "../../errors/ApiError.ts"
+import posthog from "../../lib/posthog.ts"
 
 async function generatePreviewImages(
   preferences: Preferences
@@ -13,7 +14,11 @@ async function generatePreviewImages(
   const client = hcWithType(import.meta.env.VITE_BASE_API_URL)
   const response = await client.generate_preview.$post(
     {
-      json: preferences
+      json: {
+        userId: posthog.get_distinct_id(),
+        ...preferences,
+        characters: preferences.characters.split(", "),
+      }
     },
     {
       headers: {
