@@ -29,7 +29,7 @@ const DEFAULT_CART_ITEM: CartItem = {
   preferences: {
     title: "",
     theme: "",
-    characters: [""],
+    characters: [],
     style: "simple and fun", // Default style here
     number_of_images: 24 // Default number here
   },
@@ -44,12 +44,12 @@ const fieldDescriptions = {
     additional: "Max 13 tecken"
   },
   theme: {
-    text: "Omgivningen som karaktärerna ska befinna sig i",
+    text: "Omgivningen figurerna befinner sig i",
     examples: ["Öken", "rymden", "sagoland"],
     additional: "Separera med kommatecken om fler än en"
   },
   characters: {
-    text: "Karaktärer som ska vara med i boken",
+    text: "Figurer som ska vara med i boken",
     examples: ["dinosaurier", "prinsessor", "grodor och enhörningar"],
     additional: "Separera med kommatecken om fler än en"
   }
@@ -78,13 +78,13 @@ const InputWithDescription = ({
       <FormLabel>{label}</FormLabel>
           <div
             onBlur={() => setIsOpen(false)}
-            className="w-full flex flex-col gap-y-1"
+            className="w-full flex flex-col gap-y-3"
           >
             <FormControl>
               <Input
                 className="hover:outline-0"
                 disabled={disabled}
-                placeholder=""
+                placeholder={description.text}
                 type="text"
                 {...field}
                 onFocus={() => setIsOpen(true)}
@@ -93,7 +93,6 @@ const InputWithDescription = ({
                 }}
               />
             </FormControl>
-            <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>{description.text}</FormDescription>
             <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>
               <div className="flex gap-x-2">
                 <text>Exempel</text>
@@ -117,7 +116,7 @@ const MultiSelector = ({ setValue, characters}: {characters: string[], setValue:
       <div
         onBlur={() => setIsOpen(false)}
         onFocus={() => setIsOpen(true)}
-        className="w-full flex flex-col gap-y-2"
+        className="w-full flex flex-col gap-y-3"
       >
         <MultipleSelector
           value={characters?.map((char) => ({ value: char, label: char }))}
@@ -131,7 +130,6 @@ const MultiSelector = ({ setValue, characters}: {characters: string[], setValue:
           placeholder="Lägg till figurer"
           creatable
         />
-        <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>{"Figurer som ska vara med i din ritbok"}</FormDescription>
         <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>
           <div className="flex gap-x-2">
             <text>Exempel</text>
@@ -162,7 +160,7 @@ export default function CreateBookForm(props: Props) {
           preferences: {
             title: isTestEnv() ? "Donny" : "",
             theme: isTestEnv() ? "Rymden" : "",
-            characters: isTestEnv() ? ["Enhörningar"] : [""],
+            characters: isTestEnv() ? ["Enhörningar"] : [],
             style: isTestEnv() ? "simple and fun" : "",
             number_of_images: 24
           }
@@ -260,7 +258,7 @@ export default function CreateBookForm(props: Props) {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(handleSubmit)}
-        className={cn(isPending ? "opacity-10": "opacity-100", "space-y-1 max-w-3xl mx-auto duration-500")}
+        className={cn(isPending ? "opacity-10": "opacity-100", "space-y-3 max-w-3xl mx-auto duration-500")}
       >
         <FormMessage></FormMessage>
         <FormField
