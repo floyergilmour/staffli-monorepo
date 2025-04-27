@@ -44,12 +44,12 @@ const fieldDescriptions = {
     additional: "Max 13 tecken"
   },
   theme: {
-    text: "Omgivningen som karaktärerna ska befinna sig i",
+    text: "Omgivningen figurerna befinner sig i",
     examples: ["Öken", "rymden", "sagoland"],
     additional: "Separera med kommatecken om fler än en"
   },
   characters: {
-    text: "Karaktärer som ska vara med i boken",
+    text: "Figurer som ska vara med i boken",
     examples: ["dinosaurier", "prinsessor", "grodor och enhörningar"],
     additional: "Separera med kommatecken om fler än en"
   }
