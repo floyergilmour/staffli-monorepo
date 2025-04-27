@@ -29,7 +29,7 @@ const DEFAULT_CART_ITEM: CartItem = {
   preferences: {
     title: "",
     theme: "",
-    characters: [""],
+    characters: [],
     style: "simple and fun", // Default style here
     number_of_images: 24 // Default number here
   },
@@ -162,7 +162,7 @@ export default function CreateBookForm(props: Props) {
           preferences: {
             title: isTestEnv() ? "Donny" : "",
             theme: isTestEnv() ? "Rymden" : "",
-            characters: isTestEnv() ? ["Enhörningar"] : [""],
+            characters: isTestEnv() ? ["Enhörningar"] : [],
             style: isTestEnv() ? "simple and fun" : "",
             number_of_images: 24
           }
