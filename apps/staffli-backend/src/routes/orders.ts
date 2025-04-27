@@ -101,7 +101,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
               amountMinor: item.price,
               currency: item.currency,
               customerPrompt: generatePromptFromPreferences({
-                characters: item.preferences.characters.split(","),
+                characters: item.preferences.characters,
                 theme: item.preferences.theme,
                 style: item.preferences.style,
               }),
@@ -114,7 +114,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
             orderLineId: order_line.id,
             title: item.preferences.title,
             theme: item.preferences.theme,
-            characters: item.preferences.characters.split(","),
+            characters: item.preferences.characters,
             style: item.preferences.style,
             number_of_images: item.preferences.number_of_images
           } satisfies NewPreference

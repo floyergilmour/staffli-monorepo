@@ -21,6 +21,7 @@ import useCartStore from "../stores/cart-store"
 import { prettyCurrency } from "@staffli/commons/utils/currency"
 import { Route as checkoutRoute } from "./../routes/checkout"
 import { trackEvent } from "../lib/analytics.ts"
+import { Badge } from "@staffli/ui/components/badge"
 
 export function Cart() {
   const { items, removeFromCart, totalQuantity, totalAmount } = useCartStore()
@@ -75,7 +76,7 @@ export function Cart() {
                         <p>
                           <p>{item.preferences.title}</p>
                           <p>{item.preferences.theme}</p>
-                          <p>{item.preferences.characters}</p>
+                          <p className="flex gap-x-1 ">{item.preferences.characters?.map(char => <Badge variant="outline">{char}</Badge>)}</p>
                         </p>
                       </span>
                       <Button

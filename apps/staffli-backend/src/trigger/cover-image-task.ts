@@ -1,9 +1,9 @@
 import { logger, task } from "@trigger.dev/sdk/v3"
 
 import {
-  Preferences,
-  PreferencesSchema
-} from "@staffli/commons/schemas/preference"
+  insertPreferencePropertiesSchema,
+  PreferenceProperties
+} from "../db/schema/preferences"
 import { images } from "../db/schema/images"
 import { generateImage } from "../services/openai-service"
 import { Environment } from "../env"
@@ -26,13 +26,13 @@ export const coverImageTask = task({
   run: async (
     payload: {
       env: Environment
-      preferences: Preferences
+      preferences: PreferenceProperties
       orderId: Order["id"]
       orderLineId: string
     },
     { ctx }
   ) => {
-    const preferences = PreferencesSchema.safeParse(payload.preferences)
+    const preferences = insertPreferencePropertiesSchema.safeParse(payload.preferences)
     const orderId = payload.orderId
     const env = payload.env
     const bucketClient = new GCPStorageClient({

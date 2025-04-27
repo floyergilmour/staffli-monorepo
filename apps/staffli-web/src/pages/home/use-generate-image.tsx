@@ -1,5 +1,4 @@
 import { useMutation, UseMutationResult } from "@tanstack/react-query"
-import { Preferences } from "@staffli/commons/schemas/preference"
 import { AlertCircle } from "lucide-react"
 import { usePreviewStore } from "../../stores/preview-store"
 import { ImageGenerationResponse } from "@staffli/commons/schemas/image-generation-response"
@@ -7,9 +6,10 @@ import { toast } from "sonner"
 import { hcWithType } from "@staffli/staffli-backend/src/hono-client"
 import { ApiError } from "../../errors/ApiError.ts"
 import posthog from "../../lib/posthog.ts"
+import { PreferenceProperties } from "@staffli/staffli-backend/src/db/schema/preferences.ts"
 
 async function generatePreviewImages(
-  preferences: Preferences
+  preferences: PreferenceProperties
 ): Promise<ImageGenerationResponse[]> {
   const client = hcWithType(import.meta.env.VITE_BASE_API_URL)
   const response = await client.generate_preview.$post(
@@ -17,7 +17,7 @@ async function generatePreviewImages(
       json: {
         userId: posthog.get_distinct_id(),
         ...preferences,
-        characters: preferences.characters.split(", "),
+        characters: preferences.characters,
       }
     },
     {
@@ -41,11 +41,11 @@ async function generatePreviewImages(
 export default function useGenerateImage(): UseMutationResult<
   ImageGenerationResponse[],
   Error,
-  Preferences,
+  PreferenceProperties,
   unknown
 > {
   const { setImages } = usePreviewStore()
-  return useMutation<ImageGenerationResponse[], Error, Preferences, unknown>({
+  return useMutation<ImageGenerationResponse[], Error, PreferenceProperties, unknown>({
     mutationFn: generatePreviewImages,
     onSuccess: (data) => {
       setImages(data)

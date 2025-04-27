@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form"
+import { useForm, UseFormSetValue } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   Form,
@@ -20,6 +20,7 @@ import { useState } from "react"
 import { cn } from "@staffli/ui/lib/utils"
 import { trackEvent } from "src/lib/analytics"
 import { Badge } from "@staffli/ui/components/badge"
+import MultipleSelector from "./multi-select.tsx"
 
 const DEFAULT_CART_ITEM: CartItem = {
   price: 29900,
@@ -28,7 +29,7 @@ const DEFAULT_CART_ITEM: CartItem = {
   preferences: {
     title: "",
     theme: "",
-    characters: "",
+    characters: [""],
     style: "simple and fun", // Default style here
     number_of_images: 24 // Default number here
   },
@@ -81,6 +82,7 @@ const InputWithDescription = ({
           >
             <FormControl>
               <Input
+                className="hover:outline-0"
                 disabled={disabled}
                 placeholder=""
                 type="text"
@@ -106,6 +108,45 @@ const InputWithDescription = ({
   )
 }
 
+const MultiSelector = ({ setValue, characters}: {characters: string[], setValue: UseFormSetValue<CartItem>}) => {
+  const [isOpen, setIsOpen] = useState(false)
+
+  return (
+    <div>
+      <FormLabel>Figurer</FormLabel>
+      <div
+        onBlur={() => setIsOpen(false)}
+        onFocus={() => setIsOpen(true)}
+        className="w-full flex flex-col gap-y-2"
+      >
+        <MultipleSelector
+          value={characters?.map((char) => ({ value: char, label: char }))}
+          onChange={(options) => {
+            const updatedCharacters = options.map((option) => option.value)
+            setValue("preferences.characters", updatedCharacters, {
+              shouldValidate: true
+            })
+          }}
+          defaultOptions={[]}
+          placeholder="Lägg till figurer"
+          creatable
+        />
+        <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>{"Figurer som ska vara med i din ritbok"}</FormDescription>
+        <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>
+          <div className="flex gap-x-2">
+            <text>Exempel</text>
+            {
+              ["dinosaurier", "prinsessor", "enhörningar"]
+                .map((item) => <Badge variant="outline">{ item}</Badge>)
+            }
+          </div>
+        </FormDescription>
+      </div>
+    </div>
+  )
+}
+
+
 type Props = {
   setIsloading: (value: boolean) => void
 }
@@ -121,7 +162,7 @@ export default function CreateBookForm(props: Props) {
           preferences: {
             title: isTestEnv() ? "Donny" : "",
             theme: isTestEnv() ? "Rymden" : "",
-            characters: isTestEnv() ? "Enhörningar" : "",
+            characters: isTestEnv() ? ["Enhörningar"] : [""],
             style: isTestEnv() ? "simple and fun" : "",
             number_of_images: 24
           }
@@ -130,7 +171,9 @@ export default function CreateBookForm(props: Props) {
   })
 
   const { isValid } = form.formState
+  const { setValue, watch } = form
 
+  const characters = watch("preferences.characters") // Watch the current value of characters
 
   const { mutateAsync, isPending } = useGenerateImage()
 
@@ -253,14 +296,9 @@ export default function CreateBookForm(props: Props) {
         <FormField
           control={form.control}
           name="preferences.characters"
-          render={({ field }) => (
+          render={() => (
             <FormItem>
-              <InputWithDescription
-                field={field}
-                label="Karaktärer"
-                description={fieldDescriptions.characters}
-                disabled={isPending}
-              />
+              <MultiSelector setValue={setValue} characters={characters ? characters : []}/>
               <FormMessage />
             </FormItem>
           )}
