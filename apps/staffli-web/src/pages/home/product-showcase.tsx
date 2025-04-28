@@ -44,10 +44,10 @@ export function ProductShowcase() {
       <div className="container">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            <span className="text-primary">Exempel</span> på böcker du kan skapa
+            <span className="text-primary">Skapa</span> något personligt
           </h2>
           <p className="mt-4 text-xl text-muted-foreground max-w-3xl mx-auto">
-            Inspireras av våra exempel böcker
+            Bestäm tema för din målarbok helt fritt
           </p>
         </div>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
