@@ -51,8 +51,8 @@ function TextSection() {
         </div>
       </h1>
       <p className="text-xl text-muted-foreground">
-        Upptäck vår kollektion av färgglada målarböcker som inspirerar
-        kreativitet och lärande hos barn i alla åldrar.
+        Upptäck lugnet som bara en personlig målarbok kan ge -
+        för både stora och små.
       </p>
     </>
   )
