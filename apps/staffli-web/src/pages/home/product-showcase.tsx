@@ -14,7 +14,7 @@ const images = [
     pages: pages
   },
   {
-    title: "Superhjätar",
+    title: "Superhjältar",
     price: 299,
     image: example1,
     pages: 24
@@ -27,7 +27,7 @@ const images = [
     pages: pages
   },
   {
-    title: "Djur i café",
+    title: "Djur på café",
     price: 299,
     image: halfColoredBusyCafe,
     pages: pages
