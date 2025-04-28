@@ -6,21 +6,25 @@ import { OpenAIError } from "../errors/OpenAiError"
 import generatePromptFromPreferences from "@staffli/commons/utils/prompt-generator"
 import { insertPreviewSchema, NewPreview, previews } from "../db/schema/previews"
 import { database } from "../db"
+import { insertPreferencePropertiesSchema } from "../db/schema/preferences"
+import { z } from "zod"
 
 const app = new Hono().post(
   "/",
-  zValidator("json", insertPreviewSchema.omit({prompt: true})),
+  zValidator("json", z.object({userId: insertPreviewSchema.shape.userId, preference: insertPreferencePropertiesSchema})),
   async (c) => {
     try {
       const envVars = ENV_VARS(c.env)
-      const preferences = c.req.valid("json")
+      const input = c.req.valid("json")
+      const preferences = input.preference
+      const userId = input.userId
       const db = database(envVars.DATABASE_URL)
 
       const prompt = generatePromptFromPreferences(preferences)
       const result = await imageService(envVars, prompt)
 
       const previewRecord: NewPreview = {
-        userId: preferences.userId,
+        userId: userId,
         prompt: prompt,
         title: preferences.title,
         theme: preferences.theme,
