@@ -16,8 +16,10 @@ async function generatePreviewImages(
     {
       json: {
         userId: posthog.get_distinct_id(),
+        preference: {
         ...preferences,
         characters: preferences.characters,
+        }
       }
     },
     {

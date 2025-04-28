@@ -7,6 +7,7 @@ import payments from "./routes/payments"
 import { ENV_VARS, Environment } from "./env"
 import { cors } from "hono/cors"
 import { onError } from "stoker/middlewares"
+import { requestId } from 'hono/request-id'
 
 const MAIN_DOMAIN = "staffli.se"
 const isProduction = (env: Environment) => {
@@ -22,6 +23,7 @@ const isEligibleDomain = (env: Environment, origin: string) => {
   return origin.startsWith("http://localhost:")
 }
 const app = new Hono()
+  .use('*', requestId())
   .use(async (c, next) => {
     ENV_VARS(c.env)
     await next()

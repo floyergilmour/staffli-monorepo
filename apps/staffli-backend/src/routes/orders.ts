@@ -91,6 +91,12 @@ const app = new Hono<{ Bindings: Environment }>().post(
         for (let cartIndex = 0; cartIndex < cartItems.length; cartIndex++) {
           const item = cartItems[cartIndex]
 
+          const prompt = generatePromptFromPreferences({
+            characters: item.preferences.characters,
+            theme: item.preferences.theme,
+            style: item.preferences.style,
+          })
+
           const [order_line] = await tx
             .insert(order_lines)
             .values({
@@ -100,11 +106,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
               quantity: item.quantity,
               amountMinor: item.price,
               currency: item.currency,
-              customerPrompt: generatePromptFromPreferences({
-                characters: item.preferences.characters,
-                theme: item.preferences.theme,
-                style: item.preferences.style,
-              }),
+              customerPrompt: prompt,
               numberOfImages: item.preferences.number_of_images,
               recipientName: item.preferences.title
             })
@@ -112,6 +114,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
 
           const pref ={
             orderLineId: order_line.id,
+            prompt: prompt,
             title: item.preferences.title,
             theme: item.preferences.theme,
             characters: item.preferences.characters,
