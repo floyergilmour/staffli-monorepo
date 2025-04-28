@@ -1,8 +1,5 @@
 {
   "name": "@staffli/staffli-backend",
-  "engines": {
-    "node": "20.0.0"
-  },
   "scripts": {
     "dev": "wrangler dev --env local",
     "build": "tsc --noEmit",
