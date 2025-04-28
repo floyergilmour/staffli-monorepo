@@ -1,6 +1,6 @@
-import halfColoredImage from "../../assets/half_colored_image.png"
-import halfColoredRabit from "../../assets/half_colored_rabit.png"
-import halfColoredBusyCafe from "../../assets/half_colored_busy_cafe.png"
+import frontCover from "../../assets/liora_front_cover_thumb.webp"
+import backCover from "../../assets/liora_back_cover_thumb.webp"
+import coloringPage from "../../assets/liora_page_thumb.webp"
 import { useIsMobile } from "@staffli/ui/hooks/use-mobile"
 
 function ImageSection() {
@@ -8,7 +8,7 @@ function ImageSection() {
     <div className="relative mx-auto max-w-sm md:max-w-non§e">
       <div className="relative rounded-2xl bg-white shadow-lg">
         <img
-          src={halfColoredImage}
+          src={frontCover}
           width={600}
           height={600}
           alt="half_colored_image.png"
@@ -17,7 +17,7 @@ function ImageSection() {
       </div>
       <div className="absolute -right-32 top-1/2 hidden rotate-12 rounded-lg bg-white shadow-lg md:block">
         <img
-          src={halfColoredRabit}
+          src={backCover}
           width={150}
           height={150}
           alt="Child coloring"
@@ -26,7 +26,7 @@ function ImageSection() {
       </div>
       <div className="absolute -left-28 top-1/4 hidden -rotate-12 rounded-lg bg-white shadow-lg md:block">
         <img
-          src={halfColoredBusyCafe}
+          src={coloringPage}
           width={150}
           height={150}
           alt="Coloring book page"
