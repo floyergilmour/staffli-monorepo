@@ -1,13 +1,15 @@
 import { zValidator } from "@hono/zod-validator"
 import { Hono } from "hono"
-import { imageService } from "../services/image-service"
 import { ENV_VARS } from "../env"
 import { OpenAIError } from "../errors/OpenAiError"
 import generatePromptFromPreferences from "@staffli/commons/utils/prompt-generator"
-import { insertPreviewSchema, NewPreview, previews } from "../db/schema/previews"
-import { database } from "../db"
+import { insertPreviewSchema } from "../db/schema/previews"
 import { insertPreferencePropertiesSchema } from "../db/schema/preferences"
 import { z } from "zod"
+import dayjs from "dayjs"
+import { generateImage, ImageGenerationResponse } from "../services/openai-service"
+import { saveImageToBucketTask } from "../trigger/save-image-to-bucket-task"
+import { configure } from "@trigger.dev/sdk/v3"
 
 const app = new Hono().post(
   "/",
@@ -18,27 +20,33 @@ const app = new Hono().post(
       const input = c.req.valid("json")
       const preferences = input.preference
       const userId = input.userId
-      const db = database(envVars.DATABASE_URL)
-
+      configure({
+        accessToken: envVars.TRIGGER_SECRET_KEY
+      })
       const prompt = generatePromptFromPreferences(preferences)
-      const result = await imageService(envVars, prompt)
 
-      const previewRecord: NewPreview = {
-        userId: userId,
-        prompt: prompt,
-        title: preferences.title,
-        theme: preferences.theme,
-        characters: preferences.characters,
-        style: preferences.style,
-        number_of_images: preferences.number_of_images
+      const NOW = dayjs()
+      const day = NOW.format("YYYY-MM-DD")
+      const hour = NOW.format("HH")
+      let imageGenerationResponses: ImageGenerationResponse[] = []
+      for (const arrayNumber of [1,2]) {
+        const imageGenerationResponse = await generateImage(envVars, prompt)
+        imageGenerationResponses.push(imageGenerationResponse)
+        const requestId = c.get('requestId')
+        const image_name = `previews/day/${day}/hour/${hour}/userId/${userId}/previewId/${requestId}/image_${arrayNumber}.png`
+
+        await saveImageToBucketTask.trigger({
+          env: envVars,
+          requestId: requestId,
+          prompt: prompt,
+          userId: userId as string,
+          preferences: preferences,
+          url: imageGenerationResponse.url,
+          image_name: image_name
+        })
       }
 
-      await db
-        .insert(previews)
-        .values(previewRecord)
-        .returning()
-
-      return c.json(result, 201)
+      return c.json(imageGenerationResponses, 201)
     } catch (error) {
       if (error instanceof OpenAIError || error instanceof Error) {
         return c.json(

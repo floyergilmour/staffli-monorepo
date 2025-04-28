@@ -25,6 +25,7 @@ export const preferences = pgTable("preferences", {
   orderLineId: text()
     .notNull()
     .references(() => order_lines.id),
+  prompt: text().notNull(),
   ...PREFERENCE_FIELDS,
   ...DATETIME_FIELDS
 })

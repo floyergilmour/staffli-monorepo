@@ -14,6 +14,7 @@ export const previews = pgTable("previews", {
     .primaryKey(),
   userId: text(),
   prompt: text().notNull(),
+  storageUrl: text().notNull(),
   ...PREFERENCE_FIELDS,
   ...DATETIME_FIELDS
 })
