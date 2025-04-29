@@ -1,4 +1,4 @@
-import { ShippingAddress } from "@staffli/staffli-backend/src/db/schema/shipping_address"
+import { ShippingAddress } from "@staffli/staffli-backend/src/db/schema/shipping_address.ts"
 import {
   Card,
   CardContent,
