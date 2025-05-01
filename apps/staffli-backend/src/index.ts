@@ -1,5 +1,6 @@
 import { Hono } from "hono"
 import generatePreviewRoute from "./routes/generate-preview-route"
+import previews from "./routes/previews"
 import orders from "./routes/orders"
 import status from "./routes/status"
 import stripeWebhook from "./routes/stripe-webhook"
@@ -42,6 +43,7 @@ const app = new Hono()
     })
   )
   .route("/generate_preview", generatePreviewRoute)
+  .route("/previews", previews)
   .route("/orders", orders)
   .route("/status", status)
   .route("/webhooks/stripe", stripeWebhook)

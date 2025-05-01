@@ -10,6 +10,7 @@ import {
   TabsTrigger
 } from "@staffli/ui/components/tabs"
 import OrdersAdminPage from "./orders-admin/orders-admin-page.tsx"
+import PreviewsPage from "./previews/previews-page.tsx"
 
 function Page(props: WithAuthInfoProps) {
   const { isLoggedIn } = props
@@ -28,6 +29,9 @@ function Page(props: WithAuthInfoProps) {
 
         <TabsContent value="orders">
           <OrdersAdminPage />
+        </TabsContent>
+        <TabsContent value="previews">
+          <PreviewsPage />
         </TabsContent>
       </Tabs>
     </div>
