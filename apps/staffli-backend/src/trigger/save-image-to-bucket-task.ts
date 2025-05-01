@@ -24,7 +24,8 @@ export const saveImageToBucketTask = task({
       preferences: PreferenceProperties
       url: string
       image_name: string
-    }
+    },
+    {ctx}
   ) => {
     const env = payload.env
     const db = database(env.DATABASE_URL)
@@ -42,7 +43,7 @@ export const saveImageToBucketTask = task({
     )
 
     const previewRecord: NewPreview = {
-      id: payload.requestId,
+      id: ctx.attempt.id,
       userId: payload.userId,
       storageUrl: storageUrl,
       prompt: payload.prompt,
