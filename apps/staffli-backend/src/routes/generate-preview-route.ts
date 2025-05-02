@@ -1,15 +1,16 @@
-import { zValidator } from "@hono/zod-validator"
-import { Hono } from "hono"
-import { ENV_VARS } from "../env"
-import { OpenAIError } from "../errors/OpenAiError"
-import generatePromptFromPreferences from "@staffli/commons/utils/prompt-generator"
-import { insertPreviewSchema } from "../db/schema/previews"
-import { insertPreferencePropertiesSchema } from "../db/schema/preferences"
-import { z } from "zod"
-import dayjs from "dayjs"
-import { generateImage, ImageGenerationResponse } from "../services/openai-service"
-import { saveImageToBucketTask } from "../trigger/save-image-to-bucket-task"
 import { configure } from "@trigger.dev/sdk/v3"
+import { Hono } from "hono"
+import { z } from "zod"
+import { zValidator } from "@hono/zod-validator"
+import dayjs from "dayjs"
+
+import { ENV_VARS } from "../env"
+import { generateImage, ImageGenerationResponse } from "../services/openai-service"
+import { insertPreferencePropertiesSchema } from "../db/schema/preferences"
+import { insertPreviewSchema } from "../db/schema/previews"
+import { OpenAIError } from "../errors/OpenAiError"
+import { saveImageToBucketTask } from "../trigger/save-image-to-bucket-task"
+import generatePromptFromPreferences from "@staffli/commons/utils/prompt-generator"
 
 const app = new Hono().post(
   "/",
