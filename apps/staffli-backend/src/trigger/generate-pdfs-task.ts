@@ -110,8 +110,8 @@ export const generatePdfTask = task({
       
       console.log("Generating cover PDF...")
       const coverPdf = await generateCoverPDF(
-        `${bucketService.bucketBasePath}/orderId/${payload.orderId}/orderLineId/${orderLineId}/covers/front_cover`,
-        `${bucketService.bucketBasePath}/orderId/${payload.orderId}/orderLineId/${orderLineId}/covers/back_cover`,
+        `${bucketService.bucketBasePath}/orderId/${payload.orderId}/orderLineId/${orderLineId}/covers/front_cover.png`,
+        `${bucketService.bucketBasePath}/orderId/${payload.orderId}/orderLineId/${orderLineId}/covers/back_cover.png`,
         orderLine.recipientName!
       )
 
