@@ -94,13 +94,12 @@ const InputWithDescription = ({
               />
             </FormControl>
             <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>
-              <div className="flex gap-x-2">
-                <text>Exempel</text>
-                {
-                  description.examples
-                    .map((item) => <Badge variant="outline">{ item}</Badge>)
-                }
-              </div>
+              <span className="flex gap-x-2 items-center">
+                Exempel
+                {description.examples.map((item, idx) => (
+                  <Badge key={item + idx} variant="outline">{item}</Badge>
+                ))}
+              </span>
             </FormDescription>
           </div>
     </div>
@@ -131,13 +130,15 @@ const MultiSelector = ({ setValue, characters}: {characters: string[], setValue:
           creatable
         />
         <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>
-          <div className="flex gap-x-2">
-            <text>Exempel</text>
+          <span className="flex gap-x-2 items-center">
+            Exempel
             {
               ["dinosaurier", "prinsessor", "enhörningar"]
-                .map((item) => <Badge variant="outline">{ item}</Badge>)
+                .map((item, idx) => (
+                  <Badge key={item + idx} variant="outline">{item}</Badge>
+                ))
             }
-          </div>
+          </span>
         </FormDescription>
       </div>
     </div>
