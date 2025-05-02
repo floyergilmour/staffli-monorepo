@@ -1,5 +1,5 @@
 import { logger, task } from "@trigger.dev/sdk/v3"
-import { generateImage } from "../services/openai-service"
+import { generateImage, generateText } from "../services/openai-service"
 import { images } from "../db/schema/images"
 import { database } from "../db"
 import { Environment } from "../env"
@@ -55,8 +55,9 @@ export const generateImageTask = task({
       )
     }
 
-    const prompt = orderLine.customerPrompt
-
+    const promptSpec = `Create a prompt for an image fulfilling these preferences: ${orderLine.customerPrompt}. Don't include everything if it doesn't make sense, just aim for one high-quality image. Keep the language simple and practical, avoid being abstract or poetic. This should be the last sentence of the prompt: "The style is black and white line-art, with no shading, no gray tones, and no solid areas of color or black — only outlines."`
+    const prompt = await generateText(env, promptSpec)
+  
     const imageGenerationResult = await generateImage(env, prompt)
 
     const imagePath = `orderId/${orderLine.orderId}/orderLineId/${payload.orderLineId}/images/image_${payload.index}.png`
