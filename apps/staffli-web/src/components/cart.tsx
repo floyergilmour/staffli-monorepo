@@ -76,7 +76,12 @@ export function Cart() {
                         <p>
                           <p>{item.preferences.title}</p>
                           <p>{item.preferences.theme}</p>
-                          <p className="flex gap-x-1 ">{item.preferences.characters?.map(char => <Badge variant="outline">{char}</Badge>)}</p>
+                          <p className="flex gap-x-1 ">
+                            {Array.isArray(item?.preferences?.characters) &&
+                              item?.preferences?.characters?.map((char) => (
+                                <Badge variant="outline">{char}</Badge>
+                              ))}
+                          </p>
                         </p>
                       </span>
                       <Button
