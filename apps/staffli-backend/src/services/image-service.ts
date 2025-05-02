@@ -18,9 +18,12 @@ export async function imageService(
   envVars: Environment,
   prompt: string
 ) {
+
+  const imageQuality = envVars.IS_PRODUCTION ? "medium" : "low"
+
   const imagePromises = Array(2)
     .fill(null)
-    .map(() => generateImage(envVars, prompt))
+    .map(() => generateImage(envVars, prompt, imageQuality))
   const results = await Promise.allSettled(imagePromises)
   const images = results
     .map((result) => {
