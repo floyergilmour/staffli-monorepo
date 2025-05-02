@@ -38,17 +38,23 @@ export type ImageGenerationResponse = z.infer<
  */
 export async function generateImage(
   envVars: Environment,
-  prompt: string
+  prompt: string,
+  imageQuality: "low" | "medium" | "high" = "medium"
 ): Promise<ImageGenerationResponse> {
   const openai = createOpenAI({
     apiKey: envVars.OPENAI_API_KEY,
   });
   try {
     const sdkResponse = await generateImageSDK({
-      model: openai.image('dall-e-3'),
+      model: openai.image('gpt-image-1'),
       prompt,
       size: "1024x1024",
-      n: 1
+      n: 1,
+      providerOptions: {
+        openai: {
+          quality: imageQuality
+        }
+      }
     })
 
     const parsedResponse = GenerateImageResponseSchema.parse(sdkResponse);
