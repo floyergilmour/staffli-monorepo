@@ -69,7 +69,7 @@ export const coverImageTask = task({
 
       const image_name = `orderId/${payload.orderId}/orderLineId/${payload.orderLineId}/covers/${side}.png`
       const bucketPath = await bucketService.saveToBucket(
-        result.url,
+        result.base64,
         image_name,
         "image/png"
       )
@@ -91,7 +91,7 @@ export const coverImageTask = task({
         .values({
           orderId: orderId,
           orderLineId: payload.orderLineId,
-          originalUrl: result.url,
+          originalUrl: "N/A",
           storageUrl: bucketPath,
           prompt: prompt,
           type: side
@@ -99,7 +99,7 @@ export const coverImageTask = task({
         .onConflictDoUpdate({
           target: [images.orderId, images.orderLineId, images.storageUrl], // Uses composite unique constraint
           set: {
-            originalUrl: result.url,
+            originalUrl: "N/A",
             prompt: prompt,
             type: side
           }
