@@ -30,8 +30,8 @@ const DEFAULT_CART_ITEM: CartItem = {
     title: "",
     theme: "",
     characters: [],
-    style: "simple and fun", // Default style here
-    number_of_images: 24 // Default number here
+    style: "cute and comfy",
+    number_of_images: 24
   },
   product_name: "Målarbok",
   product_id: "0"
