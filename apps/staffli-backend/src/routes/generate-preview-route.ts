@@ -41,7 +41,7 @@ const app = new Hono().post(
           prompt: prompt,
           userId: userId as string,
           preferences: preferences,
-          url: imageGenerationResponse.url,
+          url: imageGenerationResponse.base64,
           image_name: image_name
         })
       }

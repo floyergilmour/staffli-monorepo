@@ -29,7 +29,7 @@ export async function imageService(
       }
       return result.value
     })
-    .filter((img): img is { url: string; prompt: string } => img !== null)
+    .filter((img): img is { base64: string; prompt: string } => img !== null)
 
   if (images.length === 0) {
     throw new Error("Failed to generate any images")
