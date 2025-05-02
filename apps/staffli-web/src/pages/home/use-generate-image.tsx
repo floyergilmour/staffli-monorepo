@@ -37,7 +37,7 @@ async function generatePreviewImages(
 
     throw new Error("An error occurred: Could not generate images")
   }
-  return await response.json()
+  return response.json()
 }
 
 export default function useGenerateImage(): UseMutationResult<
