@@ -72,7 +72,7 @@ importers:
         specifier: 14.2.28
         version: 14.2.28(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       openai:
-        specifier: ^4.96.0
+        specifier: ^4.85.3
         version: 4.96.0(ws@8.18.1)(zod@3.24.2)
       pdf-lib:
         specifier: ^1.17.1
@@ -206,7 +206,7 @@ importers:
         version: 5.5.0(react@18.3.1)
       react-intersection-observer:
         specifier: ^9.16.0
-        version: 9.16.0(react-dom@18.3.1)(react@18.3.1)
+        version: 9.16.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       sonner:
         specifier: ^1.4.41
         version: 1.7.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -7103,7 +7103,7 @@ packages:
     peerDependencies:
       react: '*'
 
-  /react-intersection-observer@9.16.0(react-dom@18.3.1)(react@18.3.1):
+  react-intersection-observer@9.16.0:
     resolution: {integrity: sha512-w9nJSEp+DrW9KmQmeWHQyfaP6b03v+TdXynaoA964Wxt7mdR3An11z4NNCQgL4gKSK7y1ver2Fq+JKH6CWEzUA==}
     peerDependencies:
       react: ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -7111,14 +7111,12 @@ packages:
     peerDependenciesMeta:
       react-dom:
         optional: true
-    dependencies:
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-    dev: false
 
-  /react-is@16.13.1:
   react-is@16.13.1:
     resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
+
+  react-is@18.3.1:
+    resolution: {integrity: sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==}
 
   react-phone-number-input@3.4.11:
     resolution: {integrity: sha512-ypN9hXwUModpngho9brCHLLD40xzb1DKAZFacbF0J+fFaMVLEJo+zul9sZfSRlKehSjpttT4b1pLMcOWXI228g==}
@@ -11426,7 +11424,7 @@ snapshots:
 
   '@types/cors@2.8.17':
     dependencies:
-      '@types/node': 20.17.18
+      '@types/node': 20.17.32
 
   '@types/d3-array@3.2.1': {}
 
@@ -11499,7 +11497,7 @@ snapshots:
 
   '@types/node-fetch@2.6.12':
     dependencies:
-      '@types/node': 20.17.18
+      '@types/node': 20.17.32
       form-data: 4.0.2
 
   '@types/node@18.19.78':
@@ -11513,7 +11511,6 @@ snapshots:
   '@types/node@20.17.32':
     dependencies:
       undici-types: 6.19.8
-    optional: true
 
   '@types/node@22.13.7':
     dependencies:
@@ -12730,7 +12727,7 @@ snapshots:
   engine.io@6.6.4:
     dependencies:
       '@types/cors': 2.8.17
-      '@types/node': 20.17.18
+      '@types/node': 20.17.32
       accepts: 1.3.8
       base64id: 2.0.0
       cookie: 0.7.2
@@ -15172,7 +15169,7 @@ snapshots:
       '@protobufjs/path': 1.1.2
       '@protobufjs/pool': 1.1.0
       '@protobufjs/utf8': 1.1.0
-      '@types/node': 20.17.18
+      '@types/node': 20.17.32
       long: 5.3.1
 
   punycode@2.3.1: {}
@@ -15261,6 +15258,12 @@ snapshots:
   react-icons@5.5.0(react@18.3.1):
     dependencies:
       react: 18.3.1
+
+  react-intersection-observer@9.16.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+    dependencies:
+      react: 18.3.1
+    optionalDependencies:
+      react-dom: 18.3.1(react@18.3.1)
 
   react-is@16.13.1: {}
 
