@@ -1,6 +1,6 @@
 import { z } from "zod"
 import { createOpenAI } from '@ai-sdk/openai';
-import { experimental_generateImage as generateImageSDK } from 'ai';
+import { experimental_generateImage as generateImageSDK, generateObject, generateText as generateTextSDK } from 'ai';
 
 import { Environment } from "../env"
 import { OpenAIError } from "../errors/OpenAiError"
@@ -125,3 +125,55 @@ export async function generateImage(
     )
   }
 }
+
+/**
+ * Generates a single text completion using the OpenAI API.
+ * 
+ * @param envVars - Environment variables including the OpenAI API key.
+ * @param prompt - The input prompt used to guide the text generation.
+ * @returns A promise resolving to a single generated text string (which does not include the original prompt).
+ */
+export async function generateText(envVars: Environment, prompt: string): Promise<string> {
+  console.log("Received prompt:", prompt)
+
+  const openai = createOpenAI({
+    apiKey: envVars.OPENAI_API_KEY,
+  })
+  
+  const { text } = await generateTextSDK({
+    model: openai('gpt-4o-mini'),
+    prompt,
+  });
+
+  console.log("Generated text:", text)
+  return text
+}
+
+/**
+ * Generates a list of text prompts using a prompt and the OpenAI API with structured output.
+ * 
+ * @param envVars - Environment variables including the OpenAI API key.
+ * @param prompt - The input prompt used to guide the structured text generation.
+ * @returns A promise resolving to an array of generated text prompts.
+ */
+export async function generateTextArray(envVars: Environment, prompt: string): Promise<string[]> {
+  console.log("Received prompt:", prompt)
+  
+  const openai = createOpenAI({
+    apiKey: envVars.OPENAI_API_KEY,
+  })
+  
+  const result = await generateObject({
+    model: openai('gpt-4o-mini', {
+      structuredOutputs: true,
+    }),
+    schema: z.object({
+      prompts: z.array(z.string()),
+    }),
+    prompt
+  })
+  
+  console.log("Generated structured text", JSON.stringify(result.object, null, 2))
+  return result.object.prompts
+}
+
