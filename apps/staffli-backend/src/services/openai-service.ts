@@ -44,16 +44,15 @@ export async function generateImage(
     apiKey: envVars.OPENAI_API_KEY,
   });
   try {
-    console.log("Generating image with prompt:", prompt)
     const sdkResponse = await generateImageSDK({
       model: openai.image('dall-e-3'),
       prompt,
       size: "1024x1024",
       n: 1
-    });
+    })
 
     const parsedResponse = GenerateImageResponseSchema.parse(sdkResponse);
-    const responseData = parsedResponse.images[0];
+    const responseData = parsedResponse.images[0]
 
     return { prompt, base64: responseData.base64 }
 
