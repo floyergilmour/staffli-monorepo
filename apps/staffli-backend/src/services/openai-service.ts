@@ -1,33 +1,31 @@
-import OpenAI from "openai"
 import { z } from "zod"
+import { createOpenAI } from '@ai-sdk/openai';
+import { experimental_generateImage as generateImageSDK } from 'ai';
+
 import { Environment } from "../env"
 import { OpenAIError } from "../errors/OpenAiError"
-import * as HttpStatusCodes from "stoker/http-status-codes";
+import * as HttpStatusCodes from "stoker/http-status-codes"
+
+const ImageDataSchema = z.object({
+  base64: z.string(),
+  mimeType: z.string().optional()
+});
+
+// AI SDK internal response structure
+const GenerateImageResponseSchema = z.object({
+  images: z.array(ImageDataSchema).nonempty(),
+  warnings: z.array(z.string()).optional(),
+  responses: z.array(z.any())
+});
 
 const ImageGenerationResponseSchema = z.object({
-  url: z.string(),
-  prompt: z.string()
-})
+    base64: z.string(),
+    prompt: z.string()
+  })
 
 export type ImageGenerationResponse = z.infer<
   typeof ImageGenerationResponseSchema
 >
-
-/**
- * Creates an OpenAI client instance using the API key from environment variables.
- * Throws an error if the API key is not configured.
- *
- * @returns {OpenAI} An instance of the OpenAI client.
- */
-function createOpenAIClient(apiKey: string) {
-  return new OpenAI({
-    apiKey: apiKey,
-    maxRetries: 3, // Add retries for transient errors
-    timeout: 30000 // 30 second timeout
-  })
-}
-
-export type OpenAiClient = ReturnType<typeof createOpenAIClient>
 
 /**
  * Generates an image based on the provided prompt using the OpenAI API.
@@ -35,40 +33,30 @@ export type OpenAiClient = ReturnType<typeof createOpenAIClient>
  *
  * @param envVars - The environment variables.
  * @param {string} prompt - The prompt to generate the image from.
- * @returns {Promise<{ url: string, prompt: string }>} A promise that resolves to an object containing the image URL and the prompt.
+ * @returns {Promise<{ url: Uint8Array, prompt: string }>} A promise that resolves to an object containing the image URL and the prompt.
  * @throws Will throw an error if the image generation fails or if there are issues with the API request.
  */
 export async function generateImage(
   envVars: Environment,
   prompt: string
 ): Promise<ImageGenerationResponse> {
-  const openai = createOpenAIClient(envVars.OPENAI_API_KEY)
+  const openai = createOpenAI({
+    apiKey: envVars.OPENAI_API_KEY,
+  });
   try {
-    const response = await openai.images.generate({
-      model: "dall-e-3",
-      prompt: prompt,
-      n: 1,
+    console.log("Generating image with prompt:", prompt)
+    const sdkResponse = await generateImageSDK({
+      model: openai.image('dall-e-3'),
+      prompt,
       size: "1024x1024",
-      quality: "standard"
-    })
+      n: 1
+    });
 
-    console.log("OpenAI API Response status:", response.created)
+    const parsedResponse = GenerateImageResponseSchema.parse(sdkResponse);
+    const responseData = parsedResponse.images[0];
 
-    // Ensuring we have a valid URL
-    if (!response.data?.[0]?.url) {
-      throw new Error("Failed to generate image: No URL returned")
-    }
+    return { prompt, base64: responseData.base64 }
 
-    const imageUrl = response.data[0].url
-    console.log(
-      "Successfully generated image URL:",
-      imageUrl.substring(0, 50) + "..."
-    )
-
-    return {
-      url: imageUrl,
-      prompt
-    }
   } catch (error: unknown) {
     const err = error as any
     console.error("OpenAI Image Generation Error Details:", {
@@ -125,6 +113,10 @@ export async function generateImage(
     }
 
     // If no specific error was caught, throw a generic error with any available details
-    throw new OpenAIError("OpenAIError", "Failed to generate image", HttpStatusCodes.INTERNAL_SERVER_ERROR)
+    throw new OpenAIError(
+      "OpenAIError",
+      "Failed to generate image",
+      HttpStatusCodes.INTERNAL_SERVER_ERROR
+    )
   }
 }
