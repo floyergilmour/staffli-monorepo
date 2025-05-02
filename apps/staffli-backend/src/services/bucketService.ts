@@ -48,8 +48,6 @@ export class BucketService {
       await file.save(Buffer.from(buffer), {
         metadata: {
           contentType: contentType,
-          "custom-image-url":
-            typeof resourceUrl === "string" ? resourceUrl : undefined,
           "custom-image_name": saveToPathName,
           "custom-created_at": new Date().toISOString()
         }
