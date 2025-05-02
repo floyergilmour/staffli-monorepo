@@ -173,7 +173,7 @@ export async function generateTextArray(envVars: Environment, prompt: string): P
     prompt
   })
   
-  console.log("Generated structured text", JSON.stringify(result.object, null, 2))
+  console.log("Generated text array", JSON.stringify(result.object, null, 2))
   return result.object.prompts
 }
 
