@@ -23,8 +23,18 @@ export class BucketService {
     try {
       let buffer: ArrayBuffer
       if (typeof resourceUrl === "string") {
-        const response = await fetch(resourceUrl)
-        buffer = await response.arrayBuffer()
+        const isBase64 = resourceUrl.startsWith("data:") || /^[A-Za-z0-9+/=]+$/.test(resourceUrl.slice(0, 100));
+
+        if (isBase64) {
+          const base64String = resourceUrl.startsWith("data:")
+            ? resourceUrl.split(",")[1]
+            : resourceUrl;
+      
+          buffer = Uint8Array.from(Buffer.from(base64String, "base64")).buffer;
+        } else {
+          const response = await fetch(resourceUrl);
+          buffer = await response.arrayBuffer();
+        }
       } else if (resourceUrl instanceof Uint8Array) {
         //@ts-ignore
         // TODO: Fix this type shit
