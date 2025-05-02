@@ -162,6 +162,7 @@ export default function CreateBookForm(props: Props) {
             title: isTestEnv() ? "Donny" : "",
             theme: isTestEnv() ? "Rymden" : "",
             characters: isTestEnv() ? ["Enhörningar"] : [],
+            style: "cute and comfy",
             number_of_images: 24
           }
         }
