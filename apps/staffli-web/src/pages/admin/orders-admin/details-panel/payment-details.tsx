@@ -8,7 +8,7 @@ import {
 import { Badge } from "@staffli/ui/components/badge"
 import { prettyCurrency } from "@staffli/commons/utils/currency"
 import { prettyDate } from "@staffli/commons/utils/date"
-import { Payment } from "@staffli/staffli-backend/src/db/schema/payment"
+import { Payment } from "@staffli/staffli-backend/src/db/schema/payment.ts"
 import { prettyName } from "@staffli/commons/utils/string"
 
 type Props = {

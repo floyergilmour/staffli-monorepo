@@ -6,7 +6,7 @@ import {
   CardTitle
 } from "@staffli/ui/components/card"
 import { Badge } from "@staffli/ui/components/badge"
-import { getStatusColor } from "../page.tsx"
+import { getStatusColor } from "../orders-admin-page.tsx"
 import { prettyDate } from "@staffli/commons/utils/date"
 import { prettyCurrency } from "@staffli/commons/utils/currency"
 import { Order } from "@staffli/staffli-backend/src/db/schema/orders.ts"

@@ -1,6 +1,6 @@
 import { useQuery, UseQueryResult } from "@tanstack/react-query"
 import { hcWithType } from "@staffli/staffli-backend/src/hono-client.ts"
-import { ApiError } from "../../errors/ApiError.ts"
+import { ApiError } from "../../../errors/ApiError.ts"
 import { EnrichedOrder, enrichedOrderSchema } from "@staffli/staffli-backend/src/external-schemas/enriched-order.ts"
 import { z } from "zod"
 

@@ -385,9 +385,8 @@ const MultipleSelector = React.forwardRef<
           }}
         >
           <div className="flex gap-x-1 items-center">
-            <span>Lägg till</span>
+            <span>klicka eller tryck enter för att lägg till</span>
             <Badge>{inputValue}</Badge>
-            <span>klicka/tryck enter</span>
           </div>
         </CommandItem>
       )
@@ -449,7 +448,7 @@ const MultipleSelector = React.forwardRef<
           commandProps?.onKeyDown?.(e)
         }}
         className={cn(
-          "h-auto overflow-visible bg-transparent",
+          "h-auto overflow-visible",
           commandProps?.className
         )}
         shouldFilter={
