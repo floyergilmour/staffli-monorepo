@@ -27,7 +27,11 @@ export default function CartSummary() {
               <h3 className="font-medium">{item.product_name}</h3>
               <h3 className="font-medium">{item.preferences.title}</h3>
               <h3 className="font-medium">{item.preferences.theme}</h3>
-              <h3 className="flex gap-x-1 font-medium">{item.preferences.characters?.map(char => <Badge variant="outline">{char}</Badge>)}</h3>
+              <h3 className="flex gap-x-1 font-medium">
+                {item.preferences.characters?.map((char, idx) => (
+                  <Badge key={`${char}-${idx}`} variant="outline">{char}</Badge>
+                ))}
+              </h3>
             </div>
             <p className="text-sm text-gray-500">
               {item.quantity} x{" "}
