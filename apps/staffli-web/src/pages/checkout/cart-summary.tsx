@@ -11,7 +11,7 @@ import { prettyCurrency } from "@staffli/commons/utils/currency"
 import { Badge } from "@staffli/ui/components/badge"
 
 export default function CartSummary() {
-  const { totalAmount, items } = useCartStore()
+  const { totalGrossAmount, items } = useCartStore()
   return (
     <Card className="w-full max-w-md h-fit">
       <CardHeader>
@@ -44,7 +44,7 @@ export default function CartSummary() {
       <CardFooter className="flex justify-between items-center">
         <h3 className="text-lg font-semibold">Summa</h3>
         <p className="text-lg font-bold">
-          {prettyCurrency(totalAmount() / 100, items[0]?.currency)}
+          {prettyCurrency(totalGrossAmount() / 100, items[0]?.currency)}
         </p>
       </CardFooter>
     </Card>

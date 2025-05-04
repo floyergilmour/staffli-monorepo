@@ -9,7 +9,7 @@ export interface CartStore {
 
   // Computed values
   totalQuantity: () => number
-  totalAmount: () => number
+  totalGrossAmount: () => number
 
   // Actions
   addToCart: (item: CartItem) => void
@@ -40,7 +40,7 @@ const useCartStore = create<CartStore>()(
       totalQuantity: () => {
         return get().items.reduce((sum, item) => sum + item.quantity, 0)
       },
-      totalAmount: () => {
+      totalGrossAmount: () => {
         return get().items.reduce(
           (sum, item) => sum + item.quantity * item.price,
           0
