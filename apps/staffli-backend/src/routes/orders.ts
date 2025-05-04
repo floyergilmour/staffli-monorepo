@@ -16,9 +16,9 @@ import { stripeClient } from "../clients/stripe-client"
 import { configure } from "@trigger.dev/sdk/v3"
 import { OrderError } from "../errors/OrderError"
 import { fromStripePaymentStatus, NewPayment, payments } from "../db/schema/payment"
-import generatePromptFromPreferences from "@staffli/commons/utils/prompt-generator"
 import { OrdersService } from "../services/ordersService"
 import { NewPreference, preferences } from "../db/schema/preferences"
+import { generateText } from "../services/openai-service"
 
 const FIFTEEN_SECONDS: number = 1 * 1000 * 15
 
@@ -91,11 +91,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
         for (let cartIndex = 0; cartIndex < cartItems.length; cartIndex++) {
           const item = cartItems[cartIndex]
 
-          const prompt = generatePromptFromPreferences({
-            characters: item.preferences.characters,
-            theme: item.preferences.theme,
-            style: item.preferences.style,
-          })
+          const prompt = await generateText(c.env, `Translate the following text to English: Miljö(er): ${item.preferences.theme} | Karaktär(er): ${item.preferences.characters} | Stil: ${item.preferences.style}`)
 
           const [order_line] = await tx
             .insert(order_lines)

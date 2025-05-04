@@ -5,7 +5,7 @@ import {
   PreferenceProperties
 } from "../db/schema/preferences"
 import { images } from "../db/schema/images"
-import { generateImage } from "../services/openai-service"
+import { generateImage, generateText } from "../services/openai-service"
 import { Environment } from "../env"
 import { database } from "../db"
 import { BucketService } from "../services/bucketService"
@@ -63,13 +63,22 @@ export const coverImageTask = task({
     let frontCoverUrl: string | null = null
     let backCoverUrl: string | null = null
 
+    const translatedPreferences = await generateText(env, `Translate the following text to English: Miljö(er): ${preferences.data.theme} | Karaktär(er): ${preferences.data.characters}`)
+    const frontCoverPrompt = `Create a prompt for an image fulfilling these preferences: ${translatedPreferences}. Get everything in one image. Keep the language simple and practical, avoid being abstract or poetic. This should be the last sentence of each prompt: "The style is ${preferences.data.style}, with bold and playful colors that really pop!"`
+    const backCoverPrompt = `Create a prompt for an image fulfilling these preferences: ${translatedPreferences}, except exclude all characters and only include tracks or traces of them, when possible. Get everything else in one image. Keep the language simple and practical, avoid being abstract or poetic. This should be the last sentence of each prompt: "The style is ${preferences.data.style}, with bold and playful colors that really pop!"`
+    
+    const prompts = {
+      "front_cover": await generateText(env, frontCoverPrompt),
+      "back_cover": await generateText(env, backCoverPrompt)
+    }
+    
     for (const side of ["front_cover", "back_cover"] as const) {
-      const prompt = `Create the an image in bold and playful colors with the following characters ${preferences.data.characters}. They should be in a ${preferences.data.theme} setting. Make it ${preferences.data.style} and suitable for children. Don't be shy on the colors, make it really pop!`
+      const prompt = prompts[side]
       const result = await generateImage(env, prompt)
 
       const image_name = `orderId/${payload.orderId}/orderLineId/${payload.orderLineId}/covers/${side}.png`
       const bucketPath = await bucketService.saveToBucket(
-        result.url,
+        result.base64,
         image_name,
         "image/png"
       )
@@ -91,7 +100,7 @@ export const coverImageTask = task({
         .values({
           orderId: orderId,
           orderLineId: payload.orderLineId,
-          originalUrl: result.url,
+          originalUrl: "N/A",
           storageUrl: bucketPath,
           prompt: prompt,
           type: side
@@ -99,7 +108,7 @@ export const coverImageTask = task({
         .onConflictDoUpdate({
           target: [images.orderId, images.orderLineId, images.storageUrl], // Uses composite unique constraint
           set: {
-            originalUrl: result.url,
+            originalUrl: "N/A",
             prompt: prompt,
             type: side
           }

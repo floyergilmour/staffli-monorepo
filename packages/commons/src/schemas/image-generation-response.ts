@@ -1,7 +1,7 @@
 import { z } from "zod"
 
 const ImageGenerationResponseSchema = z.object({
-  url: z.string(),
+  base64: z.string(),
   prompt: z.string()
 })
 

@@ -24,7 +24,7 @@ export function PreviewImages(props: { images: ImageGenerationResponse[] }) {
                 <div className="p-1">
                   <AspectRatio ratio={1}>
                     <img
-                      src={image.url}
+                      src={`data:image/png;base64,${image.base64}`}
                       alt={`Coloring page ${index + 1}`}
                       className="rounded-lg object-cover w-full h-full"
                     />

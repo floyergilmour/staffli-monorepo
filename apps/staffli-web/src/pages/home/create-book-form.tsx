@@ -30,8 +30,8 @@ const DEFAULT_CART_ITEM: CartItem = {
     title: "",
     theme: "",
     characters: [],
-    style: "simple and fun", // Default style here
-    number_of_images: 24 // Default number here
+    style: "cute and comfy",
+    number_of_images: 24
   },
   product_name: "Målarbok",
   product_id: "0"
@@ -94,13 +94,12 @@ const InputWithDescription = ({
               />
             </FormControl>
             <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>
-              <div className="flex gap-x-2">
-                <text>Exempel</text>
-                {
-                  description.examples
-                    .map((item) => <Badge variant="outline">{ item}</Badge>)
-                }
-              </div>
+              <span className="flex gap-x-2 items-center">
+                Exempel
+                {description.examples.map((item, idx) => (
+                  <Badge key={item + idx} variant="outline">{item}</Badge>
+                ))}
+              </span>
             </FormDescription>
           </div>
     </div>
@@ -131,13 +130,15 @@ const MultiSelector = ({ setValue, characters}: {characters: string[], setValue:
           creatable
         />
         <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>
-          <div className="flex gap-x-2">
-            <text>Exempel</text>
+          <span className="flex gap-x-2 items-center">
+            Exempel
             {
               ["dinosaurier", "prinsessor", "enhörningar"]
-                .map((item) => <Badge variant="outline">{ item}</Badge>)
+                .map((item, idx) => (
+                  <Badge key={item + idx} variant="outline">{item}</Badge>
+                ))
             }
-          </div>
+          </span>
         </FormDescription>
       </div>
     </div>
@@ -161,7 +162,7 @@ export default function CreateBookForm(props: Props) {
             title: isTestEnv() ? "Donny" : "",
             theme: isTestEnv() ? "Rymden" : "",
             characters: isTestEnv() ? ["Enhörningar"] : [],
-            style: isTestEnv() ? "simple and fun" : "",
+            style: "cute and comfy",
             number_of_images: 24
           }
         }

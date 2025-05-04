@@ -16,9 +16,9 @@ export const usePreviewStore = create<ImageStore>((set) => ({
       images: [...state.images, ...image]
     })),
 
-  removeImage: (url) =>
+  removeImage: (base64) =>
     set((state) => ({
-      images: state.images.filter((img) => img.url !== url)
+      images: state.images.filter((img) => img.base64 !== base64)
     })),
 
   clearImages: () => set({ images: [] })

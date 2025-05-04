@@ -21,10 +21,20 @@ export class BucketService {
     contentType: "image/png" | "application/pdf"
   ): Promise<string> {
     try {
-      let buffer: ArrayBuffer
+      let buffer: ArrayBuffer | Uint8Array
       if (typeof resourceUrl === "string") {
-        const response = await fetch(resourceUrl)
-        buffer = await response.arrayBuffer()
+        const isBase64 = resourceUrl.startsWith("data:") || /^[A-Za-z0-9+/=]+$/.test(resourceUrl.slice(0, 100));
+
+        if (isBase64) {
+          const base64String = resourceUrl.startsWith("data:")
+            ? resourceUrl.split(",")[1]
+            : resourceUrl;
+      
+            buffer = Buffer.from(base64String, "base64"); 
+        } else {
+          const response = await fetch(resourceUrl);
+          buffer = await response.arrayBuffer();
+        }
       } else if (resourceUrl instanceof Uint8Array) {
         //@ts-ignore
         // TODO: Fix this type shit
@@ -35,11 +45,13 @@ export class BucketService {
 
       const file = this.client.bucket.file(saveToPathName)
 
-      await file.save(Buffer.from(buffer), {
+      const binaryBuffer = buffer instanceof ArrayBuffer
+        ? Buffer.from(buffer)
+        : Buffer.from(buffer.buffer, buffer.byteOffset, buffer.byteLength);
+
+      await file.save(binaryBuffer, {
         metadata: {
           contentType: contentType,
-          "custom-image-url":
-            typeof resourceUrl === "string" ? resourceUrl : undefined,
           "custom-image_name": saveToPathName,
           "custom-created_at": new Date().toISOString()
         }
