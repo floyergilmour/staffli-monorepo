@@ -6,7 +6,6 @@ import { CartItem } from "@staffli/commons/schemas/cart-item"
 export interface CartStore {
   // State
   items: CartItem[]
-  quantity: number
 
   // Computed values
   totalQuantity: () => number
@@ -16,7 +15,6 @@ export interface CartStore {
   addToCart: (item: CartItem) => void
   removeFromCart: (index: number) => void
   clearCart: () => void
-  setQuantity: (value: number) => void
 }
 
 const arePreferencesEqual = (p1: PreferenceProperties, p2: PreferenceProperties): boolean => {
@@ -37,7 +35,6 @@ const useCartStore = create<CartStore>()(
     (set, get) => ({
       // Initial state
       items: [],
-      quantity: 1,
 
       // Computed values
       totalQuantity: () => {
@@ -81,10 +78,6 @@ const useCartStore = create<CartStore>()(
           quantity: 1
         })),
 
-      setQuantity: (value) =>
-        set(() => ({
-          quantity: Math.min(1, value) // Ensure quantity is at least 1
-        }))
     }),
     {
       name: "cart-storage", // unique name for localStorage key
