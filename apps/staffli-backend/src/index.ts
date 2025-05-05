@@ -9,6 +9,7 @@ import { ENV_VARS, Environment } from "./env"
 import { cors } from "hono/cors"
 import { onError } from "stoker/middlewares"
 import { requestId } from 'hono/request-id'
+import contact_emails from "./routes/contact-emails"
 
 const MAIN_DOMAIN = "staffli.se"
 const isProduction = (env: Environment) => {
@@ -76,6 +77,7 @@ const app = new Hono()
   //   }
   //   return c.json(images)
   // })
+  .route("/contact_emails", contact_emails)
   .onError(onError)
 
 export default app
