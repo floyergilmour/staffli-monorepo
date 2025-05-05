@@ -1,14 +1,15 @@
 import { Hono } from "hono"
+import { cors } from "hono/cors"
+import { onError } from "stoker/middlewares"
+import { requestId } from 'hono/request-id'
+
+import { ENV_VARS, Environment } from "./env"
 import generatePreviewRoute from "./routes/generate-preview-route"
 import previews from "./routes/previews"
 import orders from "./routes/orders"
 import status from "./routes/status"
 import stripeWebhook from "./routes/stripe-webhook"
 import payments from "./routes/payments"
-import { ENV_VARS, Environment } from "./env"
-import { cors } from "hono/cors"
-import { onError } from "stoker/middlewares"
-import { requestId } from 'hono/request-id'
 import contact_emails from "./routes/contact-emails"
 
 const MAIN_DOMAIN = "staffli.se"
