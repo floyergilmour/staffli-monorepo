@@ -2,14 +2,11 @@ import { zValidator } from "@hono/zod-validator"
 import { Hono } from "hono"
 import { ENV_VARS, Environment } from "../env"
 import {
-  insertShippingAddressSchema,
   shipping_addresses
 } from "../db/schema/shipping_address"
-import { insertOrderSchema, orders } from "../db/schema/orders"
+import { orders } from "../db/schema/orders"
 import { order_lines } from "../db/schema/order_lines"
-import { CartItemSchema } from "@staffli/commons/schemas/cart-item"
 import { database } from "../db"
-import { z } from "zod"
 import { coverImageTask } from "../trigger/cover-image-task"
 import { createPaymentService } from "../services/stripe"
 import { stripeClient } from "../clients/stripe-client"
@@ -19,6 +16,7 @@ import { fromStripePaymentStatus, NewPayment, payments } from "../db/schema/paym
 import { OrdersService } from "../services/ordersService"
 import { NewPreference, preferences } from "../db/schema/preferences"
 import { generateText } from "../services/openai-service"
+import { OrderRequestSchema } from "@staffli/commons/schemas/order-request"
 
 const FIFTEEN_SECONDS: number = 1 * 1000 * 15
 
@@ -26,14 +24,10 @@ const app = new Hono<{ Bindings: Environment }>().post(
   "/",
   zValidator(
     "json",
-    z.object({
-      userId: insertOrderSchema.shape.userId,
-      cartItems: z.array(CartItemSchema),
-      shippingAddress: insertShippingAddressSchema
-    })
+    OrderRequestSchema
   ),
   async (c) => {
-    const { cartItems, shippingAddress, userId } = c.req.valid("json")
+    const { items, shippingAddress, userId, totalNetAmount } = c.req.valid("json")
 
     configure({
       accessToken: c.env.TRIGGER_SECRET_KEY
@@ -44,11 +38,8 @@ const app = new Hono<{ Bindings: Environment }>().post(
     const db = database(c.env.DATABASE_URL)
 
     try {
-      const amount: number = cartItems.reduce(
-        (sum, item) => sum + item.quantity * item.price,
-        0
-      )
-      const currency = cartItems[0].currency
+      const amount: number = totalNetAmount
+      const currency = items[0].currency
 
       const { orderId, paymentIntent } = await db.transaction(async (tx) => {
         const [order] = await tx
@@ -88,8 +79,8 @@ const app = new Hono<{ Bindings: Environment }>().post(
           throw new OrderError("MissingOrder", "Failed to create order", 400)
         }
 
-        for (let cartIndex = 0; cartIndex < cartItems.length; cartIndex++) {
-          const item = cartItems[cartIndex]
+        for (let cartIndex = 0; cartIndex < items.length; cartIndex++) {
+          const item = items[cartIndex]
 
           const prompt = await generateText(c.env, `Translate the following text to English: Miljö(er): ${item.preferences.theme} | Karaktär(er): ${item.preferences.characters} | Stil: ${item.preferences.style}`)
 

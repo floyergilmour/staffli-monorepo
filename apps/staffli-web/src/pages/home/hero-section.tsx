@@ -5,6 +5,10 @@ import { useIsMobile } from "@staffli/ui/hooks/use-mobile"
 
 function ImageSection() {
   return (
+    <div className="space-y-6">
+      <div className="hidden text-2xl py-2 px-5 rounded-sm text-center bg-primary text-primary-foreground shadow-2xl md:block w-fit mx-auto">
+        Just nu - 60 % rabatt på bok 2 och uppåt!
+      </div>
     <div className="relative mx-auto max-w-sm md:max-w-non§e">
       <div className="relative rounded-2xl bg-white shadow-lg">
         <img
@@ -34,6 +38,7 @@ function ImageSection() {
         />
       </div>
     </div>
+    </div>
   )
 }
 
@@ -51,8 +56,8 @@ function TextSection() {
         </div>
       </h1>
       <p className="text-xl text-muted-foreground">
-        Upptäck lugnet som bara en personlig målarbok kan ge -
-        för både stora och små.
+        Upptäck lugnet som bara en personlig målarbok kan ge - för både stora
+        och små.
       </p>
     </>
   )

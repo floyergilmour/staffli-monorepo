@@ -2,6 +2,7 @@ import { create } from "zustand"
 import { persist } from "zustand/middleware"
 import { PreferenceProperties } from "@staffli/staffli-backend/src/db/schema/preferences.ts"
 import { CartItem } from "@staffli/commons/schemas/cart-item"
+import { discountStrategies } from "@staffli/commons/utils/discount"
 
 export interface CartStore {
   // State
@@ -10,6 +11,8 @@ export interface CartStore {
   // Computed values
   totalQuantity: () => number
   totalGrossAmount: () => number
+  totalNetAmount: () => number
+  totalDiscountAmount: () => number
 
   // Actions
   addToCart: (item: CartItem) => void
@@ -45,6 +48,12 @@ const useCartStore = create<CartStore>()(
           (sum, item) => sum + item.quantity * item.price,
           0
         )
+      },
+      totalNetAmount: () => {
+        return get().totalGrossAmount() - get().totalDiscountAmount()
+      },
+      totalDiscountAmount: () => {
+        return discountStrategies.xPercentDiscountAfterYItems(get().items, 0.8, 2, "0")
       },
 
       // Actions
