@@ -18,7 +18,7 @@ export function CustomerTestimonials() {
               name: "Katarina. O",
               role: "Farmor till två",
               content:
-                "Mina barnbarn blev helt överlyckliga över sina målarböcker! Att de kunde få just sina favoritmotiv gjorde det till en riktigt personlig present."
+                "Mina barnbarn blev överlyckliga över sina målarböcker! Att de kunde få just sina favoritmotiv gjorde det till en riktigt personlig present."
             },
             {
               name: "Josefine W.",
