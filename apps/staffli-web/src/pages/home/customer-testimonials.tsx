@@ -16,21 +16,21 @@ export function CustomerTestimonials() {
           {[
             {
               name: "Katarina. O",
-              role: "Farmor till 2",
+              role: "Farmor till två",
               content:
-                "Mina barnbarn älskade denna målarbok! Den är perfekt för deras ålder och de kan inte sluta färglägga. Jag älskar att se deras kreativitet blomstra."
+                "Mina barnbarn blev helt överlyckliga över sina målarböcker! Att de kunde få just sina favoritmotiv gjorde det till en riktigt personlig present."
+            },
+            {
+              name: "Josefine W.",
+              role: "Hobbyfärgläggare",
+              content:
+                "Jag beställde en bok med mitt favorittema och det blev precis rätt. Att få färglägga något som känns personligt gör hela stunden mer meningsfull. Det har blivit min dagliga paus från allt brus."
             },
             {
               name: "Jacky. H",
               role: "Pappa",
               content:
-                "Min dotter älskade att färglägga dessa sidor! De är så detaljerade och roliga. Jag rekommenderar starkt denna bok till alla föräldrar."
-            },
-            {
-              name: "Josefine W.",
-              role: "Gudmor",
-              content:
-                "Passade perfekt till mina gudbarns födelsedag! De älskade att färglägga och jag älskade att se dem ha så roligt. Tack för en fantastisk produkt!"
+                "Det här var en fullträff. Min dotter fastnade direkt för målarboken och ville inte sluta. Högsta betyg från både henne och mig!"
             }
           ].map((testimonial, index) => (
             <div
