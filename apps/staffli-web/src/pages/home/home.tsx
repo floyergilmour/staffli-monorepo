@@ -39,7 +39,7 @@ export default function Home() {
       <div className="min-h-[calc(100vh-65px)] flex flex-col justify-between gap-y-8">
         <div className="min-w-6xl flex flex-col items-center justify-center space-y-8 mx-2 md:mx-0 my-20">
               <CardTitle className="text-3xl font-bold text-center text-foreground">
-              Vägen till dina drömmars målarbok
+              Så här går det till
               </CardTitle>
             <Steps />
           </div>
