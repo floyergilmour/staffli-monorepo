@@ -13,7 +13,7 @@ export const usePreviewStore = create<ImageStore>((set) => ({
 
   setImages: (image) =>
     set((state) => ({
-      images: [...state.images, ...image]
+      images: [...image, ...state.images]
     })),
 
   removeImage: (base64) =>
