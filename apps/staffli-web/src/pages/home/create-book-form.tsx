@@ -184,7 +184,7 @@ export default function CreateBookForm(props: Props) {
     if(isPending){
       buttonText = "Blandar färger"
     } else {
-      buttonText = "Förhandsgranska bilder"
+      buttonText = "Skapa exempelbilder"
     }
   } else {
     buttonText = "Fyll i formuläret för att förhandsgranska"

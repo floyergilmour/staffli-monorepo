@@ -50,7 +50,7 @@ export default function Home() {
               <CardTitle className="text-3xl font-bold text-center text-foreground">
                 {isLoading ?
                   <span className="flex items-center justify-center gap-x-3">
-                    <text>Skapar testbilder</text>
+                    <text>Skapar exempelbilder</text>
                     <Wand2/>
                   </span> :
                   "Skapa din unika målarbok"
