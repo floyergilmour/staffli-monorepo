@@ -17,7 +17,7 @@ const app = new Hono<{ Bindings: Environment }>().post(
       const resend = new Resend(env.RESEND_API_KEY);
 
       const html = `
-        <h2>Nytt meddelande fr\u00e5n kontaktformul\u00e4ret</h2>
+        <h2>Nytt meddelande från kontaktformuläret</h2>
         <p><strong>Email:</strong> ${email}</p>
         <p><strong>Telefon:</strong> ${phone}</p>
         <p><strong>Meddelande:</strong></p>
@@ -25,8 +25,9 @@ const app = new Hono<{ Bindings: Environment }>().post(
       `;
 
       const { error } = await resend.emails.send({
-        from: "Staffli <hej@staffli.se>",
+        from: `Staffli Web <hej@staffli.se>`,
         to: ["hej@staffli.se"],
+        bcc: ["axel.norell@gmail.com", "dieu.donny.ho@gmail.com"],
         subject: "Nytt meddelande från kontaktformuläret",
         html
       });
