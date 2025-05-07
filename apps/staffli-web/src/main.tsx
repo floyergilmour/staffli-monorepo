@@ -32,7 +32,10 @@ if (!rootElement.innerHTML) {
     <AuthProvider authUrl={import.meta.env.VITE_AUTH_URL!}>
     <StrictMode>
       <PostHogProvider client={posthog}>
-        <Toaster richColors={true} position="bottom-center" />
+        <Toaster
+          closeButton={true}
+          position="bottom-center"
+          />
         <RouterProvider router={router} />
       </PostHogProvider>
     </StrictMode>
