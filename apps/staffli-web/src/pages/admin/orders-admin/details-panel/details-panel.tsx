@@ -50,11 +50,13 @@ export function DetailsPanel(props: Props) {
         </TabsContent>
 
         <TabsContent value="shipping">
-          <ShippingDetails shippingAddress={enrichedOrders.shippingAddress} />
+          {enrichedOrders.shippingAddress && (
+            <ShippingDetails shippingAddress={enrichedOrders.shippingAddress} />
+          )}
         </TabsContent>
 
         <TabsContent value="payment">
-          <PaymentDetails payment={enrichedOrders.payment} />
+          {enrichedOrders.payment && <PaymentDetails payment={enrichedOrders.payment} />}
         </TabsContent>
       </Tabs>
     </div>

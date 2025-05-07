@@ -13,8 +13,8 @@ export const enrichedOrderSchema = z.object({
       images: z.array(selectImagesSchema)
     })
   ),
-  shippingAddress: selectShippingAddressSchema,
-  payment: selectPaymentSchema
+  shippingAddress: z.nullable(selectShippingAddressSchema),
+  payment: z.nullable(selectPaymentSchema)
 })
 
 export type EnrichedOrder = z.infer<typeof enrichedOrderSchema>
