@@ -2,21 +2,22 @@ import { create } from "zustand"
 import { persist } from "zustand/middleware"
 import { PreferenceProperties } from "@staffli/staffli-backend/src/db/schema/preferences.ts"
 import { CartItem } from "@staffli/commons/schemas/cart-item"
+import { discountStrategies } from "@staffli/commons/utils/discount"
 
 export interface CartStore {
   // State
   items: CartItem[]
-  quantity: number
 
   // Computed values
   totalQuantity: () => number
-  totalAmount: () => number
+  totalGrossAmount: () => number
+  totalNetAmount: () => number
+  totalDiscountAmount: () => number
 
   // Actions
   addToCart: (item: CartItem) => void
   removeFromCart: (index: number) => void
   clearCart: () => void
-  setQuantity: (value: number) => void
 }
 
 const arePreferencesEqual = (p1: PreferenceProperties, p2: PreferenceProperties): boolean => {
@@ -37,17 +38,22 @@ const useCartStore = create<CartStore>()(
     (set, get) => ({
       // Initial state
       items: [],
-      quantity: 1,
 
       // Computed values
       totalQuantity: () => {
         return get().items.reduce((sum, item) => sum + item.quantity, 0)
       },
-      totalAmount: () => {
+      totalGrossAmount: () => {
         return get().items.reduce(
           (sum, item) => sum + item.quantity * item.price,
           0
         )
+      },
+      totalNetAmount: () => {
+        return get().totalGrossAmount() - get().totalDiscountAmount()
+      },
+      totalDiscountAmount: () => {
+        return discountStrategies.xPercentDiscountAfterYItems(get().items, 0.8, 2, "0")
       },
 
       // Actions
@@ -81,10 +87,6 @@ const useCartStore = create<CartStore>()(
           quantity: 1
         })),
 
-      setQuantity: (value) =>
-        set(() => ({
-          quantity: Math.min(1, value) // Ensure quantity is at least 1
-        }))
     }),
     {
       name: "cart-storage", // unique name for localStorage key

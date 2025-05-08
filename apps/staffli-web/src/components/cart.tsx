@@ -24,13 +24,13 @@ import { trackEvent } from "../lib/analytics.ts"
 import { Badge } from "@staffli/ui/components/badge"
 
 export function Cart() {
-  const { items, removeFromCart, totalQuantity, totalAmount } = useCartStore()
+  const { items, removeFromCart, totalQuantity, totalNetAmount, totalDiscountAmount } = useCartStore()
 
   const [cartOpen, setCartOpen] = useState(false)
 
   const handleCheckout = () => {
     const checkout = {
-      value: totalAmount(),
+      value: totalNetAmount(),
       currency: items.length > 1 ? items[0].currency : null,
       content_ids: items.map((item) => item.product_id),
       num_items: totalQuantity(),
@@ -107,9 +107,15 @@ export function Cart() {
         {items.length > 0 && (
           <div className="absolute bottom-0 left-0 right-0 p-6 bg-white border-t">
             <div className="flex justify-between mb-4">
+              <span>Rabatt:</span>
+              <span>
+                {prettyCurrency(totalDiscountAmount() / 100, items[0].currency)}
+              </span>
+            </div>
+            <div className="flex justify-between mb-4">
               <span className="font-medium">Summa:</span>
               <span className="font-bold">
-                {prettyCurrency(totalAmount() / 100, items[0].currency)}
+                {prettyCurrency(totalNetAmount() / 100, items[0].currency)}
               </span>
             </div>
             <Link to={checkoutRoute.to}>

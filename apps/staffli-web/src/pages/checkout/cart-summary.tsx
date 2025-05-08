@@ -9,9 +9,10 @@ import { Separator } from "@staffli/ui/components/separator"
 import useCartStore from "../../stores/cart-store.ts"
 import { prettyCurrency } from "@staffli/commons/utils/currency"
 import { Badge } from "@staffli/ui/components/badge"
+import { cn } from "@staffli/ui/lib/utils"
 
 export default function CartSummary() {
-  const { totalAmount, items } = useCartStore()
+  const { totalGrossAmount, totalDiscountAmount, totalNetAmount, items } = useCartStore()
   return (
     <Card className="w-full max-w-md h-fit">
       <CardHeader>
@@ -29,7 +30,9 @@ export default function CartSummary() {
               <h3 className="font-medium">{item.preferences.theme}</h3>
               <h3 className="flex gap-x-1 font-medium">
                 {item.preferences.characters?.map((char, idx) => (
-                  <Badge key={`${char}-${idx}`} variant="outline">{char}</Badge>
+                  <Badge key={`${char}-${idx}`} variant="outline">
+                    {char}
+                  </Badge>
                 ))}
               </h3>
             </div>
@@ -41,11 +44,25 @@ export default function CartSummary() {
         ))}
       </CardContent>
       <Separator className="my-4" />
-      <CardFooter className="flex justify-between items-center">
-        <h3 className="text-lg font-semibold">Summa</h3>
-        <p className="text-lg font-bold">
-          {prettyCurrency(totalAmount() / 100, items[0]?.currency)}
+      <CardFooter className="flex flex-col gap-y-1.5">
+        <div className="flex justify-between items-center w-full">
+        <h3 >Summa före rabatter</h3>
+        <p >
+          {prettyCurrency(totalGrossAmount() / 100, items[0]?.currency)}
         </p>
+        </div>
+        <div className={cn(totalDiscountAmount() ? "text-green-500" : "text-gray-300", "flex justify-between items-center  w-full")}>
+          <h3>Rabatt</h3>
+          <p >
+            {prettyCurrency(totalDiscountAmount() / 100, items[0]?.currency)}
+          </p>
+        </div>
+        <div className="flex justify-between items-center  w-full">
+          <h3 className="text-lg font-semibold">Att betala</h3>
+          <p className="text-lg font-bold">
+            {prettyCurrency(totalNetAmount() / 100, items[0]?.currency)}
+          </p>
+        </div>
       </CardFooter>
     </Card>
   )

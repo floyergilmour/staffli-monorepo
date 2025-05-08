@@ -30,8 +30,17 @@ export const columnsCompressed: ColumnDef<EnrichedOrder>[] = [
   {
     accessorKey: "order.customer",
     header: "Customer",
-    cell: ({ row }) => `${row.original.shippingAddress.first_name} ${row.original.shippingAddress.last_name}`
-  },
+    cell: ({ row }) => {
+
+      const firstName = row.original?.shippingAddress?.first_name
+      const lastName = row.original?.shippingAddress?.last_name
+
+      if (!(firstName && lastName)) {
+        return ""
+      }
+
+      return `${firstName} ${lastName}`
+    }  },
   {
     accessorKey: "order.createdAt",
     header: "Date",

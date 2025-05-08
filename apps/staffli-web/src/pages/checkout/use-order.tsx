@@ -2,12 +2,12 @@ import { useMutation, UseMutationResult } from "@tanstack/react-query"
 import { NewShippingAddress } from "@staffli/staffli-backend/src/db/schema/shipping_address"
 import { toast } from "sonner"
 import useCartStore from "../../stores/cart-store.ts"
-import { CartItem } from "@staffli/commons/schemas/cart-item"
 import { useNavigate } from "@tanstack/react-router"
 import { hcWithType } from "@staffli/staffli-backend/src/hono-client.ts"
 import { Order } from "@staffli/staffli-backend/src/db/schema/orders.ts"
 import { ApiError } from "../../errors/ApiError.ts"
 import posthog from "../../lib/posthog.ts"
+import type { OrderRequest } from "@staffli/commons/schemas/order-request"
 
 export interface OrderCreated {
   orderId: Order["id"]
@@ -16,20 +16,15 @@ export interface OrderCreated {
 }
 
 export async function createOrder(
-  cartItems: CartItem[],
-  shippingAddress: NewShippingAddress
+  orderRequest: OrderRequest
 ): Promise<OrderCreated> {
   try {
-    console.log("createOrder with shippingAddress:", shippingAddress)
+    console.log("createOrder with shippingAddress:", orderRequest.shippingAddress)
 
     const client = hcWithType(import.meta.env.VITE_BASE_API_URL)
     const response = await client.orders.$post(
       {
-        json: {
-          userId: posthog.get_distinct_id(),
-          cartItems: cartItems,
-          shippingAddress: shippingAddress
-        }
+        json: orderRequest
       },
       {
         headers: {
@@ -61,10 +56,21 @@ export default function useOrder(
 ): UseMutationResult<OrderCreated, ApiError, any, unknown> {
   const navigate = useNavigate()
 
-  const { items } = useCartStore()
+  const { items, totalQuantity, totalDiscountAmount, totalNetAmount, totalGrossAmount } = useCartStore()
   return useMutation<OrderCreated, Error, any, unknown>({
     mutationFn: async (data: { shippingAddress: NewShippingAddress }) => {
-      return await createOrder(items, data.shippingAddress)
+
+      const orderRequest: OrderRequest = {
+        userId: posthog.get_distinct_id(),
+        items: items,
+        totalQuantity: totalQuantity(),
+        totalGrossAmount: totalGrossAmount(),
+        totalNetAmount: totalNetAmount(),
+        totalDiscountAmount: totalDiscountAmount(),
+        shippingAddress: data.shippingAddress
+      }
+
+      return await createOrder(orderRequest)
     },
     onSuccess: (data) => {
       console.log("Order created successfully:", data)
