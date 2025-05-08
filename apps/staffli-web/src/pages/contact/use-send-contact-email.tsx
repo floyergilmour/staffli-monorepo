@@ -3,9 +3,24 @@ import { useMutation } from "@tanstack/react-query";
 import { ContactForm } from "@staffli/commons/schemas/contact-form";
 import { hcWithType } from "@staffli/staffli-backend/src/hono-client";
 import { ApiError } from "src/errors/ApiError";
+import { toast } from "sonner"
 
 export function useSendContactEmail() {
   return useMutation({
+    onSuccess: () => {
+      toast.success(
+        <div className="prose">
+          <h3>Meddelande skickat</h3>
+          <span>
+              Tack för att du kontaktade oss! Vi återkommer till dig så snart som möjligt.
+            </span>
+        </div>
+      )
+    },
+    onError: (error: Error) => {
+      toast.error("Kunde inte skicka meddelandet. Försök igen senare.");
+      console.error(error);
+    },
     mutationFn: async (formData: ContactForm) => {
       const client = hcWithType(import.meta.env.VITE_BASE_API_URL)
 
