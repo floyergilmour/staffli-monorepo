@@ -4,7 +4,7 @@ import { insertPreferencePropertiesSchema } from "@staffli/staffli-backend/src/d
 export const CartItemSchema = z.object({
   price: z.number(),
   currency: z.string(),
-  quantity: z.number(),
+  quantity: z.number().min(1),
   preferences: insertPreferencePropertiesSchema,
   product_name: z.string(),
   product_id: z.string()
