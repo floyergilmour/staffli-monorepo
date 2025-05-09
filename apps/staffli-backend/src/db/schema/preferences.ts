@@ -49,8 +49,8 @@ export type PreferenceProperties = z.infer<typeof insertPreferencePropertiesSche
 
 export type Preference = z.infer<typeof selectPreferencesSchema>
 
-export const previewRelations = relations(preferences, ({ one }) => ({
-  users: one(order_lines, {
+export const preferenceRelations = relations(preferences, ({ one }) => ({
+  order_lines: one(order_lines, {
     fields: [preferences.orderLineId],
     references: [order_lines.id]
   })
