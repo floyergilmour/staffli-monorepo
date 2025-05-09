@@ -100,6 +100,32 @@ export const stripePaymentIntent = task({
       )
     }
 
+
+    const coverImageTaskInputs = lines.map((line, orderLineIndex) => {
+
+      const preferences = line.preference
+
+      return {
+        payload: {
+          env: env,
+          preferences: preferences,
+          orderId: line.orderLines.orderId,
+          orderLineId: line.orderLines.id
+        },
+        options: {
+          ttl: "10h",
+          queue: {
+            name: "cover-images",
+            concurrencyLimit: 1
+          },
+          delay: new Date(NOW + TWENTY_SECONDS * orderLineIndex)
+        }
+
+      }
+    })
+
+    await coverImageTask.batchTriggerAndWait(coverImageTaskInputs)
+
     const NOW = Date.now()
 
     for (let orderLineIndex = 0; orderLineIndex < lines.length; orderLineIndex++){
