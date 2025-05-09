@@ -32,6 +32,11 @@ export const preferences = pgTable("preferences", {
 
 export const insertPreferencesSchema = createInsertSchema(preferences)
 export const insertPreferencePropertiesSchema = insertPreferencesSchema.pick({ title: true, theme: true, characters: true, style: true, number_of_images: true })
+  .extend({
+    title: z.string().min(2, { message: "Titel måste vara minst 2 tecken långt" }),
+    theme:  z.string().min(2, { message: "Ditt tema måste innehålla minst 2 tecken" }),
+    characters: z.array(z.string()).min(1, { message: "Du måste ange minst en figur" }),
+  })
 export const selectPreferencesSchema = createSelectSchema(preferences).extend({
   createdAt: dateTransformer,
   updatedAt: dateTransformer,

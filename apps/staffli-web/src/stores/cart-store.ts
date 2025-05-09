@@ -53,7 +53,7 @@ const useCartStore = create<CartStore>()(
         return get().totalGrossAmount() - get().totalDiscountAmount()
       },
       totalDiscountAmount: () => {
-        return discountStrategies.xPercentDiscountAfterYItems(get().items, 0.8, 2, "0")
+        return discountStrategies.xPercentDiscountAfterYItems(get().items, 0.6, 2, "0")
       },
 
       // Actions

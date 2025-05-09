@@ -11,14 +11,12 @@ const images = [
     title: "Djur på dagis",
     price: 299,
     image: example2,
-    imageOnHover: example2,
     pages: pages
   },
   {
     title: "Superhjältar",
     price: 299,
     image: example1,
-    imageOnHover: example2,
     pages: 24
   },
 
@@ -26,14 +24,12 @@ const images = [
     title: "Myskväll",
     price: 299,
     image: example3,
-    imageOnHover: example2,
     pages: pages
   },
   {
     title: "Djur på café",
     price: 299,
     image: halfColoredBusyCafe,
-    imageOnHover: example2,
     pages: pages
   }
 ] as const
@@ -68,15 +64,6 @@ export function ProductShowcase() {
                   alt={product.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 overflow-hidden">
-                  <img
-                    src={product.imageOnHover}
-                    width={300}
-                    height={300}
-                    alt={product.title}
-                    className="absolute w-full h-full object-cover transform translate-x-full group-hover:translate-x-0 transition-transform duration-400 ease-in-out"
-                  />
-                </div>
               </div>
               <div className="p-4">
                 <h3 className="font-bold">{product.title}</h3>
