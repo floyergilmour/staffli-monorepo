@@ -88,9 +88,10 @@ export const stripePaymentIntent = task({
 
     await orderConfirmationEmailTask.trigger({ orderId: orderId, env: env})
 
-    const orderLine = await orderService.getOrderLinesByOrderId(orderId)
+    const enhancedOrder = await orderService.getOrder(orderId)
+    const lines = enhancedOrder.lines
 
-    if(!orderLine) {
+    if(!lines) {
       throw new DataIntegrityError(
         "OrderLineNotFoundError",
         `Could not find order line for orderId ${orderId}`,
@@ -100,9 +101,9 @@ export const stripePaymentIntent = task({
 
     const NOW = Date.now()
 
-    orderLine.forEach((orderLine) => {
+    lines.forEach(async (line, orderLineIndex) => {
 
-      const imagesToGenerate = env.IS_PRODUCTION ? orderLine.numberOfImages : 1
+      const imagesToGenerate = env.IS_PRODUCTION ? line.orderLines.numberOfImages : 1
 
       Array(imagesToGenerate)
         .fill(null)
@@ -110,7 +111,7 @@ export const stripePaymentIntent = task({
           generateImageTask.trigger(
             {
               env: env,
-              orderLineId: orderLine.id,
+              orderLineId: line.orderLines.id,
               index: index
             },
             {
