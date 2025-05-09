@@ -11,6 +11,7 @@ import { generatePdfTask } from "./generate-pdfs-task"
 import { generateImageTask } from "./generate-image-task"
 import { OrdersService } from "../services/ordersService"
 import { orderConfirmationEmailTask } from "./order-confirmation-email-task"
+import { coverImageTask } from "./cover-image-task"
 
 const TWENTY_SECONDS = 20 * 1000
 const SIX_MINUTES = 6 * 60 * 1000
@@ -101,7 +102,8 @@ export const stripePaymentIntent = task({
 
     const NOW = Date.now()
 
-    lines.forEach(async (line, orderLineIndex) => {
+    for (let orderLineIndex = 0; orderLineIndex < lines.length; orderLineIndex++){
+      const line = lines[orderLineIndex]
 
       const imagesToGenerate = env.IS_PRODUCTION ? line.orderLines.numberOfImages : 1
 
@@ -124,7 +126,7 @@ export const stripePaymentIntent = task({
             }
           )
         })
-    })
+    }
     return {
       orderId: orderId
     }
