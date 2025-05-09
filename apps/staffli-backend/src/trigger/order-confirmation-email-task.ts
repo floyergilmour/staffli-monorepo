@@ -17,10 +17,14 @@ export const orderConfirmationEmailTask = task({
 
     const enrichedOrder = await orderService.getOrder(orderId)
 
+    const receipientemail = enrichedOrder?.shippingAddress?.email
+
+    if(!receipientemail) throw new Error("Email not found")
+
     const htmlEmail = await orderConfirmationHtml(enrichedOrder)
     const { data, error } = await resend.emails.send({
       from: "Staffli <hej@staffli.se>",
-      to: [enrichedOrder.shippingAddress.email],
+      to: [receipientemail],
       bcc: ["Donny <dieu.donny.ho@gmail.com>", "Axel <axel.norell@gmail.com>"],
       subject: `Staffli - Orderbekräftelse för din beställning (${enrichedOrder.order.id}) ${new Date().toISOString()}`,
       html: htmlEmail
