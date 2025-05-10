@@ -1,6 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import { Button } from "@staffli/ui/components/button";
-import { useSendContactEmail } from "src/pages/contact/use-send-contact-email";
+import { useSendContactEmail } from "src/pages/contact/use-send-contact-email.tsx";
 import { ContactForm as ContactFormType, ContactFormSchema } from "@staffli/commons/schemas/contact-form"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"

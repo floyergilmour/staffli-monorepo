@@ -2,7 +2,7 @@
 import Footer from "@staffli/ui/components/footer"
 import { TopBar } from "../../components/topbar.tsx"
 
-import ContactForm from "src/components/contactForm.tsx"
+import ContactForm from "src/pages/contact/contactForm.tsx"
 
 export default function Home() {
 
