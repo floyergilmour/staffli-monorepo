@@ -87,7 +87,6 @@ export const stripePaymentIntent = task({
       return transactions[0].orderId
     })
 
-    await orderConfirmationEmailTask.trigger({ orderId: orderId, env: env})
 
     const enhancedOrder = await orderService.getOrder(orderId)
     const lines = enhancedOrder.lines
@@ -125,6 +124,7 @@ export const stripePaymentIntent = task({
     })
 
     await coverImageTask.batchTriggerAndWait(coverImageTaskInputs)
+    await orderConfirmationEmailTask.trigger({ orderId: orderId, env: env})
 
     const NOW = Date.now()
 
