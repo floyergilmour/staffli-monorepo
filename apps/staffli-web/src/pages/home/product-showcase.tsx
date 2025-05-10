@@ -5,6 +5,8 @@ import example3 from "../../assets/product_showcase/product_showcase_example_3.p
 import { useIsMobile } from "@staffli/ui/hooks/use-mobile"
 import { usePreviewStore } from "../../stores/preview-store.ts"
 import { CartItem } from "@staffli/commons/schemas/cart-item"
+import { Button } from "@staffli/ui/components/button"
+import useCartStore from "../../stores/cart-store.ts"
 
 const pages = 24
 
@@ -82,6 +84,7 @@ export function ProductShowcase() {
   const isMobile = useIsMobile()
 
   const { setPreference } = usePreviewStore()
+  const { addToCart } = useCartStore()
 
   return (
     <section
@@ -113,11 +116,15 @@ export function ProductShowcase() {
                   className="w-full h-full object-cover hover:cursor-pointer"
                 />
               </div>
-              <div className="p-4">
+              <div className="flex justify-between items-center p-4">
+                <div>
+
                 <h3 className="font-bold">{product.name}</h3>
                 <span className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
                   {`${product.preferences.number_of_images} sidor`}
                 </span>
+                </div>
+                <Button onClick={() => addToCart(product)}>Lägg till i korg</Button>
               </div>
             </div>
           ))}
