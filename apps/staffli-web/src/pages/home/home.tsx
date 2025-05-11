@@ -18,7 +18,7 @@ import { CustomerTestimonials } from "./customer-testimonials.tsx"
 import { Button } from "@staffli/ui/components/button"
 
 export default function Home() {
-  const { images } = usePreviewStore()
+  const { previewHistory } = usePreviewStore()
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const scrollToRef = useRef<HTMLDivElement>(null)
 
@@ -61,7 +61,7 @@ export default function Home() {
               <CreateBookForm setIsloading={setIsLoading} />
             </CardContent>
           </Card>
-          {images.length > 0 && <PreviewImages images={images} />}
+          <PreviewImages previewHistory={previewHistory || []} />
         </div>
         <CustomerTestimonials />
         <Footer />

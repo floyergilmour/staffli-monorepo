@@ -7,10 +7,13 @@ import {
   CarouselPrevious
 } from "@staffli/ui/components/carousel"
 import { AspectRatio } from "@staffli/ui/components/aspect-ratio"
-import { ImageGenerationResponse } from "@staffli/commons/schemas/image-generation-response"
+import { PreviousPreviews } from "../../stores/preview-store.ts"
 
-export function PreviewImages(props: { images: ImageGenerationResponse[] }) {
-  const { images } = props
+export function PreviewImages(props: { previewHistory: PreviousPreviews[] }) {
+  const { previewHistory } = props
+
+  const latestPreview = previewHistory.sort((a, b) => b.timestamp.millisecond() - a.timestamp.millisecond() )[0]
+
   return (
     <Card className="bg-card backdrop-blur mt-6 w-full md:w-2/3 lg:w-1/2">
       <CardContent className="p-6">
@@ -19,7 +22,7 @@ export function PreviewImages(props: { images: ImageGenerationResponse[] }) {
 
         <Carousel className="w-full max-w-xl mx-auto">
           <CarouselContent>
-            {images.map((image, index) => (
+            {latestPreview.imageGenerationResponses.map((image, index) => (
               <CarouselItem key={index}>
                 <div className="p-1">
                   <AspectRatio ratio={1}>
@@ -30,7 +33,7 @@ export function PreviewImages(props: { images: ImageGenerationResponse[] }) {
                     />
                   </AspectRatio>
                   <p className="text-sm text-center mt-2 text-gray-600">
-                    Sida {index + 1} / {images.length}
+                    Sida {index + 1} / {latestPreview.imageGenerationResponses.length}
                   </p>
                 </div>
               </CarouselItem>
