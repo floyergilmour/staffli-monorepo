@@ -6,7 +6,6 @@ import {
 } from "@staffli/ui/components/card"
 import { PreviewImages } from "./preview-images"
 import CreateBookForm from "./create-book-form"
-import { usePreviewStore } from "../../stores/preview-store"
 import Footer from "@staffli/ui/components/footer"
 import { TopBar } from "../../components/topbar.tsx"
 import { useRef, useState } from "react"
@@ -18,7 +17,6 @@ import { CustomerTestimonials } from "./customer-testimonials.tsx"
 import { Button } from "@staffli/ui/components/button"
 
 export default function Home() {
-  const { previewHistory } = usePreviewStore()
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const scrollToRef = useRef<HTMLDivElement>(null)
 
@@ -61,7 +59,7 @@ export default function Home() {
               <CreateBookForm setIsloading={setIsLoading} />
             </CardContent>
           </Card>
-          <PreviewImages previewHistory={previewHistory || []} />
+          <PreviewImages />
         </div>
         <CustomerTestimonials />
         <Footer />

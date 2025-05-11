@@ -7,15 +7,16 @@ import {
   CarouselPrevious
 } from "@staffli/ui/components/carousel"
 import { AspectRatio } from "@staffli/ui/components/aspect-ratio"
-import { PreviousPreviews } from "../../stores/preview-store.ts"
-import dayjs from "dayjs"
+import { usePreviewStore } from "../../stores/preview-store.ts"
 import { useIsMobile } from "@staffli/ui/hooks/use-mobile"
+import { cn } from "@staffli/ui/lib/utils"
 
-export function PreviewImages(props: { previewHistory: PreviousPreviews[] }) {
-  const { previewHistory } = props
+export function PreviewImages() {
+  const { previewHistory, selectedPreview, setPreview } = usePreviewStore()
   const isMobile = useIsMobile()
 
-  const latestPreview = previewHistory.sort((a, b) => dayjs(b.timestamp).millisecond() - dayjs(a.timestamp).millisecond() )[0]
+  if(!previewHistory) return null
+  if(!selectedPreview) return null
 
   return (
     <div className="space-y-4 mt-6 w-full md:w-2/3 lg:w-1/2">
@@ -30,10 +31,11 @@ export function PreviewImages(props: { previewHistory: PreviousPreviews[] }) {
             return (
               <div className="relative w-fit">
                 <img
+                  onClick={() => setPreview(prev)}
                   alt={String(index)}
                   key={index}
                   src={`data:image/png;base64,${imageThumbnail.base64}`}
-                  className="rounded-full object-cover max-w-[5rem] border-2 border-primary hover:cursor-pointer hover:shadow hover:scale-105 duration-500"
+                  className={cn("rounded-full object-cover max-w-[5rem] border border-gray-400 hover:cursor-pointer hover:shadow hover:scale-105 duration-500", selectedPreview.imageGenerationResponses[0].base64 === imageThumbnail.base64 && "border-2 border-primary")}
                 />
                 <label className="flex absolute bottom-0 right-0 text bg-primary text-primary-foreground w-5 h-5 rounded-full items-center justify-center">
                   {index + 1}
@@ -54,7 +56,7 @@ export function PreviewImages(props: { previewHistory: PreviousPreviews[] }) {
 
           <Carousel className="w-full max-w-xl mx-auto">
             <CarouselContent>
-              {latestPreview.imageGenerationResponses.map((image, index) => (
+              {selectedPreview.imageGenerationResponses.map((image, index) => (
                 <CarouselItem key={index}>
                   <div className="p-1">
                     <AspectRatio ratio={1}>
@@ -66,7 +68,7 @@ export function PreviewImages(props: { previewHistory: PreviousPreviews[] }) {
                     </AspectRatio>
                     <p className="text-sm text-center mt-2 text-gray-600">
                       Sida {index + 1} /{" "}
-                      {latestPreview.imageGenerationResponses.length}
+                      {selectedPreview.imageGenerationResponses.length}
                     </p>
                   </div>
                 </CarouselItem>
