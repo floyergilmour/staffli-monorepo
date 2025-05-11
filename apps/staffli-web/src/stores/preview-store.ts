@@ -17,6 +17,8 @@ export type PreviousPreviews = {
 interface ImageStore {
   images: ImageGenerationResponse[]
   selectedPreference?: PreferenceProperties
+  setPreview: (preview: PreviousPreviews) => void
+  selectedPreview?: PreviousPreviews
   previewHistory?: PreviousPreviews[]
   setPreviewHistory: (preference: PreferenceProperties, imageGenerationResponses: ImageGenerationResponse[]) => void
   setPreference: (preference: PreferenceProperties) => void
@@ -32,7 +34,7 @@ const getStoredPreviewHistory = (): PreviousPreviews[] => {
 
     const parsed = JSON.parse(stored)
     if (typeof parsed.state.previewHistory) {
-      return parsed.state
+      return parsed.state.previewHistory
     } else {
       return []
     }
@@ -50,6 +52,12 @@ export const usePreviewStore = create<ImageStore>()(
   images: [],
 
   selectedPreference: undefined,
+      setPreview: (preview: PreviousPreviews) =>
+        set(() => ({
+          selectedPreview: preview,
+        })),
+
+      selectedPreview: getStoredPreviewHistory() ? getStoredPreviewHistory()[0]: undefined,
 
       previewHistory: getStoredPreviewHistory(),
 
