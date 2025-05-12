@@ -89,7 +89,7 @@ export function ProductShowcase() {
   return (
     <section
       id="products"
-      className="bg-gradient-to-b from-background to-pink-50 py-16 md:py-24"
+      className="bg-gradient-to-b from-background to-pink-50 py-16"
     >
       <div className="container">
         <div className="text-center mb-12">
