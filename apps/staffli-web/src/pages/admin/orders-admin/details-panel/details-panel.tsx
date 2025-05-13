@@ -1,4 +1,3 @@
-import { EnrichedOrder } from "@staffli/staffli-backend/src/external-schemas/enriched-order.ts"
 import { Button } from "@staffli/ui/components/button"
 import {
   Tabs,
@@ -10,9 +9,10 @@ import OrderDetails from "./order-details.tsx"
 import { LineDetails } from "./line-details.tsx"
 import { ShippingDetails } from "./shipping-details.tsx"
 import { PaymentDetails } from "./payment-details.tsx"
+import { EnrichedUnfulfilledOrder } from "@staffli/staffli-backend/src/external-schemas/enriched-unfulfilled-order.ts"
 
 type Props = {
-  enrichedOrders: EnrichedOrder
+  enrichedOrders: EnrichedUnfulfilledOrder
   setIsDetailOpen: (value: ((prevState: boolean) => boolean) | boolean) => void
 }
 

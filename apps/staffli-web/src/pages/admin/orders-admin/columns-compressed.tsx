@@ -6,8 +6,8 @@ import { Payment } from "@staffli/staffli-backend/src/db/schema/payment.ts"
 import { ColumnDef } from "@tanstack/react-table"
 import { Button } from "@staffli/ui/components/button"
 import { Eye } from "lucide-react"
-import { EnrichedOrder } from "@staffli/staffli-backend/src/external-schemas/enriched-order.ts"
 import dayjs from "dayjs"
+import { EnrichedUnfulfilledOrder } from "@staffli/staffli-backend/src/external-schemas/enriched-unfulfilled-order.ts"
 
 export type AdminData = {
   order: Order
@@ -19,7 +19,7 @@ export type AdminData = {
   payment: Payment
 }
 
-export const columnsCompressed: ColumnDef<EnrichedOrder>[] = [
+export const columnsCompressed: ColumnDef<EnrichedUnfulfilledOrder>[] = [
   {
     accessorKey: "order.id",
     header: "Order ID",

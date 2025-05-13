@@ -1,10 +1,10 @@
 import { useQuery, UseQueryResult } from "@tanstack/react-query"
 import { hcWithType } from "@staffli/staffli-backend/src/hono-client.ts"
 import { ApiError } from "../../../errors/ApiError.ts"
-import { EnrichedOrder, enrichedOrderSchema } from "@staffli/staffli-backend/src/external-schemas/enriched-order.ts"
+import { EnrichedUnfulfilledOrder, enrichedUnfulfilledOrderSchema } from "@staffli/staffli-backend/src/external-schemas/enriched-unfulfilled-order.ts"
 import { z } from "zod"
 
-export async function enrichedOrders():Promise<EnrichedOrder[]> {
+export async function enrichedOrders():Promise<EnrichedUnfulfilledOrder[]> {
   const client = hcWithType(import.meta.env.VITE_BASE_API_URL)
   const response = await client.orders.$get(
     {
@@ -29,7 +29,7 @@ export async function enrichedOrders():Promise<EnrichedOrder[]> {
 
   if(!data) return []
   // return data
-  const schema = z.array(enrichedOrderSchema)
+  const schema = z.array(enrichedUnfulfilledOrderSchema)
   const maybeData = schema.safeParse(data)
 
   if(maybeData.error){
@@ -42,8 +42,8 @@ export async function enrichedOrders():Promise<EnrichedOrder[]> {
 }
 
 export default function useEnrichedOrders(
-): UseQueryResult<EnrichedOrder[], Error> {
-  return useQuery<EnrichedOrder[], Error>({
+): UseQueryResult<EnrichedUnfulfilledOrder[], Error> {
+  return useQuery<EnrichedUnfulfilledOrder[], Error>({
     queryKey: ["enriched-orders", "get"],
     queryFn: () => enrichedOrders(),
     retry: 0
