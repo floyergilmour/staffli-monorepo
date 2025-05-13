@@ -8,7 +8,7 @@ import { ColumnDef } from "@tanstack/react-table"
 import { Badge } from "@staffli/ui/components/badge"
 import { Button } from "@staffli/ui/components/button"
 import { prettyDate } from "@staffli/commons/utils/date"
-import { EnrichedOrder } from "@staffli/staffli-backend/src/external-schemas/enriched-order.ts"
+import { EnrichedUnfulfilledOrder } from "@staffli/staffli-backend/src/external-schemas/enriched-unfulfilled-order.ts"
 
 export type AdminData = {
   order: Order
@@ -40,7 +40,7 @@ const getStatusColor = (status: string) => {
   }
 }
 
-export const columns: ColumnDef<EnrichedOrder>[] = [
+export const columns: ColumnDef<EnrichedUnfulfilledOrder>[] = [
   {
     accessorKey: "order.id",
     header: "Order ID",
