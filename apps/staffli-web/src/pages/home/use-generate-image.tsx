@@ -46,10 +46,11 @@ export default function useGenerateImage(): UseMutationResult<
   PreferenceProperties,
   unknown
 > {
-  const { setImages } = usePreviewStore()
+  const { setImages, setPreviewHistory } = usePreviewStore()
   return useMutation<ImageGenerationResponse[], Error, PreferenceProperties, unknown>({
     mutationFn: generatePreviewImages,
-    onSuccess: (data) => {
+    onSuccess: (data, preferences) => {
+      setPreviewHistory(preferences, data)
       setImages(data)
     },
     onError: (error) => {

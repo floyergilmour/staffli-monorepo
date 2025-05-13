@@ -6,19 +6,17 @@ import {
 } from "@staffli/ui/components/card"
 import { PreviewImages } from "./preview-images"
 import CreateBookForm from "./create-book-form"
-import { usePreviewStore } from "../../stores/preview-store"
 import Footer from "@staffli/ui/components/footer"
 import { TopBar } from "../../components/topbar.tsx"
 import { useRef, useState } from "react"
 import { ChevronRight, Wand2 } from "lucide-react"
-import { Steps } from "src/components/steps.tsx"
+import { Steps } from "src/pages/home/steps.tsx"
 import { HeroSection } from "./hero-section.tsx"
 import { ProductShowcase } from "./product-showcase.tsx"
 import { CustomerTestimonials } from "./customer-testimonials.tsx"
 import { Button } from "@staffli/ui/components/button"
 
 export default function Home() {
-  const { images } = usePreviewStore()
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const scrollToRef = useRef<HTMLDivElement>(null)
 
@@ -50,7 +48,7 @@ export default function Home() {
               <CardTitle className="text-3xl font-bold text-center text-foreground">
                 {isLoading ?
                   <span className="flex items-center justify-center gap-x-3">
-                    <text>Skapar exempelbilder</text>
+                    <span>Skapar exempelbilder</span>
                     <Wand2/>
                   </span> :
                   "Skapa din unika målarbok"
@@ -61,7 +59,7 @@ export default function Home() {
               <CreateBookForm setIsloading={setIsLoading} />
             </CardContent>
           </Card>
-          {images.length > 0 && <PreviewImages images={images} />}
+          <PreviewImages />
         </div>
         <CustomerTestimonials />
         <Footer />

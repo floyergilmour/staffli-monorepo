@@ -1,10 +1,8 @@
 import { Order } from "../db/schema/orders"
 import { order_lines, OrderLine } from "../db/schema/order_lines"
-import { ShippingAddress } from "../db/schema/shipping_address"
 import { DatabaseClient } from "../db"
-import { Payment } from "../db/schema/payment"
 import { eq } from "drizzle-orm"
-import { Image, selectImagesSchema } from "../db/schema/images"
+import { selectImagesSchema } from "../db/schema/images"
 import { EnrichedOrder } from "../external-schemas/enriched-order"
 
 export class OrdersService {
@@ -32,6 +30,7 @@ export class OrdersService {
         shippingAddress: true,
         orderLines: {
           with: {
+            preference: true,
             images: true
           }
         },
@@ -47,11 +46,12 @@ export class OrdersService {
       const order = { ...rest }
 
       const lines = orderLines.map( lines => {
-        const {images, ...orderLines} = lines
+        const {images, preference, ...orderLines} = lines
         return {
           orderLines: {
             ...orderLines
           },
+          preference: preference,
           images: images ? images.map(i => selectImagesSchema.parse(i)) : []
         }
       })
@@ -77,20 +77,13 @@ export class OrdersService {
  */
 async getOrder(
   orderId: Order["id"]
-): Promise<{
-  order: Order
-  lines: {
-    orderLines: OrderLine,
-    images: Image[],
-  }[]
-  shippingAddress: ShippingAddress
-  payment: Payment
-}> {
+): Promise<EnrichedOrder> {
   const result = await this.db.query.orders.findFirst({
     with: {
       shippingAddress: true,
       orderLines: {
         with: {
+          preference: true,
           images: true
         }
       },
@@ -105,11 +98,12 @@ async getOrder(
 
   const shippingAddress = result?.shippingAddress
   const lines = result?.orderLines.map( lines => {
-    const {images, ...orderLines} = lines
+    const {images, preference, ...orderLines} = lines
     return {
       orderLines: {
         ...orderLines
       },
+      preference: preference,
       images: images ? images.map(i => selectImagesSchema.parse(i)) : []
     }
   })

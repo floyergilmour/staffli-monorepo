@@ -16,11 +16,12 @@ import useCartStore from "../../stores/cart-store"
 import { toast } from "sonner"
 import useGenerateImage from "./use-generate-image"
 import { CartItem, CartItemSchema } from "@staffli/commons/schemas/cart-item"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { cn } from "@staffli/ui/lib/utils"
 import { trackEvent } from "src/lib/analytics"
 import { Badge } from "@staffli/ui/components/badge"
 import MultipleSelector from "./multi-select.tsx"
+import { usePreviewStore } from "../../stores/preview-store.ts"
 
 const DEFAULT_CART_ITEM: CartItem = {
   price: 29900,
@@ -153,6 +154,7 @@ type Props = {
 export default function CreateBookForm(props: Props) {
   const { setIsloading } = props
   const { addToCart } = useCartStore()
+  const { selectedPreference } = usePreviewStore()
   const form = useForm<CartItem>({
     resolver: zodResolver(CartItemSchema),
     defaultValues: isTestEnv()
@@ -168,6 +170,15 @@ export default function CreateBookForm(props: Props) {
         }
       : DEFAULT_CART_ITEM
   })
+
+  useEffect(() => {
+    if (selectedPreference) {
+      form.setValue("preferences.characters", selectedPreference.characters)
+      form.setValue("preferences.theme", selectedPreference.theme)
+      form.setValue("preferences.title", selectedPreference.title)
+      form.setValue("preferences.style", selectedPreference.style)
+    }
+  }, [selectedPreference])
 
   const { isValid } = form.formState
   const { setValue, watch } = form

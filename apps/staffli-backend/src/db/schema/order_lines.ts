@@ -5,6 +5,7 @@ import { DATETIME_FIELDS, dateTransformer, nullableDateTransformer } from "../da
 import { relations } from "drizzle-orm"
 import { images } from "./images"
 import { z } from "zod"
+import { preferences } from "./preferences"
 
 export const order_lines = pgTable("order_lines", {
   id: text()
@@ -42,5 +43,9 @@ export const orderLineRelations = relations(order_lines, ({ many, one }) => ({
   order: one(orders, {
     fields: [order_lines.orderId],
     references: [orders.id]
+  }),
+  preference: one(preferences, {
+    fields: [order_lines.id],
+    references: [preferences.orderLineId]
   })
 }))

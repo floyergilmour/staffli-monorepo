@@ -35,10 +35,10 @@ export const createPrintOrderTask = task({
 
     const orderLines = lines.map(line => line.orderLines)
 
-    if (payment.paymentStatus != "succeeded") {
+    if (payment?.paymentStatus != "succeeded") {
       throw new TriggerError(
         "PaymentNotSucceeded",
-        `Order with id ${orderId} has payment status ${payment.paymentStatus}. Aborting print order creation.`,
+        `Order with id ${orderId} has payment status ${payment?.paymentStatus}. Aborting print order creation.`,
         400
       )
     }

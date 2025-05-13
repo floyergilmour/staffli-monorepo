@@ -16,10 +16,10 @@ import {
 } from "@react-email/components"
 import { Order } from "@staffli/staffli-backend/src/db/schema/orders"
 import { OrderLine } from "@staffli/staffli-backend/src/db/schema/order_lines"
-import { ShippingAddress } from "@staffli/staffli-backend/src/db/schema/shipping_address"
 import { prettyCurrency } from "./../../commons/src/utils/currency"
 import dayjs from "dayjs"
 import { Image, selectImagesSchema } from "@staffli/staffli-backend/src/db/schema/images"
+import { EnrichedOrder } from "@staffli/staffli-backend/src/external-schemas/enriched-order"
 
 var advancedFormat = require("dayjs/plugin/advancedFormat")
 require("dayjs/locale/sv")
@@ -27,14 +27,6 @@ dayjs.extend(advancedFormat)
 
 export const DAY_MONTH_YEAR = "dddd Do MMMM YYYY"
 
-export type OrderConfirmationProps = {
-  order: Order
-  lines: {
-    orderLines: OrderLine,
-    images: Image[],
-  }[]
-  shippingAddress: ShippingAddress
-}
 function getFrontCoverUrlFromOrderLineId(
   orderId: Order["id"],
   orderLineId: OrderLine["id"],
@@ -53,8 +45,11 @@ function getFrontCoverUrlFromOrderLineId(
   return maybeFrontCoverUrl.storageUrl
 }
 
-function OrderConfirmation(props: OrderConfirmationProps) {
+function OrderConfirmation(props: EnrichedOrder) {
   const { order, lines, shippingAddress } = props
+
+  if(!shippingAddress) throw new Error("shipping address is required")
+
   const orderLines = lines.map(line => line.orderLines)
   const images: Image[] = lines.flatMap(line =>
     line.images.map(image => selectImagesSchema.parse(image))
@@ -223,7 +218,7 @@ function OrderConfirmation(props: OrderConfirmationProps) {
   )
 }
 
-const previewProps: OrderConfirmationProps = {
+const previewProps: EnrichedOrder = {
   order: {
     id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
     userId: "some_user_id",
@@ -256,6 +251,19 @@ const previewProps: OrderConfirmationProps = {
           updatedAt: new Date(),
           deletedAt: null
         },
+      preference: {
+        id: "123",
+        prompt: "hello",
+        orderLineId: "23",
+        title: "Hello world",
+        theme: "university",
+        characters: ["troll"],
+        style: "fun and comfy",
+        number_of_images: 24,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        deletedAt: null
+      },
       images: [
         {
           id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
@@ -307,6 +315,19 @@ const previewProps: OrderConfirmationProps = {
         updatedAt: new Date(),
         deletedAt: null
       },
+      preference: {
+        id: "123",
+        prompt: "hello",
+        orderLineId: "23",
+        title: "Hello world",
+        theme: "university",
+        characters: ["troll"],
+        style: "fun and comfy",
+        number_of_images: 24,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        deletedAt: null
+      },
       images: [
         {
           id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
@@ -352,6 +373,19 @@ const previewProps: OrderConfirmationProps = {
     state: "Stockholm",
     zip: "133 70",
     country: "SE",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  payment: {
+    id: "123",
+    paymentIntentId: "123",
+    orderId: "123",
+    paymentStatus: "confirmed",
+    amountMinor: 123,
+    currency: "SEK",
+    chargeId: "123",
+    paidAt: new Date(),
     createdAt: new Date(),
     updatedAt: new Date(),
     deletedAt: null

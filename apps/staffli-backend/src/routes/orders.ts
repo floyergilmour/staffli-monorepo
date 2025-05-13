@@ -7,18 +7,14 @@ import {
 import { orders } from "../db/schema/orders"
 import { order_lines } from "../db/schema/order_lines"
 import { database } from "../db"
-import { coverImageTask } from "../trigger/cover-image-task"
 import { createPaymentService } from "../services/stripe"
 import { stripeClient } from "../clients/stripe-client"
-import { configure } from "@trigger.dev/sdk/v3"
 import { OrderError } from "../errors/OrderError"
 import { fromStripePaymentStatus, NewPayment, payments } from "../db/schema/payment"
 import { OrdersService } from "../services/ordersService"
 import { NewPreference, preferences } from "../db/schema/preferences"
 import { generateText } from "../services/openai-service"
 import { OrderRequestSchema } from "@staffli/commons/schemas/order-request"
-
-const FIFTEEN_SECONDS: number = 1 * 1000 * 15
 
 const app = new Hono<{ Bindings: Environment }>().post(
   "/",
@@ -28,10 +24,6 @@ const app = new Hono<{ Bindings: Environment }>().post(
   ),
   async (c) => {
     const { items, shippingAddress, userId, totalNetAmount } = c.req.valid("json")
-
-    configure({
-      accessToken: c.env.TRIGGER_SECRET_KEY
-    })
 
     const stripe = stripeClient(c.env.STRIPE_SECRET_KEY)
     const paymentService = createPaymentService(stripe)
@@ -73,8 +65,6 @@ const app = new Hono<{ Bindings: Environment }>().post(
           .values(newPayment)
           .returning()
 
-        const NOW = Date.now()
-
         if (!order) {
           throw new OrderError("MissingOrder", "Failed to create order", 400)
         }
@@ -113,23 +103,6 @@ const app = new Hono<{ Bindings: Environment }>().post(
             .insert(preferences)
             .values(pref)
             .returning()
-
-          await coverImageTask.trigger(
-            {
-              env: c.env,
-              preferences: item?.preferences,
-              orderId: order.id,
-              orderLineId: order_line.id
-            },
-            {
-              ttl: "10h",
-              queue: {
-                name: "cover-images",
-                concurrencyLimit: 1
-              },
-              delay: new Date(NOW + FIFTEEN_SECONDS * cartIndex)
-            }
-          )
         }
 
         await tx

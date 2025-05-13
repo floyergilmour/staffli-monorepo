@@ -11,6 +11,7 @@ import { generatePdfTask } from "./generate-pdfs-task"
 import { generateImageTask } from "./generate-image-task"
 import { OrdersService } from "../services/ordersService"
 import { orderConfirmationEmailTask } from "./order-confirmation-email-task"
+import { coverImageTask } from "./cover-image-task"
 
 const TWENTY_SECONDS = 20 * 1000
 const SIX_MINUTES = 6 * 60 * 1000
@@ -86,11 +87,11 @@ export const stripePaymentIntent = task({
       return transactions[0].orderId
     })
 
-    await orderConfirmationEmailTask.trigger({ orderId: orderId, env: env})
 
-    const orderLine = await orderService.getOrderLinesByOrderId(orderId)
+    const enhancedOrder = await orderService.getOrder(orderId)
+    const lines = enhancedOrder.lines
 
-    if(!orderLine) {
+    if(!lines) {
       throw new DataIntegrityError(
         "OrderLineNotFoundError",
         `Could not find order line for orderId ${orderId}`,
@@ -98,11 +99,39 @@ export const stripePaymentIntent = task({
       )
     }
 
+
+    const coverImageTaskInputs = lines.map((line, orderLineIndex) => {
+
+      const preferences = line.preference
+
+      return {
+        payload: {
+          env: env,
+          preferences: preferences,
+          orderId: line.orderLines.orderId,
+          orderLineId: line.orderLines.id
+        },
+        options: {
+          ttl: "10h",
+          queue: {
+            name: "cover-images",
+            concurrencyLimit: 1
+          },
+          delay: new Date(NOW + TWENTY_SECONDS * orderLineIndex)
+        }
+
+      }
+    })
+
+    await coverImageTask.batchTriggerAndWait(coverImageTaskInputs)
+    await orderConfirmationEmailTask.trigger({ orderId: orderId, env: env})
+
     const NOW = Date.now()
 
-    orderLine.forEach((orderLine) => {
+    for (let orderLineIndex = 0; orderLineIndex < lines.length; orderLineIndex++){
+      const line = lines[orderLineIndex]
 
-      const imagesToGenerate = env.IS_PRODUCTION ? orderLine.numberOfImages : 1
+      const imagesToGenerate = env.IS_PRODUCTION ? line.orderLines.numberOfImages : 1
 
       Array(imagesToGenerate)
         .fill(null)
@@ -110,7 +139,7 @@ export const stripePaymentIntent = task({
           generateImageTask.trigger(
             {
               env: env,
-              orderLineId: orderLine.id,
+              orderLineId: line.orderLines.id,
               index: index
             },
             {
@@ -123,7 +152,7 @@ export const stripePaymentIntent = task({
             }
           )
         })
-    })
+    }
     return {
       orderId: orderId
     }
