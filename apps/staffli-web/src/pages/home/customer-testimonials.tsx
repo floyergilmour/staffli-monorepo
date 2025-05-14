@@ -9,7 +9,7 @@ export function CustomerTestimonials() {
             Vad våra <span className="text-primary">kunder</span> säger
           </h2>
           <p className="mt-4 text-xl text-muted-foreground max-w-3xl mx-auto">
-            Anslut dig till de många nöjda kunder som älskar våra produkter
+            Upptäck vad andra tycker om sina personliga målarböcker
           </p>
         </div>
         <div className="grid gap-8 md:grid-cols-3">
