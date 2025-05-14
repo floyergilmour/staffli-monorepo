@@ -1,7 +1,7 @@
-import halfColoredBusyCafe from "../../assets/half_colored_busy_cafe.png"
-import example1 from "../../assets/product_showcase/product_showcase_example_1.png"
-import example2 from "../../assets/product_showcase/product_showcase_example_2.png"
-import example3 from "../../assets/product_showcase/product_showcase_example_3.png"
+import robotCafe from "../../assets/robots-cafe.png"
+import animalsPreschool from "../../assets/animals-preschool.png"
+import siblingsCover from "../../assets/liora_front_cover_thumb.webp"
+import girlsNight from "../../assets/girls-night.png"
 import { useIsMobile } from "@staffli/ui/hooks/use-mobile"
 import { usePreviewStore } from "../../stores/preview-store.ts"
 import { CartItem } from "@staffli/commons/schemas/cart-item"
@@ -12,32 +12,32 @@ const pages = 24
 
 const images: (CartItem & {image: string, name: string})[] = [
   {
-    name: "Djur på dagis",
-
+    name: "Syskonkärlek (framsida)",
     price: 29900,
     currency: "sek",
     quantity: 1,
-    image: example2,
+    image: siblingsCover,
     preferences: {
       title: "",
-      theme: "Dagis",
-      characters: ["krokodil", "flodhäst", "elefant"],
+      theme: "Livet med syskon",
+      characters: ["11-årig storebror", "9-årig lillasyster", "mamma", "pappa", "hund"],
       style: "cute and comfy",
       number_of_images: pages,
     },
     product_name: "Målarbok",
     product_id: "0"
   },
+
   {
-    name: "Superhjältar",
+    name: "Djur på förskolan",
     price: 29900,
     currency: "sek",
     quantity: 1,
-    image: example1,
+    image: animalsPreschool,
     preferences: {
       title: "",
-      theme: "Barn leker i trädgården",
-      characters: ["superhjältar"],
+      theme: "Förskolan",
+      characters: ["djur"],
       style: "cute and comfy",
       number_of_images: pages,
     },
@@ -50,7 +50,7 @@ const images: (CartItem & {image: string, name: string})[] = [
     price: 29900,
     currency: "sek",
     quantity: 1,
-    image: example3,
+    image: girlsNight,
     preferences: {
       title: "",
       theme: "Myskväll och sleep over med tjejerna",
@@ -61,22 +61,22 @@ const images: (CartItem & {image: string, name: string})[] = [
     product_name: "Målarbok",
     product_id: "0"
   },
+
   {
-    name: "Djur på café",
+    name: "Robotar på café",
     price: 29900,
     currency: "sek",
     quantity: 1,
-    image: halfColoredBusyCafe,
+    image: robotCafe,
     preferences: {
       title: "",
       theme: "café",
-      characters: ["krokodil", "flodhäst", "elefant"],
+      characters: ["robotar"],
       style: "cute and comfy",
       number_of_images: pages,
     },
     product_name: "Målarbok",
     product_id: "0"
-
   }
 ] as const
 
