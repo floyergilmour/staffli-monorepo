@@ -2,14 +2,14 @@ import { Star } from "lucide-react"
 
 export function CustomerTestimonials() {
   return (
-    <section id="testimonials" className="py-16 md:py-24">
+    <section id="testimonials" className="py-16">
       <div className="container">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
             Vad våra <span className="text-primary">kunder</span> säger
           </h2>
           <p className="mt-4 text-xl text-muted-foreground max-w-3xl mx-auto">
-            Anslut dig till de många nöjda kunder som älskar våra produkter
+            Upptäck vad andra tycker om sina personliga målarböcker
           </p>
         </div>
         <div className="grid gap-8 md:grid-cols-3">

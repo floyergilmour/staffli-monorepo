@@ -40,7 +40,7 @@ const DEFAULT_CART_ITEM: CartItem = {
 
 const fieldDescriptions = {
   title: {
-    text: "Titlen på boken",
+    text: "Titel på boken (kommer synas på framsidan)",
     examples: ["Valter", "Stella", "Henry & Elmer"],
     additional: "Max 13 tecken"
   },
