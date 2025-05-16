@@ -30,7 +30,7 @@ export const createInstagramContentTask = task({
     });
     const bucketService = new BucketService(bucketClient);
 
-    logger.log("Generating Instagram image prompts for subject:", subject);
+    logger.log(`Generating Instagram image prompts for subject: ${subject}`);
 
     // Optionally translate subject to English for better prompts
     const translatedSubject = await generateText(
@@ -49,10 +49,10 @@ export const createInstagramContentTask = task({
 
     for (let i = 0; i < imagePrompts.length; i++) {
       const promptText = imagePrompts[i];
-      logger.log(`Generating image ${i + 1} prompt:`, promptText);
+      logger.log(`Generating image ${i + 1} prompt: ${promptText}`);
       const { base64 } = await generateImage(env, promptText);
 
-      const imageName = `instagram/day/${day}/hour/${hour}/request/${ctx.attempt.id}/image_${i + 1}.png`;
+      const imageName = `instagram/day/${day}/image_${i + 1}_${ctx.attempt.id}.png`;
       const storageUrl = await bucketService.saveToBucket(
         base64,
         imageName,
@@ -72,10 +72,10 @@ export const createInstagramContentTask = task({
   },
   onSuccess: async (payload, output) => {
     // After generating content, trigger the Instagram posting task
-    await instagramPostTask.trigger(
-      { env: payload.env, images: output.images, caption: output.caption },
-      { queue: { name: "instagram-post" } }
-    );
+    // await instagramPostTask.trigger(
+    //   { env: payload.env, images: output.images, caption: output.caption },
+    //   { queue: { name: "instagram-post" } }
+    // );
   }
 });
 
