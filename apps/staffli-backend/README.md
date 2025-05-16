@@ -31,6 +31,10 @@ CLOUDPRINTER_API_KEY=<Cloud printer API key>
 
 RESEND_API_KEY=re_<THE_SCRET_PART>
 
+# Instagram Graph API credentials
+INSTAGRAM_ACCESS_TOKEN=<Instagram Graph API access token>
+INSTAGRAM_USER_ID=<Instagram Business Account ID>
+
 ```
 
 The DB URL should be in the following format

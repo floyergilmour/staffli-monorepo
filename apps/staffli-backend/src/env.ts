@@ -7,6 +7,7 @@ const EnvironmentSchema = z.object({
   GCP_PROJECT_ID: z.string(),
   GCP_BUCKET_NAME: z.string(),
   CLOUDPRINTER_ORDER_TRACKING_EMAIL: z.string(),
+  INSTAGRAM_USER_ID: z.string(),
 
   // secrets
   STRIPE_SECRET_KEY: z.string(),
@@ -15,7 +16,8 @@ const EnvironmentSchema = z.object({
   GCP_KEY_FILENAME: z.string(),
   TRIGGER_SECRET_KEY: z.string(),
   CLOUDPRINTER_API_KEY: z.string(),
-  RESEND_API_KEY: z.string()
+  RESEND_API_KEY: z.string(),
+  INSTAGRAM_ACCESS_TOKEN: z.string(),
 })
 
 export type Environment = z.infer<typeof EnvironmentSchema>
