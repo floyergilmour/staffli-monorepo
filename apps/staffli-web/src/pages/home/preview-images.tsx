@@ -20,7 +20,7 @@ export function PreviewImages() {
 
   return (
     <div className="space-y-4 mt-6 w-full md:w-2/3 lg:w-1/2">
-      {!isMobile &&
+      
         <div className="flex items-center gap-x-3">
           <span className="flex flex-col font-bold text-xl">
             <label>Dina</label>
@@ -44,7 +44,7 @@ export function PreviewImages() {
             )
           })}
         </div>
-      }
+      
       <Card className="">
         <CardContent className="p-6">
           <h2 className="text-2xl font-bold text-center mb-6">Exempelbilder</h2>
