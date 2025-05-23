@@ -22,7 +22,7 @@ export function PreviewImages() {
         <div className="flex items-center gap-x-3">
           <span className="flex flex-col font-bold text-xl">
             <label>Dina</label>
-            <label>förhandsgranskningar</label>
+            <label>exempelbilder</label>
           </span>
           {previewHistory!.map((prev, index) => {
             const imageThumbnail = prev.imageGenerationResponses[0]
