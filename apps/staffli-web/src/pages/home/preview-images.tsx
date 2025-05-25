@@ -8,12 +8,10 @@ import {
 } from "@staffli/ui/components/carousel"
 import { AspectRatio } from "@staffli/ui/components/aspect-ratio"
 import { usePreviewStore } from "../../stores/preview-store.ts"
-import { useIsMobile } from "@staffli/ui/hooks/use-mobile"
 import { cn } from "@staffli/ui/lib/utils"
 
 export function PreviewImages() {
   const { previewHistory, selectedPreview, setPreview } = usePreviewStore()
-  const isMobile = useIsMobile()
 
   if(!previewHistory) return null
   if(!selectedPreview) return null
@@ -26,7 +24,7 @@ export function PreviewImages() {
             <label>Dina</label>
             <label>förhandsgranskningar</label>
           </span>
-          {previewHistory.map((prev, index) => {
+          {previewHistory!.map((prev, index) => {
             const imageThumbnail = prev.imageGenerationResponses[0]
             return (
               <div className="relative w-fit">
