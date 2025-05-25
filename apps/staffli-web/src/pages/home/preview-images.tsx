@@ -8,28 +8,26 @@ import {
 } from "@staffli/ui/components/carousel"
 import { AspectRatio } from "@staffli/ui/components/aspect-ratio"
 import { usePreviewStore } from "../../stores/preview-store.ts"
-import { useIsMobile } from "@staffli/ui/hooks/use-mobile"
 import { cn } from "@staffli/ui/lib/utils"
 
 export function PreviewImages() {
   const { previewHistory, selectedPreview, setPreview } = usePreviewStore()
-  const isMobile = useIsMobile()
 
   if(!previewHistory) return null
   if(!selectedPreview) return null
 
   return (
     <div className="space-y-4 mt-6 w-full md:w-2/3 lg:w-1/2">
-      {!isMobile &&
+      
         <div className="flex items-center gap-x-3">
           <span className="flex flex-col font-bold text-xl">
             <label>Dina</label>
-            <label>förhandsgranskningar</label>
+            <label>exempelbilder</label>
           </span>
-          {previewHistory.map((prev, index) => {
+          {previewHistory!.map((prev, index) => {
             const imageThumbnail = prev.imageGenerationResponses[0]
             return (
-              <div className="relative w-fit">
+              <div className="relative w-fit" key={index}>
                 <img
                   onClick={() => setPreview(prev)}
                   alt={String(index)}
@@ -44,7 +42,7 @@ export function PreviewImages() {
             )
           })}
         </div>
-      }
+      
       <Card className="">
         <CardContent className="p-6">
           <h2 className="text-2xl font-bold text-center mb-6">Exempelbilder</h2>
