@@ -27,7 +27,7 @@ export function PreviewImages() {
           {previewHistory!.map((prev, index) => {
             const imageThumbnail = prev.imageGenerationResponses[0]
             return (
-              <div className="relative w-fit">
+              <div className="relative w-fit" key={index}>
                 <img
                   onClick={() => setPreview(prev)}
                   alt={String(index)}
