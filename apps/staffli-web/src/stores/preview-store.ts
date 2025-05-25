@@ -41,14 +41,22 @@ export const usePreviewStore = create<ImageStore>()(
       previewHistory: [],
 
       setPreviewHistory: (preference, imageGenerationResponses) =>
-        set((state) => ({
-          previewHistory: [
-            ...(state.previewHistory || [])
-              .sort((a, b) => b.timestamp.millisecond() - a.timestamp.millisecond())
-              .slice(0, 1),
-            { preference: preference, timestamp: dayjs(), imageGenerationResponses: imageGenerationResponses }
-          ],
-        })),
+        set((state) => {
+          const newPreview = {
+            preference: preference,
+            timestamp: dayjs(),
+            imageGenerationResponses: imageGenerationResponses,
+          }
+          return {
+            previewHistory: [
+              ...(state.previewHistory || [])
+                .sort((a, b) => b.timestamp.millisecond() - a.timestamp.millisecond())
+                .slice(0, 1),
+              newPreview,
+            ],
+            selectedPreview: newPreview,
+          }
+        }),
 
   setPreference: (preference) =>
     set(() => ({
