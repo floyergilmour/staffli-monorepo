@@ -5,7 +5,6 @@ import {
 import {
   PreferenceProperties
 } from "@staffli/staffli-backend/src/db/schema/preferences.ts"
-import { createJSONStorage, persist } from "zustand/middleware"
 import dayjs, { Dayjs } from "dayjs"
 
 export type PreviousPreviews = {
@@ -27,27 +26,7 @@ interface ImageStore {
   clearImages: () => void
 }
 
-const getStoredPreviewHistory = (): PreviousPreviews[] => {
-  try {
-    const stored = localStorage.getItem('preview-storage')
-    if (!stored) return []
-
-    const parsed = JSON.parse(stored)
-    if (typeof parsed.state.previewHistory) {
-      return parsed.state.previewHistory
-    } else {
-      return []
-    }
-
-  } catch (e) {
-    console.error('Failed to retrieve preview history from localStorage:', e)
-    return []
-  }
-}
-
-
 export const usePreviewStore = create<ImageStore>()(
-  persist(
     (set) => ({
   images: [],
 
@@ -57,9 +36,9 @@ export const usePreviewStore = create<ImageStore>()(
           selectedPreview: preview,
         })),
 
-      selectedPreview: getStoredPreviewHistory() ? getStoredPreviewHistory()[0]: undefined,
+      selectedPreview: undefined,
 
-      previewHistory: getStoredPreviewHistory(),
+      previewHistory: [],
 
       setPreviewHistory: (preference, imageGenerationResponses) =>
         set((state) => ({
@@ -88,19 +67,4 @@ export const usePreviewStore = create<ImageStore>()(
 
   clearImages: () => set({ images: [] })
     }),
-    {
-      name: "preview-storage",
-      storage: createJSONStorage(() => localStorage, {
-        reviver: (key, value) => {
-          if(key === "timestamp" && typeof value === "string"){
-            return dayjs(value)
-          }
-          return value
-        },
-      }),
-      partialize: (state) => ({
-        previewHistory: state.previewHistory
-      })
-    }
-  )
 )
