@@ -52,6 +52,7 @@ export const stripePaymentIntent = task({
     const db = database(env.DATABASE_URL)
     const stripeIntent = payload.stripeSession
     const orderService = new OrdersService(db)
+    const NOW = Date.now()
 
     if (!stripeIntent.id) {
       throw new TriggerError(
@@ -99,9 +100,7 @@ export const stripePaymentIntent = task({
       )
     }
 
-
     const coverImageTaskInputs = lines.map((line, orderLineIndex) => {
-
       const preferences = line.preference
 
       return {
@@ -125,8 +124,6 @@ export const stripePaymentIntent = task({
 
     await coverImageTask.batchTriggerAndWait(coverImageTaskInputs)
     await orderConfirmationEmailTask.trigger({ orderId: orderId, env: env})
-
-    const NOW = Date.now()
 
     for (let orderLineIndex = 0; orderLineIndex < lines.length; orderLineIndex++){
       const line = lines[orderLineIndex]
