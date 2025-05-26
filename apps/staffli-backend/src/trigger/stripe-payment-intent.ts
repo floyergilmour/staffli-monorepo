@@ -48,11 +48,11 @@ export const stripePaymentIntent = task({
     stripeSession: stripe.PaymentIntent
     env: Environment
   }) => {
+    const NOW = Date.now()
     const env = payload.env
     const db = database(env.DATABASE_URL)
     const stripeIntent = payload.stripeSession
     const orderService = new OrdersService(db)
-    const NOW = Date.now()
 
     if (!stripeIntent.id) {
       throw new TriggerError(
