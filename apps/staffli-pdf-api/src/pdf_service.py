@@ -136,7 +136,7 @@ def generate_cover_pdf(front_cover_path, back_cover_path, font_path, text_bg_pat
     headerTextYStart = textYStart - 7.5 * mmToPoints
 
     # Keep whitespace in the string so that the Staffli-logo can fit between the words.
-    text = "En målarbok av              till"
+    text = "En målarbok av                  "
     headerText = recipient_name
     
     draw_fitted_text(c, headerText, "custom-bold", textXstart, headerTextYStart, bgLWidth - 2 * textMarginX, headerFontSize)
