@@ -12,14 +12,14 @@ const pages = 24
 
 const images: (CartItem & {image: string, name: string})[] = [
   {
-    name: "Syskonkärlek (framsida)",
+    name: "Livet som syskon (framsida)",
     price: 29900,
     currency: "sek",
     quantity: 1,
     image: siblingsCover,
     preferences: {
-      title: "",
-      theme: "Livet med syskon",
+      title: "Livet som syskon",
+      theme: "Livet som syskon",
       characters: ["11-årig storebror", "9-årig lillasyster", "mamma", "pappa", "hund"],
       style: "cute and comfy",
       number_of_images: pages,
@@ -35,7 +35,7 @@ const images: (CartItem & {image: string, name: string})[] = [
     quantity: 1,
     image: animalsPreschool,
     preferences: {
-      title: "",
+      title: "Djur på förskolan",
       theme: "Förskolan",
       characters: ["djur"],
       style: "cute and comfy",
@@ -52,7 +52,7 @@ const images: (CartItem & {image: string, name: string})[] = [
     quantity: 1,
     image: girlsNight,
     preferences: {
-      title: "",
+      title: "Myskväll",
       theme: "Myskväll och sleep over med tjejerna",
       characters: ["tjejer", "tonåringar"],
       style: "cute and comfy",
@@ -69,7 +69,7 @@ const images: (CartItem & {image: string, name: string})[] = [
     quantity: 1,
     image: robotCafe,
     preferences: {
-      title: "",
+      title: "Robotar på café",
       theme: "café",
       characters: ["robotar"],
       style: "cute and comfy",
