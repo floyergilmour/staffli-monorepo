@@ -121,7 +121,7 @@ export function LineDetails(props: Props) {
                       className="aspect-square relative rounded-md overflow-hidden border"
                     >
                       <img
-                        src={cover.storageUrl}
+                        src={cover.storageUrl!}
                         alt="image"
                         className="object-cover w-full h-full"
                       />
@@ -142,7 +142,7 @@ export function LineDetails(props: Props) {
                     className="aspect-square relative rounded-md overflow-hidden border"
                   >
                     <img
-                      src={image.storageUrl}
+                      src={image.storageUrl!}
                       alt="image"
                       className="object-cover w-full h-full"
                     />

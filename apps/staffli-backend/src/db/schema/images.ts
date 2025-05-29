@@ -27,8 +27,8 @@ export const images = pgTable(
     orderLineId: text()
       .notNull()
       .references(() => order_lines.id),
-    originalUrl: text().notNull(),
-    storageUrl: text().notNull(),
+    originalUrl: text(),
+    storageUrl: text(),
     prompt: text().notNull(),
     type: text().notNull(),
     reviewStatus: text("review_status").notNull().default("pending"),
