@@ -6,11 +6,14 @@ import { z } from "zod"
 import { order_lines } from "./order_lines"
 import { relations } from "drizzle-orm"
 
-//TODO: Implement images schema
+
 export const ImageTypeSchema = z.enum(["front_cover", "back_cover", "internal"])
+
+export const ReviewStatusSchema = z.enum(["pending", "approved", "rejected"])
 
 // Infer the TypeScript type from the schema
 export type ImageType = z.infer<typeof ImageTypeSchema>
+export type ReviewStatus = z.infer<typeof ReviewStatusSchema>
 export const images = pgTable(
   "images",
   {
@@ -28,6 +31,7 @@ export const images = pgTable(
     storageUrl: text().notNull(),
     prompt: text().notNull(),
     type: text().notNull(),
+    reviewStatus: text("review_status").notNull().default("pending"),
     ...DATETIME_FIELDS
   },
   (table) => {
@@ -42,12 +46,15 @@ export const images = pgTable(
   }
 )
 
-export const insertImagesSchema = createInsertSchema(images)
+export const insertImagesSchema = createInsertSchema(images).extend({
+  reviewStatus: ReviewStatusSchema
+})
 export const selectImagesSchema = createSelectSchema(images).extend({
   createdAt: dateTransformer,
   updatedAt: dateTransformer,
   deletedAt: nullableDateTransformer,
-  type: ImageTypeSchema
+  type: ImageTypeSchema,
+  reviewStatus: ReviewStatusSchema
 })
 
 
