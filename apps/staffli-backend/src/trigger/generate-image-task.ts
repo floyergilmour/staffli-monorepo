@@ -5,7 +5,7 @@ import { database } from "../db"
 import { Environment } from "../env"
 import { BucketService } from "../services/bucketService"
 import { GCPStorageClient } from "../clients/google-cloud-storage"
-import { eq } from "drizzle-orm"
+import { and, eq } from "drizzle-orm"
 import { order_lines } from "../db/schema/order_lines"
 import { DataIntegrityError } from "../errors/DataIntegrityError"
 
@@ -35,32 +35,31 @@ export const generateImageTask = task({
     const bucketService = new BucketService(bucketClient)
 
     logger.log("Starting image generation v2 with preferences", payload)
-
-    const orderLine = await db.query.order_lines.findFirst({
-      where: eq(order_lines.id, payload.orderLineId)
+    
+    const imageRow = await db.query.images.findFirst({
+          where: and(
+        eq(images.orderLineId, payload.orderLineId),
+        eq(images.imageIndex, payload.index)
+      )
     })
 
-    if(!orderLine) {
+    if (!imageRow) {
       throw new DataIntegrityError(
-        "OrderLineNotFoundError",
-        `Could not find order line with id ${payload.orderLineId}`,
-        422,
-      )
-    }
-    if(!orderLine.customerPrompt) {
-      throw new DataIntegrityError(
-        "CustomerPromptNotSetError",
-        `Could not find a customer prompt for order line with id ${payload.orderLineId}`,
+        "ImageNotFoundError",
+        `Could not find image with orderLineId ${payload.orderLineId} and imageIndex ${payload.index}`,
         422,
       )
     }
 
-    const promptSpec = `Create a prompt for an image fulfilling these preferences: ${orderLine.customerPrompt}. Don't include everything if it doesn't make sense, just aim for one high-quality image. Keep the language simple and practical, avoid being abstract or poetic. This should be the last sentence of the prompt: "The style is black and white line-art, with no shading, no gray tones, and no solid areas of color or black — only outlines."`
-    const prompt = await generateText(env, promptSpec)
-  
+    if (imageRow.storageUrl && imageRow.reviewStatus !== "rejected") {
+      logger.log("Image already generated and not rejected, skipping")
+      return
+    }
+    const prompt = imageRow.prompt
+
     const imageGenerationResult = await generateImage(env, prompt)
 
-    const imagePath = `orderId/${orderLine.orderId}/orderLineId/${payload.orderLineId}/images/image_${payload.index}.png`
+    const imagePath = `orderId/${imageRow.orderId}/orderLineId/${payload.orderLineId}/images/image_${payload.index}.png`
     const bucketPath = await bucketService.saveToBucket(
       imageGenerationResult.base64,
       imagePath,
@@ -68,22 +67,16 @@ export const generateImageTask = task({
     )
 
     await db
-      .insert(images)
-      .values({
-        orderId: orderLine.orderId,
-        orderLineId: payload.orderLineId,
-        originalUrl: "N/A",
+      .update(images)
+      .set({
         storageUrl: bucketPath,
-        prompt: prompt,
-        type: "internal"
       })
-      .onConflictDoUpdate({
-        target: [images.orderId, images.orderLineId, images.storageUrl], // Uses composite unique constraint
-        set: {
-          originalUrl: "N/A",
-          prompt: prompt
-        }
-      })
-      .returning()
+      .where(
+        and(
+          eq(images.orderLineId, payload.orderLineId),
+          eq(images.imageIndex, payload.index)
+        )
+      );
+  
   }
 })
