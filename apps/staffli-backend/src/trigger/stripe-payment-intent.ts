@@ -9,6 +9,8 @@ import { TriggerError } from "../errors/TriggerError"
 import { DataIntegrityError } from "../errors/DataIntegrityError"
 import { generatePdfTask } from "./generate-pdfs-task"
 import { generateImageTask } from "./generate-image-task"
+import { generateTextArray } from "../services/openai-service"
+import { images } from "../db/schema/images"
 import { OrdersService } from "../services/ordersService"
 import { orderConfirmationEmailTask } from "./order-confirmation-email-task"
 import { coverImageTask } from "./cover-image-task"
@@ -100,7 +102,7 @@ export const stripePaymentIntent = task({
       )
     }
 
-    const coverImageTaskInputs = lines.map((line, orderLineIndex) => {
+      const coverImageTaskInputs = lines.map((line, orderLineIndex) => {
       const preferences = line.preference
 
       return {
@@ -130,25 +132,39 @@ export const stripePaymentIntent = task({
 
       const imagesToGenerate = env.IS_PRODUCTION ? line.orderLines.numberOfImages : 1
 
-      Array(imagesToGenerate)
-        .fill(null)
-        .forEach((_, index) => {
-          generateImageTask.trigger(
-            {
-              env: env,
-              orderLineId: line.orderLines.id,
-              index: index
+      const promptSpec = `Generate ${imagesToGenerate} prompts for images fulfilling these preferences: ${line.orderLines.customerPrompt}. Aim for simplicity and variety, don't be afraid to stretch or tweak the concepts. Keep the language simple and practical, avoid being abstract or poetic. This should be the last sentence of each prompt: "The style is black and white line-art, with no shading, no gray tones, and no solid areas of color or black — only outlines."`
+      const prompts = await generateTextArray(env, promptSpec)
+
+      await db.insert(images).values(
+        prompts.map((prompt, imageIndex) => ({
+          orderId: line.orderLines.orderId,
+          orderLineId: line.orderLines.id,
+          imageIndex,
+          prompt,
+          type: "internal",
+          storageUrl: null,
+          generatedAt: null,
+          originalUrl: null,
+        }))
+      )
+
+      prompts.forEach((_, index) => {
+        generateImageTask.trigger(
+          {
+            env: env,
+            orderLineId: line.orderLines.id,
+            index: index
+          },
+          {
+            ttl: "10h",
+            queue: {
+              name: "generate-images",
+              concurrencyLimit: 1
             },
-            {
-              ttl: "10h",
-              queue: {
-                name: "generate-images",
-                concurrencyLimit: 1
-              },
-              delay: new Date(NOW + TWENTY_SECONDS * index)
-            }
-          )
-        })
+            delay: new Date(NOW + TWENTY_SECONDS * index)
+          }
+        )
+      })
     }
     return {
       orderId: orderId
