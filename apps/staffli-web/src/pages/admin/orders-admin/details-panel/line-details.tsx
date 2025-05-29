@@ -125,6 +125,9 @@ export function LineDetails(props: Props) {
                         alt="image"
                         className="object-cover w-full h-full"
                       />
+                      <span className="absolute bottom-1 right-1 bg-background/70 text-xs px-1 rounded">
+                        {cover.reviewStatus}
+                      </span>
                     </div>
                   </div>
                 )
@@ -146,6 +149,9 @@ export function LineDetails(props: Props) {
                       alt="image"
                       className="object-cover w-full h-full"
                     />
+                    <span className="absolute bottom-1 right-1 bg-background/70 text-xs px-1 rounded">
+                      {image.reviewStatus}
+                    </span>
                   </div>
                 ))}
               </div>
