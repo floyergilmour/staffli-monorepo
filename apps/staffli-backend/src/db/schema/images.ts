@@ -1,4 +1,4 @@
-import { pgTable, text, unique } from "drizzle-orm/pg-core"
+import { integer, pgTable, text, unique } from "drizzle-orm/pg-core"
 import { createInsertSchema, createSelectSchema } from "drizzle-zod"
 import { orders } from "./orders"
 import { DATETIME_FIELDS, dateTransformer, nullableDateTransformer } from "../datetime-fields"
@@ -27,6 +27,7 @@ export const images = pgTable(
     orderLineId: text()
       .notNull()
       .references(() => order_lines.id),
+    imageIndex: integer().notNull(),
     originalUrl: text(),
     storageUrl: text(),
     prompt: text().notNull(),
@@ -40,7 +41,7 @@ export const images = pgTable(
       unique_image: unique().on(
         table.orderId,
         table.orderLineId,
-        table.storageUrl
+        table.imageIndex
       )
     }
   }
