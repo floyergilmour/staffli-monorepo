@@ -1,12 +1,11 @@
 import { logger, task } from "@trigger.dev/sdk/v3"
-import { generateImage, generateText } from "../services/openai-service"
+import { generateImage } from "../services/openai-service"
 import { images } from "../db/schema/images"
 import { database } from "../db"
 import { Environment } from "../env"
 import { BucketService } from "../services/bucketService"
 import { GCPStorageClient } from "../clients/google-cloud-storage"
 import { and, eq } from "drizzle-orm"
-import { order_lines } from "../db/schema/order_lines"
 import { DataIntegrityError } from "../errors/DataIntegrityError"
 
 export const generateImageTask = task({
