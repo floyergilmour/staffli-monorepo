@@ -41,7 +41,6 @@ export async function generateImage(
   prompt: string,
   imageQuality: "low" | "medium" | "high" = "medium"
 ): Promise<ImageGenerationResponse> {
-  envVars.IS_PRODUCTION ? imageQuality = "high" : imageQuality = "low"
   
   const openai = createOpenAI({
     apiKey: envVars.OPENAI_API_KEY,
