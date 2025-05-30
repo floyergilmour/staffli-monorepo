@@ -1,7 +1,7 @@
 {
   "name": "@staffli/staffli-backend",
   "scripts": {
-    "dev": "wrangler dev --env local",
+    "dev": "concurrently -k -n wrangler,trigger,stripe -c green,blue,magenta \"wrangler dev --env local\" \"npx trigger.dev@latest dev\" \"stripe listen --forward-to http://localhost:8787/webhooks/stripe\"",
     "build": "tsc --noEmit",
     "deploy": "wrangler deploy --minify --env production",
     "db:push": "drizzle-kit push",
@@ -19,6 +19,7 @@
     "@trigger.dev/sdk": "3.3.17",
     "@types/stripe-v3": "^3.1.33",
     "ai": "^4.3.13",
+    "concurrently": "^9.1.2",
     "dayjs": "^1.11.11",
     "drizzle-orm": "0.42.0",
     "drizzle-zod": "0.7.1",
