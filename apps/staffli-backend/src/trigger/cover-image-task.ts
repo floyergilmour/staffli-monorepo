@@ -103,7 +103,8 @@ export const coverImageTask = task({
           originalUrl: "N/A",
           storageUrl: bucketPath,
           prompt: prompt,
-          type: side
+          type: side,
+          imageIndex: -1 // -1 indicates this is a cover image
         })
         .onConflictDoUpdate({
           target: [images.orderId, images.orderLineId, images.storageUrl], // Uses composite unique constraint
