@@ -42,6 +42,10 @@ function getFrontCoverUrlFromOrderLineId(
     return imageUrl
   }
 
+  if( !maybeFrontCoverUrl.storageUrl) {
+    throw new Error(`Front cover image for order with orderLineId ${orderLineId} does not have a storageUrl!`)
+  }
+
   return maybeFrontCoverUrl.storageUrl
 }
 
