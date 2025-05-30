@@ -5,9 +5,32 @@ import { database } from "../db"
 import { Environment } from "../env"
 import { BucketService } from "../services/bucketService"
 import { GCPStorageClient } from "../clients/google-cloud-storage"
-import { and, eq } from "drizzle-orm"
+import { and, eq, isNull, or } from "drizzle-orm"
 import { DataIntegrityError } from "../errors/DataIntegrityError"
 
+/**
+ * Task to generate an image for a given order line and store it in a GCP bucket.
+ *
+ * This task attempts to find an image row in the database based on the provided `orderLineId` and optional `index`
+ * (which corresponds to the images imageIndex in the database).
+ * If an image is found and either has not been generated or was previously rejected, it generates a new image using
+ * the specified prompt and environment settings. The generated image is then saved to a Google Cloud Storage bucket,
+ * and the database is updated with the new storage URL and a review status of "pending".
+ *
+ * The task supports retry logic with configurable attempts and timeouts.
+ *
+ * @param payload - The payload containing environment variables, order line ID, and optional image index.
+ * @param payload.env - The environment configuration, including database and GCP bucket credentials.
+ * @param payload.index - (Optional) The index of the image to generate.
+ * @param payload.orderLineId - The ID of the order line for which to generate the image.
+ *
+ * @throws DataIntegrityError if no suitable image row is found in the database.
+ *
+ * @remarks
+ * - If the image already exists and is not rejected, the task skips generation.
+ * - The generated image is saved as a PNG in a structured bucket path.
+ * - The review status is set to "pending" after successful generation.
+ */
 export const generateImageTask = task({
   id: "generate-images",
   retry: {
@@ -20,7 +43,7 @@ export const generateImageTask = task({
   run: async (
     payload: {
       env: Environment
-      index: number
+      index?: number
       orderLineId: string
     }
   ) => {
@@ -33,19 +56,29 @@ export const generateImageTask = task({
     })
     const bucketService = new BucketService(bucketClient)
 
-    logger.log("Starting image generation v2 with preferences", payload)
+    logger.log("Starting image generation with payload", payload)
     
-    const imageRow = await db.query.images.findFirst({
+    const imageRow = payload.index !== undefined
+      ? await db.query.images.findFirst({
           where: and(
-        eq(images.orderLineId, payload.orderLineId),
-        eq(images.imageIndex, payload.index)
-      )
-    })
+            eq(images.orderLineId, payload.orderLineId),
+            eq(images.imageIndex, payload.index)
+          )
+        })
+      : await db.query.images.findFirst({
+          where: and(
+            eq(images.orderLineId, payload.orderLineId),
+            or(
+              isNull(images.storageUrl),
+              eq(images.reviewStatus, "rejected")
+            )
+          )
+        });
 
     if (!imageRow) {
       throw new DataIntegrityError(
         "ImageNotFoundError",
-        `Could not find image with orderLineId ${payload.orderLineId} and imageIndex ${payload.index}`,
+        `Could not find image with orderLineId ${payload.orderLineId} and imageIndex ${payload.index} and a suitable review status.`,
         422,
       )
     }
@@ -54,12 +87,15 @@ export const generateImageTask = task({
       logger.log("Image already generated and not rejected, skipping")
       return
     }
+
+    logger.log(`Generating image for orderLineId ${payload.orderLineId} and imageIndex ${imageRow.imageIndex} with reviewStatus ${imageRow.reviewStatus}`)
+
     const prompt = imageRow.prompt
 
     const imageQuality = env.IS_PRODUCTION ? "high" : "low"
     const imageGenerationResult = await generateImage(env, prompt, imageQuality)
 
-    const imagePath = `orderId/${imageRow.orderId}/orderLineId/${payload.orderLineId}/images/image_${payload.index}.png`
+    const imagePath = `orderId/${imageRow.orderId}/orderLineId/${payload.orderLineId}/images/image_${imageRow.imageIndex}.png`
     const bucketPath = await bucketService.saveToBucket(
       imageGenerationResult.base64,
       imagePath,
@@ -70,13 +106,15 @@ export const generateImageTask = task({
       .update(images)
       .set({
         storageUrl: bucketPath,
+        reviewStatus: "pending",
       })
       .where(
         and(
           eq(images.orderLineId, payload.orderLineId),
-          eq(images.imageIndex, payload.index)
+          eq(images.imageIndex, imageRow.imageIndex)
         )
       );
   
+      logger.log(`Image generated successfully and reviewStatus set to pending.`)
   }
 })
