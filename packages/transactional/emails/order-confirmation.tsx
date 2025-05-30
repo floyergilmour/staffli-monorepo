@@ -277,7 +277,9 @@ const previewProps: EnrichedOrder = {
           type: "front_cover",
           createdAt: new Date(),
           updatedAt: new Date(),
-          deletedAt: null
+          deletedAt: null,
+          imageIndex: -1,
+          reviewStatus: "approved"
         },
         {
           id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
@@ -291,7 +293,9 @@ const previewProps: EnrichedOrder = {
           type: "front_cover",
           createdAt: new Date(),
           updatedAt: new Date(),
-          deletedAt: null
+          deletedAt: null,
+          imageIndex: -1,
+          reviewStatus: "approved"
         }
       ]
     },
@@ -341,7 +345,9 @@ const previewProps: EnrichedOrder = {
           type: "front_cover",
           createdAt: new Date(),
           updatedAt: new Date(),
-          deletedAt: null
+          deletedAt: null,
+          imageIndex: -1,
+          reviewStatus: "approved"
         },
         {
           id: "0ea8bda1-89ae-4d97-9627-cb091ebe3caba",
@@ -355,7 +361,9 @@ const previewProps: EnrichedOrder = {
           type: "front_cover",
           createdAt: new Date(),
           updatedAt: new Date(),
-          deletedAt: null
+          deletedAt: null,
+          imageIndex: -1,
+          reviewStatus: "approved"
         }
       ]
     }
