@@ -104,7 +104,7 @@ export const coverImageTask = task({
           storageUrl: bucketPath,
           prompt: prompt,
           type: side,
-          imageIndex: -1 // -1 indicates this is a cover image
+          imageIndex: side === 'front_cover' ? -1 : -2 // Use negative indices for cover images
         })
         .onConflictDoUpdate({
           target: [images.orderId, images.orderLineId, images.imageIndex],
