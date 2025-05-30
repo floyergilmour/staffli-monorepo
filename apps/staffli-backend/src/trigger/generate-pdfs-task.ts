@@ -84,10 +84,20 @@ export const generatePdfTask = task({
         )
       }
 
+      if (generatedImages.some(img => !img.storageUrl)) {
+        console.log(`No storageUrl found for one or more images for order ${orderLineId}, skipping PDF generation.`)
+        
+        throw new DataIntegrityError(
+          "MissingStorageUrl",
+          `Not all images have storageUrls. orderLineId ${orderLine.id} and orderId ${orderLine.orderId}`,
+          422
+        )
+      }
+
       console.log("Generating page block PDF...")
       const pageBlockPdf = await generatePageblockPDF(
         `${bucketService.bucketBasePath}/templates/textbook_s200_s_bw_book.pdf`,
-        generatedImages.map((image) => image.storageUrl),
+        generatedImages.map((image) => image.storageUrl!),
         env.IS_PRODUCTION
       )
 
