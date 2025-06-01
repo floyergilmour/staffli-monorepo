@@ -31,7 +31,6 @@ export const stripePaymentIntent = task({
     stripeSession: stripe.PaymentIntent
     env: Environment
   }) => {
-    const NOW = Date.now()
     const env = payload.env
     const db = database(env.DATABASE_URL)
     const stripeIntent = payload.stripeSession
@@ -83,7 +82,7 @@ export const stripePaymentIntent = task({
       )
     }
 
-      const coverImageTaskInputs = lines.map((line, orderLineIndex) => {
+      const coverImageTaskInputs = lines.map((line, _) => {
       const preferences = line.preference
 
       return {
