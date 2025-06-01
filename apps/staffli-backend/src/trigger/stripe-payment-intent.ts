@@ -111,7 +111,7 @@ export const stripePaymentIntent = task({
       logger.log(`Generating prompts and images for order line with index ${orderLineIndex} of ${lines.length} in order ${orderId}`)
       const line = lines[orderLineIndex]
 
-      const imagesToGenerate = env.IS_PRODUCTION ? line.orderLines.numberOfImages : 1
+      const imagesToGenerate = env.IS_PRODUCTION ? line.orderLines.numberOfImages : 2
 
       const promptSpec = `Generate ${imagesToGenerate} prompts for images fulfilling these preferences: ${line.orderLines.customerPrompt}. Aim for simplicity and variety, don't be afraid to stretch or tweak the concepts. Keep the language simple and practical, avoid being abstract or poetic. This should be the last sentence of each prompt: "The style is black and white line-art, with no shading, no gray tones, and no solid areas of color or black — only outlines."`
       const prompts = await generateTextArray(env, promptSpec)
