@@ -161,7 +161,7 @@ export default function CreateBookForm(props: Props) {
       ? {
           ...DEFAULT_CART_ITEM,
           preferences: {
-            title: isTestEnv() ? "Donny" : "",
+            title: isTestEnv() ? "Axel" : "",
             theme: isTestEnv() ? "Rymden" : "",
             characters: isTestEnv() ? ["Enhörningar"] : [],
             style: "cute and comfy",

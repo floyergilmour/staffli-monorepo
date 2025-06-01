@@ -246,7 +246,7 @@ const previewProps: EnrichedOrder = {
           currency: "SEK",
           customerPrompt: "",
           numberOfImages: 24,
-          recipientName: "Donny",
+          recipientName: "Axel",
           coverPdfUrl:
             "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
           blockPdfUrl:
@@ -314,7 +314,7 @@ const previewProps: EnrichedOrder = {
         currency: "SEK",
         customerPrompt: "",
         numberOfImages: 24,
-        recipientName: "Donny",
+        recipientName: "Axel",
         coverPdfUrl:
           "https://storage.googleapis.com/coloring-book/orderId/6f80867d-3c41-488a-a52c-66552a5cbdfc/orderLineId/b5009794-b3c6-40c9-b1e4-b053f97fe19d/covers/front_cover",
         blockPdfUrl:
@@ -376,9 +376,9 @@ const previewProps: EnrichedOrder = {
   shippingAddress: {
     id: "123",
     orderId: "123",
-    first_name: "Donny",
-    last_name: "Ho",
-    email: "dieu.ho@staffli.se",
+    first_name: "Axel",
+    last_name: "Norell",
+    email: "axel.norell@staffli.se",
     phone: "073456789",
     street: "Regeringsgatan 10",
     city: "Stockholm",

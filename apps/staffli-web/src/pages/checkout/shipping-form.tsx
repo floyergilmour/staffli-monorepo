@@ -32,15 +32,15 @@ export default function ShippingAddressForm({ setPaymentData }: Props) {
     resolver: zodResolver(insertShippingAddressSchema),
     defaultValues: isTestEnv()
       ? {
-          first_name: "Donny",
-          last_name: "Ho",
-          email: "dieu.donny.ho@gmail.com",
-          street: "Wollmar Yxkullsgatan 48C",
-          city: "Stockholm",
+          first_name: "Axel",
+          last_name: "Norell",
+          email: "axel.norell@gmail.com",
+          street: "Atlasvägen 41",
+          city: "Nacka",
           state: "Stockholm",
-          zip: "11820",
+          zip: "13134",
           country: "SE",
-          phone: "+46701234567"
+          phone: "+46735934378"
         }
       : {
           country: "SE"
