@@ -12,22 +12,23 @@ import { DataIntegrityError } from "../errors/DataIntegrityError"
  * Task to generate an image for a given order line and store it in a GCP bucket.
  *
  * This task attempts to find an image row in the database based on the provided `orderLineId` and optional `index`
- * (which corresponds to the images imageIndex in the database).
+ * (which corresponds to the image's `imageIndex` in the database).
  * If an image is found and either has not been generated or was previously rejected, it generates a new image using
  * the specified prompt and environment settings. The generated image is then saved to a Google Cloud Storage bucket,
  * and the database is updated with the new storage URL and a review status of "pending".
  *
  * The task supports retry logic with configurable attempts and timeouts.
  *
- * @param payload - The payload containing environment variables, order line ID, and optional image index.
- * @param payload.env - The environment configuration, including database and GCP bucket credentials.
- * @param payload.index - (Optional) The index of the image to generate.
+ * @param payload - The payload for the task.
+ * @param payload.env - The environment configuration, including database and GCP bucket credentials, as well as deployment-specific flags like IS_PRODUCTION.
  * @param payload.orderLineId - The ID of the order line for which to generate the image.
+ * @param payload.index - (Optional) The index of the image to generate for the given order line.
+ * @param payload.ignoreReviewStatus - (Optional) If true, bypasses the reviewStatus check, even if the image is not marked as rejected.
  *
  * @throws DataIntegrityError if no suitable image row is found in the database.
  *
  * @remarks
- * - If the image already exists and is not rejected, the task skips generation.
+ * - If the image already exists and is not rejected, the task skips generation (unless `ignoreReviewStatus` is true).
  * - The generated image is saved as a PNG in a structured bucket path.
  * - The review status is set to "pending" after successful generation.
  */
@@ -45,6 +46,7 @@ export const generateImageTask = task({
       env: Environment
       index?: number
       orderLineId: string
+      ignoreReviewStatus?: boolean
     }
   ) => {
     const env = payload.env
@@ -70,7 +72,9 @@ export const generateImageTask = task({
             eq(images.orderLineId, payload.orderLineId),
             or(
               isNull(images.storageUrl),
-              eq(images.reviewStatus, "rejected")
+              eq(images.reviewStatus, "rejected"),
+              // Hack to ensure the ignoreReviewStatus can be used to skip the review status check
+              eq(images.orderLineId, payload.ignoreReviewStatus ? payload.orderLineId : '')
             )
           )
         });
@@ -83,7 +87,7 @@ export const generateImageTask = task({
       )
     }
 
-    if (imageRow.storageUrl && imageRow.reviewStatus !== "rejected") {
+    if (imageRow.storageUrl && imageRow.reviewStatus !== "rejected" && !payload.ignoreReviewStatus) {
       logger.log("Image already generated and not rejected, skipping")
       return
     }
