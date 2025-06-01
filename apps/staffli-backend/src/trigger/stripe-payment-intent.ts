@@ -21,6 +21,8 @@ const SIX_MINUTES = 6 * 60 * 1000
 /**
  * This task is triggered when a Stripe checkout session is completed.
  * It updates the order with the Stripe payment ID and triggers the generate-image-task for each preference.
+ * When the cover images have been generated, it triggers the order confirmation email task.
+ * After all images are generated, it triggers the generate-pdfs-task.
  * @param payload - The payload of the task.
  * @param payload.env - Env variable
  * @param payload.stripeSession - The Stripe session object.
@@ -28,24 +30,6 @@ const SIX_MINUTES = 6 * 60 * 1000
  */
 export const stripePaymentIntent = task({
   id: "stripe-payment-intent",
-  onSuccess: async (payload, output) => {
-    const env = payload.env
-    const orderId = output.orderId
-    const NOW = Date.now()
-
-    await generatePdfTask.trigger(
-      { env: env, orderId: orderId },
-      {
-        ttl: "2h",
-        queue: {
-          name: "generate-pdfs",
-          concurrencyLimit: 1
-        },
-        delay: new Date(NOW + SIX_MINUTES)
-      }
-    )
-
-  },
   run: async (payload: {
     stripeSession: stripe.PaymentIntent
     env: Environment
@@ -148,26 +132,38 @@ export const stripePaymentIntent = task({
         }))
       )
 
-      prompts.forEach((_, index) => {
-        generateImageTask.trigger(
+      const generateImageTaskInputs = prompts.map((_, index) => ({
+        payload:
           {
             env: env,
             orderLineId: line.orderLines.id,
             index: index
           },
-          {
+          options: {
             ttl: "10h",
             queue: {
               name: "generate-images",
               concurrencyLimit: 1
-            },
-            delay: new Date(NOW + TWENTY_SECONDS * index)
+            }
           }
-        )
       })
-    }
+    )
+
+    await generateImageTask.batchTriggerAndWait(generateImageTaskInputs)
+
+    await generatePdfTask.triggerAndWait(
+      { env: env, orderId: orderId },
+      {
+        ttl: "2h",
+        queue: {
+          name: "generate-pdfs",
+          concurrencyLimit: 1
+        }
+      }
+    )
+
     return {
       orderId: orderId
     }
   }
-})
+}})
