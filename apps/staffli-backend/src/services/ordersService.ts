@@ -148,7 +148,8 @@ async getOrder(
    * This method retrieves all images linked to the specified order line ID and updates
    * each image's prompt field with the corresponding value from the provided `prompts` array.
    * It expects the number of prompts to exactly match the number of images; otherwise,
-   * it throws an error to prevent mismatches.
+   * it throws an error to prevent mismatches. 
+   * It also assumes that the first two of the prompts array are reserved for the back and front cover images, respectively.
    *
    * @param orderLineId - The ID of the order line for which image prompts should be updated.
    * @param prompts - An array of prompt strings to assign to the corresponding images.
@@ -170,9 +171,11 @@ async getOrder(
       throw new Error(`Number of prompts (${prompts.length}) does not match number of images (${imageRows.length})`);
     }
 
+    const sortedImageRows = imageRows.sort((a, b) => a.imageIndex - b.imageIndex);
+
     // Update each image with the corresponding prompt
     await Promise.all(
-      imageRows.map((image, index) =>
+      sortedImageRows.map((image, index) =>
         this.db.update(images)
           .set({ prompt: prompts[index] })
           .where(eq(images.id, image.id))

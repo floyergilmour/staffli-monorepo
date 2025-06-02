@@ -4,9 +4,8 @@ import { database } from "../db"
 import { Environment } from "../env"
 import { generateImageTask } from "./generate-image-task"
 import { generatePdfTask } from "./generate-pdfs-task"
-import { images } from "../db/schema/images"
 import { OrdersService } from "../services/ordersService"
-import { generateTextArray } from "../services/openai-service"
+import { generateText, generateTextArray } from "../services/openai-service"
 import { DataIntegrityError } from "../errors/DataIntegrityError"
 
 /**
@@ -61,13 +60,21 @@ export const regenerateOrderAssetsTask = task({
     }
 
     for (const line of lines) {
-      // BUG! The front cover and back cover also become black and white!
+      
       if (regeneratePrompts) {
         logger.log(`Regenerating all prompts for order line ${line.orderLines.id} in order ${orderId}`);
-        const promptSpec = `Generate ${line.images.length} prompts for images fulfilling these preferences: ${line.orderLines.customerPrompt}. Aim for simplicity and variety, don't be afraid to stretch or tweak the concepts. Keep the language simple and practical, avoid being abstract or poetic. This should be the last sentence of each prompt: "The style is black and white line-art, with no shading, no gray tones, and no solid areas of color or black — only outlines."`
+        
+        const frontCoverPromptSpec = `Create a prompt for an image fulfilling these preferences: ${line.preference.prompt}. Get everything in one image. Keep the language simple and practical, avoid being abstract or poetic. This should be the last sentence of the prompt: "Use bold and playful colors that really pop!"`
+        const backCoverPromptSpec = `Create a prompt for an image fulfilling these preferences: ${line.preference.prompt}, except exclude all characters and only include tracks or traces of them, when reasonable. Get everything else in one image. Keep the language simple and practical, avoid being abstract or poetic. This should be the last sentence of the prompt: "Use bold and playful colors that really pop!"`
+        const frontCoverPrompt = await generateText(env, frontCoverPromptSpec)
+        const backCoverPrompt = await generateText(env, backCoverPromptSpec)
+
+        const promptSpec = `Generate ${line.images.length - 2} prompts for images fulfilling these preferences: ${line.orderLines.customerPrompt}. Aim for simplicity and variety, don't be afraid to stretch or tweak the concepts. Keep the language simple and practical, avoid being abstract or poetic. This should be the last sentence of each prompt: "The style is black and white line-art, with no shading, no gray tones, and no solid areas of color or black — only outlines."`
         const prompts = await generateTextArray(env, promptSpec)
 
-        await orderService.updateImagePromptsForOrderLine(line.orderLines.id, prompts)
+        const allPrompts = [backCoverPrompt, frontCoverPrompt, ...prompts]
+
+        await orderService.updateImagePromptsForOrderLine(line.orderLines.id, allPrompts)
       }
 
       if (regenerateImages) {
