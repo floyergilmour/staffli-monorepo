@@ -2,6 +2,9 @@
   "name": "@staffli/staffli-backend",
   "scripts": {
     "dev": "concurrently -k -n wrangler,trigger,stripe -c green,blue,magenta \"wrangler dev --env local\" \"npx trigger.dev@latest dev\" \"stripe listen --forward-to http://localhost:8787/webhooks/stripe\"",
+    "dev-stripe": "stripe listen --forward-to http://localhost:8787/webhooks/stripe",
+    "dev-wrangler": "wrangler dev --env local",
+    "dev-trigger": "npx trigger.dev@latest dev",
     "build": "tsc --noEmit",
     "deploy": "wrangler deploy --minify --env production",
     "db:push": "drizzle-kit push",
