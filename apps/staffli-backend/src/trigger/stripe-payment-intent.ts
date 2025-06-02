@@ -1,4 +1,4 @@
-import { task } from "@trigger.dev/sdk/v3"
+import { logger, task } from "@trigger.dev/sdk/v3"
 import stripe from "stripe"
 import { eq } from "drizzle-orm"
 import { Environment } from "../env"
@@ -9,16 +9,17 @@ import { TriggerError } from "../errors/TriggerError"
 import { DataIntegrityError } from "../errors/DataIntegrityError"
 import { generatePdfTask } from "./generate-pdfs-task"
 import { generateImageTask } from "./generate-image-task"
+import { generateTextArray } from "../services/openai-service"
+import { images } from "../db/schema/images"
 import { OrdersService } from "../services/ordersService"
 import { orderConfirmationEmailTask } from "./order-confirmation-email-task"
 import { coverImageTask } from "./cover-image-task"
 
-const TWENTY_SECONDS = 20 * 1000
-const SIX_MINUTES = 6 * 60 * 1000
-
 /**
  * This task is triggered when a Stripe checkout session is completed.
  * It updates the order with the Stripe payment ID and triggers the generate-image-task for each preference.
+ * When the cover images have been generated, it triggers the order confirmation email task.
+ * After all images are generated, it triggers the generate-pdfs-task.
  * @param payload - The payload of the task.
  * @param payload.env - Env variable
  * @param payload.stripeSession - The Stripe session object.
@@ -26,29 +27,10 @@ const SIX_MINUTES = 6 * 60 * 1000
  */
 export const stripePaymentIntent = task({
   id: "stripe-payment-intent",
-  onSuccess: async (payload, output) => {
-    const env = payload.env
-    const orderId = output.orderId
-    const NOW = Date.now()
-
-    await generatePdfTask.trigger(
-      { env: env, orderId: orderId },
-      {
-        ttl: "2h",
-        queue: {
-          name: "generate-pdfs",
-          concurrencyLimit: 1
-        },
-        delay: new Date(NOW + SIX_MINUTES)
-      }
-    )
-
-  },
   run: async (payload: {
     stripeSession: stripe.PaymentIntent
     env: Environment
   }) => {
-    const NOW = Date.now()
     const env = payload.env
     const db = database(env.DATABASE_URL)
     const stripeIntent = payload.stripeSession
@@ -100,7 +82,7 @@ export const stripePaymentIntent = task({
       )
     }
 
-    const coverImageTaskInputs = lines.map((line, orderLineIndex) => {
+      const coverImageTaskInputs = lines.map((line, _) => {
       const preferences = line.preference
 
       return {
@@ -115,8 +97,7 @@ export const stripePaymentIntent = task({
           queue: {
             name: "cover-images",
             concurrencyLimit: 1
-          },
-          delay: new Date(NOW + TWENTY_SECONDS * orderLineIndex)
+          }
         }
 
       }
@@ -126,32 +107,61 @@ export const stripePaymentIntent = task({
     await orderConfirmationEmailTask.trigger({ orderId: orderId, env: env})
 
     for (let orderLineIndex = 0; orderLineIndex < lines.length; orderLineIndex++){
+      logger.log(`Generating prompts and images for order line with index ${orderLineIndex} of ${lines.length} in order ${orderId}`)
       const line = lines[orderLineIndex]
 
-      const imagesToGenerate = env.IS_PRODUCTION ? line.orderLines.numberOfImages : 1
+      const imagesToGenerate = env.IS_PRODUCTION ? line.orderLines.numberOfImages : 2
 
-      Array(imagesToGenerate)
-        .fill(null)
-        .forEach((_, index) => {
-          generateImageTask.trigger(
-            {
-              env: env,
-              orderLineId: line.orderLines.id,
-              index: index
-            },
-            {
-              ttl: "10h",
-              queue: {
-                name: "generate-images",
-                concurrencyLimit: 1
-              },
-              delay: new Date(NOW + TWENTY_SECONDS * index)
+      const promptSpec = `Generate ${imagesToGenerate} prompts for images fulfilling these preferences: ${line.orderLines.customerPrompt}. Aim for simplicity and variety, don't be afraid to stretch or tweak the concepts. Keep the language simple and practical, avoid being abstract or poetic. This should be the last sentence of each prompt: "The style is black and white line-art, with no shading, no gray tones, and no solid areas of color or black — only outlines."`
+      const prompts = await generateTextArray(env, promptSpec)
+
+      await db.insert(images).values(
+        prompts.map((prompt, imageIndex) => ({
+          orderId: line.orderLines.orderId,
+          orderLineId: line.orderLines.id,
+          imageIndex,
+          prompt,
+          type: "internal",
+          storageUrl: null,
+          generatedAt: null,
+          originalUrl: null,
+        }))
+      )
+
+      const generateImageTaskInputs = prompts.map((_, index) => ({
+        payload:
+          {
+            env: env,
+            orderLineId: line.orderLines.id,
+            index: index
+          },
+          options: {
+            ttl: "10h",
+            queue: {
+              name: "generate-images",
+              concurrencyLimit: 1
             }
-          )
-        })
-    }
-    return {
-      orderId: orderId
-    }
+          }
+      })
+    )
+
+    await generateImageTask.batchTriggerAndWait(generateImageTaskInputs)
+
   }
-})
+  
+  await generatePdfTask.triggerAndWait(
+    { env: env, orderId: orderId },
+    {
+      ttl: "2h",
+      queue: {
+        name: "generate-pdfs",
+        concurrencyLimit: 1
+      }
+    }
+  )
+
+  return {
+    orderId: orderId
+  }
+
+}})

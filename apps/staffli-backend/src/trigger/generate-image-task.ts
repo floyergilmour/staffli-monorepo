@@ -1,14 +1,37 @@
 import { logger, task } from "@trigger.dev/sdk/v3"
-import { generateImage, generateText } from "../services/openai-service"
+import { generateImage } from "../services/openai-service"
 import { images } from "../db/schema/images"
 import { database } from "../db"
 import { Environment } from "../env"
 import { BucketService } from "../services/bucketService"
 import { GCPStorageClient } from "../clients/google-cloud-storage"
-import { eq } from "drizzle-orm"
-import { order_lines } from "../db/schema/order_lines"
+import { and, eq, isNull, or } from "drizzle-orm"
 import { DataIntegrityError } from "../errors/DataIntegrityError"
 
+/**
+ * Task to generate an image for a given order line and store it in a GCP bucket.
+ *
+ * This task attempts to find an image row in the database based on the provided `orderLineId` and optional `index`
+ * (which corresponds to the image's `imageIndex` in the database).
+ * If an image is found and either has not been generated or was previously rejected, it generates a new image using
+ * the specified prompt and environment settings. The generated image is then saved to a Google Cloud Storage bucket,
+ * and the database is updated with the new storage URL and a review status of "pending".
+ *
+ * The task supports retry logic with configurable attempts and timeouts.
+ *
+ * @param payload - The payload for the task.
+ * @param payload.env - The environment configuration, including database and GCP bucket credentials, as well as deployment-specific flags like IS_PRODUCTION.
+ * @param payload.orderLineId - The ID of the order line for which to generate the image.
+ * @param payload.index - (Optional) The index of the image to generate for the given order line.
+ * @param payload.ignoreReviewStatus - (Optional) If true, bypasses the reviewStatus check, even if the image is not marked as rejected.
+ *
+ * @throws DataIntegrityError if no suitable image row is found in the database.
+ *
+ * @remarks
+ * - If the image already exists and is not rejected, the task skips generation (unless `ignoreReviewStatus` is true).
+ * - The generated image is saved as a PNG in a structured bucket path.
+ * - The review status is set to "pending" after successful generation.
+ */
 export const generateImageTask = task({
   id: "generate-images",
   retry: {
@@ -21,8 +44,9 @@ export const generateImageTask = task({
   run: async (
     payload: {
       env: Environment
-      index: number
+      index?: number
       orderLineId: string
+      ignoreReviewStatus?: boolean
     }
   ) => {
     const env = payload.env
@@ -34,33 +58,48 @@ export const generateImageTask = task({
     })
     const bucketService = new BucketService(bucketClient)
 
-    logger.log("Starting image generation v2 with preferences", payload)
+    logger.log("Starting image generation with payload", payload)
+    
+    const imageRow = payload.index !== undefined
+      ? await db.query.images.findFirst({
+          where: and(
+            eq(images.orderLineId, payload.orderLineId),
+            eq(images.imageIndex, payload.index)
+          )
+        })
+      : await db.query.images.findFirst({
+          where: and(
+            eq(images.orderLineId, payload.orderLineId),
+            or(
+              isNull(images.storageUrl),
+              eq(images.reviewStatus, "rejected"),
+              // Hack to ensure the ignoreReviewStatus can be used to skip the review status check
+              eq(images.orderLineId, payload.ignoreReviewStatus ? payload.orderLineId : '')
+            )
+          )
+        });
 
-    const orderLine = await db.query.order_lines.findFirst({
-      where: eq(order_lines.id, payload.orderLineId)
-    })
-
-    if(!orderLine) {
+    if (!imageRow) {
       throw new DataIntegrityError(
-        "OrderLineNotFoundError",
-        `Could not find order line with id ${payload.orderLineId}`,
+        "ImageNotFoundError",
+        `Could not find image with orderLineId ${payload.orderLineId} and imageIndex ${payload.index} and a suitable review status.`,
         422,
       )
     }
-    if(!orderLine.customerPrompt) {
-      throw new DataIntegrityError(
-        "CustomerPromptNotSetError",
-        `Could not find a customer prompt for order line with id ${payload.orderLineId}`,
-        422,
-      )
+
+    if (imageRow.storageUrl && imageRow.reviewStatus !== "rejected" && !payload.ignoreReviewStatus) {
+      logger.log("Image already generated and not rejected, skipping")
+      return
     }
 
-    const promptSpec = `Create a prompt for an image fulfilling these preferences: ${orderLine.customerPrompt}. Don't include everything if it doesn't make sense, just aim for one high-quality image. Keep the language simple and practical, avoid being abstract or poetic. This should be the last sentence of the prompt: "The style is black and white line-art, with no shading, no gray tones, and no solid areas of color or black — only outlines."`
-    const prompt = await generateText(env, promptSpec)
-  
-    const imageGenerationResult = await generateImage(env, prompt)
+    logger.log(`Generating image for orderLineId ${payload.orderLineId} and imageIndex ${imageRow.imageIndex} with reviewStatus ${imageRow.reviewStatus}`)
 
-    const imagePath = `orderId/${orderLine.orderId}/orderLineId/${payload.orderLineId}/images/image_${payload.index}.png`
+    const prompt = imageRow.prompt
+
+    const imageQuality = env.IS_PRODUCTION ? "medium" : "low"
+    const imageGenerationResult = await generateImage(env, prompt, imageQuality)
+
+    const imagePath = `orderId/${imageRow.orderId}/orderLineId/${payload.orderLineId}/images/image_${imageRow.imageIndex}.png`
     const bucketPath = await bucketService.saveToBucket(
       imageGenerationResult.base64,
       imagePath,
@@ -68,22 +107,18 @@ export const generateImageTask = task({
     )
 
     await db
-      .insert(images)
-      .values({
-        orderId: orderLine.orderId,
-        orderLineId: payload.orderLineId,
-        originalUrl: "N/A",
+      .update(images)
+      .set({
         storageUrl: bucketPath,
-        prompt: prompt,
-        type: "internal"
+        reviewStatus: "pending",
       })
-      .onConflictDoUpdate({
-        target: [images.orderId, images.orderLineId, images.storageUrl], // Uses composite unique constraint
-        set: {
-          originalUrl: "N/A",
-          prompt: prompt
-        }
-      })
-      .returning()
+      .where(
+        and(
+          eq(images.orderLineId, payload.orderLineId),
+          eq(images.imageIndex, imageRow.imageIndex)
+        )
+      );
+  
+      logger.log(`Image generated successfully and reviewStatus set to pending.`)
   }
 })

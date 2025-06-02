@@ -1,4 +1,4 @@
-import { pgTable, text, unique } from "drizzle-orm/pg-core"
+import { integer, pgTable, text, unique } from "drizzle-orm/pg-core"
 import { createInsertSchema, createSelectSchema } from "drizzle-zod"
 import { orders } from "./orders"
 import { DATETIME_FIELDS, dateTransformer, nullableDateTransformer } from "../datetime-fields"
@@ -6,11 +6,14 @@ import { z } from "zod"
 import { order_lines } from "./order_lines"
 import { relations } from "drizzle-orm"
 
-//TODO: Implement images schema
+
 export const ImageTypeSchema = z.enum(["front_cover", "back_cover", "internal"])
+
+export const ReviewStatusSchema = z.enum(["pending", "approved", "rejected"])
 
 // Infer the TypeScript type from the schema
 export type ImageType = z.infer<typeof ImageTypeSchema>
+export type ReviewStatus = z.infer<typeof ReviewStatusSchema>
 export const images = pgTable(
   "images",
   {
@@ -24,10 +27,12 @@ export const images = pgTable(
     orderLineId: text()
       .notNull()
       .references(() => order_lines.id),
-    originalUrl: text().notNull(),
-    storageUrl: text().notNull(),
+    imageIndex: integer().notNull(),
+    originalUrl: text(),
+    storageUrl: text(),
     prompt: text().notNull(),
     type: text().notNull(),
+    reviewStatus: text("review_status").notNull().default("pending"),
     ...DATETIME_FIELDS
   },
   (table) => {
@@ -36,18 +41,21 @@ export const images = pgTable(
       unique_image: unique().on(
         table.orderId,
         table.orderLineId,
-        table.storageUrl
+        table.imageIndex
       )
     }
   }
 )
 
-export const insertImagesSchema = createInsertSchema(images)
+export const insertImagesSchema = createInsertSchema(images).extend({
+  reviewStatus: ReviewStatusSchema
+})
 export const selectImagesSchema = createSelectSchema(images).extend({
   createdAt: dateTransformer,
   updatedAt: dateTransformer,
   deletedAt: nullableDateTransformer,
-  type: ImageTypeSchema
+  type: ImageTypeSchema,
+  reviewStatus: ReviewStatusSchema
 })
 
 

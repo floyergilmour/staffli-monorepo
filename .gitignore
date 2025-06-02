@@ -8,6 +8,7 @@ vite.config.ts.*
 
 .idea
 .env
+.env.donny
 .vercel
 .qodo
 

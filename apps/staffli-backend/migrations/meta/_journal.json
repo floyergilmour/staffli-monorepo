@@ -22,6 +22,20 @@
       "when": 1745598028962,
       "tag": "0002_petite_jack_power",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1748627603228,
+      "tag": "0003_nasty_barracuda",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1748628167765,
+      "tag": "0004_dry_moira_mactaggert",
+      "breakpoints": true
     }
   ]
 }

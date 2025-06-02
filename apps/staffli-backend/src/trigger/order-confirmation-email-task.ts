@@ -25,7 +25,7 @@ export const orderConfirmationEmailTask = task({
     const { data, error } = await resend.emails.send({
       from: "Staffli <hej@staffli.se>",
       to: [receipientemail],
-      bcc: ["Donny <dieu.donny.ho@gmail.com>", "Axel <axel.norell@gmail.com>"],
+      bcc: ["Axel <axel.norell@gmail.com>"],
       subject: `Staffli - Orderbekräftelse för din beställning (${enrichedOrder.order.id}) ${new Date().toISOString()}`,
       html: htmlEmail
     })
