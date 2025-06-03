@@ -12,7 +12,6 @@ import { BucketService } from "../services/bucketService"
 import { GCPStorageClient } from "../clients/google-cloud-storage"
 import { Order } from "../db/schema/orders"
 import { TriggerError } from "../errors/TriggerError"
-import { DataIntegrityError } from "../errors/DataIntegrityError"
 
 export const coverImageTask = task({
   id: "cover-image",
@@ -60,9 +59,6 @@ export const coverImageTask = task({
       )
     }
 
-    let frontCoverUrl: string | null = null
-    let backCoverUrl: string | null = null
-
     const translatedPreferences = await generateText(env, `Translate the following text to English: Miljö(er): ${preferences.data.theme} | Karaktär(er): ${preferences.data.characters}`)
     const frontCoverPrompt = `Create a prompt for an image fulfilling these preferences: ${translatedPreferences}. Get everything in one image. Keep the language simple and practical, avoid being abstract or poetic. This should be the last sentence of each prompt: "The style is ${preferences.data.style}, with bold and playful colors that really pop!"`
     const backCoverPrompt = `Create a prompt for an image fulfilling these preferences: ${translatedPreferences}, except exclude all characters and only include tracks or traces of them, when possible. Get everything else in one image. Keep the language simple and practical, avoid being abstract or poetic. This should be the last sentence of each prompt: "The style is ${preferences.data.style}, with bold and playful colors that really pop!"`
@@ -73,28 +69,23 @@ export const coverImageTask = task({
     }
     
     for (const side of ["front_cover", "back_cover"] as const) {
+      // Using -1 for front cover and -2 for back cover to differentiate them from other images
+      const imageIndex = side === "front_cover" ? -1 : -2
+
       const prompt = prompts[side]
+      logger.log(`Generating image for ${side} with prompt: \n\n${prompt}`)
       const result = await generateImage(env, prompt)
 
-      const image_name = `orderId/${payload.orderId}/orderLineId/${payload.orderLineId}/covers/${side}.png`
+      const image_name = `orderId/${payload.orderId}/orderLineId/${payload.orderLineId}/images/image_${imageIndex}.png`
       const bucketPath = await bucketService.saveToBucket(
         result.base64,
         image_name,
         "image/png"
       )
+      
+      logger.log(`Image for ${side} saved to bucket at path: ${bucketPath}`)
 
-      if (side === "front_cover") {
-        frontCoverUrl = bucketPath
-      } else if (side === "back_cover") {
-        backCoverUrl = bucketPath
-      } else {
-        throw new DataIntegrityError(
-          "InvalidImageType",
-          `${side} is not a valid type, only front_cover, back_cover and internal are supported`,
-          422
-        )
-      }
-
+      logger.log(`Saving image for ${side} to database...`)
       await database(env.DATABASE_URL)
         .insert(images)
         .values({
@@ -104,7 +95,7 @@ export const coverImageTask = task({
           storageUrl: bucketPath,
           prompt: prompt,
           type: side,
-          imageIndex: side === 'front_cover' ? -1 : -2 // Use negative indices for cover images
+          imageIndex: imageIndex
         })
         .onConflictDoUpdate({
           target: [images.orderId, images.orderLineId, images.imageIndex],
@@ -115,14 +106,6 @@ export const coverImageTask = task({
           }
         })
         .returning()
-    }
-
-    if (!frontCoverUrl || !backCoverUrl) {
-      throw new TriggerError(
-        "CoverImageGenerationFailed",
-        "Failed to generate cover images",
-        500
-      )
     }
   }
 })

@@ -69,12 +69,13 @@ export const generatePdfTask = task({
       },
       where: (ol, { eq }) => eq(ol.orderId, payload.orderId)
     })
-
+    console.log(`Generating PDFs for orderId ${payload.orderId}...`)
     console.log("Fetched images...")
 
     for (const orderLine of result) {
       const orderLineId = orderLine.id
       const generatedImages = orderLine.images
+      console.log(`Generating PDFs for orderLineId ${orderLineId} for order with orderId ${payload.orderId}`)
 
       if (orderLine.numberOfImages !== generatedImages.length && env.IS_PRODUCTION) {
         throw new DataIntegrityError(
@@ -101,16 +102,16 @@ export const generatePdfTask = task({
         env.IS_PRODUCTION
       )
 
-      console.log("Saving cover block URL to bucket...")
       const orderDir = `orderId/${payload.orderId}/orderLineId/${orderLineId}`
-      const pdfDir = `${orderDir}/pdf`
+      const pageBlockPdfPath = `${orderDir}/pdf/content.pdf`
+      console.log(`Saving page block PDF to bucket path ${pageBlockPdfPath}`)
       const blockPdfUrl = await bucketService.saveToBucket(
         pageBlockPdf,
-        `${pdfDir}/content.pdf`,
+        pageBlockPdfPath,
         "application/pdf"
       )
 
-      console.log("Saving cover block PDF URL to DB...")
+      console.log("Saving page block PDF URL to DB...")
       await db
         .update(order_lines)
         .set({
@@ -120,16 +121,16 @@ export const generatePdfTask = task({
       
       console.log("Generating cover PDF...")
       const coverPdf = await generateCoverPDF(
-        `${bucketService.bucketBasePath}/orderId/${payload.orderId}/orderLineId/${orderLineId}/covers/front_cover.png`,
-        `${bucketService.bucketBasePath}/orderId/${payload.orderId}/orderLineId/${orderLineId}/covers/back_cover.png`,
+        `${bucketService.bucketBasePath}/orderId/${payload.orderId}/orderLineId/${orderLineId}/images/image_-1.png`,
+        `${bucketService.bucketBasePath}/orderId/${payload.orderId}/orderLineId/${orderLineId}/images/image_-2.png`,
         orderLine.recipientName!
       )
 
-      console.log("Saving cover PDF URL to bucket...")
-      const pdf_path = `orderId/${payload.orderId}/orderLineId/${orderLineId}/pdf/cover.pdf`
+      const coverPdfPath = `orderId/${payload.orderId}/orderLineId/${orderLineId}/pdf/cover.pdf`
+      console.log(`Saving cover PDF to bucket path ${coverPdfPath}`)
       const pdf_cover_url = await bucketService.saveToBucket(
         coverPdf,
-        pdf_path,
+        coverPdfPath,
         "application/pdf"
       )
 
