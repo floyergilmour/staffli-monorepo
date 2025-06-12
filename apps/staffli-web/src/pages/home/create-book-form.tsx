@@ -237,7 +237,7 @@ export default function CreateBookForm(props: Props) {
       <div className="prose">
         <h3>Tillagt i varukorgen</h3>
         <span>
-          {cart.data.quantity} st målarbok om {cart.data.preferences.characters}{" "}
+          {cart.data.quantity} st målarbok om {charactersInput}{" "}
           i {cart.data.preferences.theme} tillagd i varukorgen
         </span>
       </div>
