@@ -1,9 +1,10 @@
+import { useForm } from "react-hook-form"
 import { ChevronRight } from "lucide-react";
+import { zodResolver } from "@hookform/resolvers/zod"
+
 import { Button } from "@staffli/ui/components/button";
 import { useSendContactEmail } from "src/pages/contact/use-send-contact-email.tsx";
 import { ContactForm as ContactFormType, ContactFormSchema } from "@staffli/commons/schemas/contact-form"
-import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
 import {
   Form,
   FormControl,
@@ -13,21 +14,31 @@ import {
 } from "@staffli/ui/components/form"
 import { Input } from "@staffli/ui/components/input"
 import { Textarea } from "@staffli/ui/components/textarea"
+import { trackEvent } from "src/lib/analytics";
+
+const defaultValues = {
+      phone: "",
+      email: "",
+      message: "",
+    }
 
 export default function ContactForm(): JSX.Element {
   const form = useForm<ContactFormType>({
     resolver: zodResolver(ContactFormSchema),
-    defaultValues: {
-      phone: undefined,
-      email: undefined,
-      message: undefined,
-    }
+    defaultValues
   })
 
   const { mutateAsync } = useSendContactEmail();
 
-  const handleSubmit = (validData: ContactFormType): void => {
-    mutateAsync(validData);
+  const handleSubmit = async (validData: ContactFormType): Promise<void> => {
+    trackEvent("ContactFormSubmitted", {
+      hasPhone: validData.phone && validData.phone.length > 1 ? true : false,
+      hasEmail: validData.email && validData.email.length > 1 ? true : false,
+      message: validData.message,
+    })
+
+    await mutateAsync(validData);
+    form.reset(defaultValues); // Clear the form after successful submission
   };
 
   return (
@@ -91,7 +102,7 @@ export default function ContactForm(): JSX.Element {
           type="submit"
           size="lg"
 
-          disabled={form.formState.isValid}
+          disabled={!form.formState.isValid}
         >
           Skicka
           <ChevronRight className="ml-2 h-4 w-4" />
