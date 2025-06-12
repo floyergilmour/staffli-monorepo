@@ -70,15 +70,15 @@ export function Cart() {
               {items.map((item, index) => (
                 <Card className="w-full max-w-md h-fit" key={index}>
                   <CardHeader key={index}>
-                    <div className="flex gap-x-3 justify-between align-top">
-                    <div>
+                    <div className="flex justify-between items-start gap-x-4">
+                      <div className="min-w-0 flex-1">
                         <CardTitle>Målarbok</CardTitle>
                         <p>{item.preferences.title}</p>
                         <p>{item.preferences.theme}</p>
-                        <div className="flex gap-x-1 ">
+                        <div className="flex flex-wrap gap-1">
                           {item?.preferences?.characters?.map((char, idx) => (
-                              <Badge key={`${char}-${idx}`} variant="outline">{char}</Badge>
-                            ))}
+                            <Badge key={`${char}-${idx}`} variant="outline">{char}</Badge>
+                          ))}
                         </div>
                       </div>
                       <Button
