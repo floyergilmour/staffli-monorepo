@@ -1,4 +1,4 @@
-import { useForm, UseFormSetValue } from "react-hook-form"
+import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   Form,
@@ -20,7 +20,6 @@ import { useEffect, useState } from "react"
 import { cn } from "@staffli/ui/lib/utils"
 import { trackEvent } from "src/lib/analytics"
 import { Badge } from "@staffli/ui/components/badge"
-import MultipleSelector from "./multi-select.tsx"
 import { usePreviewStore } from "../../stores/preview-store.ts"
 
 const DEFAULT_CART_ITEM: CartItem = {
@@ -66,6 +65,15 @@ type InputWithDescriptionProps = {
   }
   disabled?: boolean
 }
+
+const parseCharactersInput = (input: string): string[] => {
+  const parsed = input.split(",")
+  .map((s) => s.trim())
+  .filter(Boolean)
+
+  return parsed.length > 0 ? parsed : []
+}
+
 const InputWithDescription = ({
   field,
   label,
@@ -107,45 +115,6 @@ const InputWithDescription = ({
   )
 }
 
-const MultiSelector = ({ setValue, characters}: {characters: string[], setValue: UseFormSetValue<CartItem>}) => {
-  const [isOpen, setIsOpen] = useState(false)
-
-  return (
-    <div>
-      <FormLabel>Figurer</FormLabel>
-      <div
-        onBlur={() => setIsOpen(false)}
-        onFocus={() => setIsOpen(true)}
-        className="w-full flex flex-col gap-y-3"
-      >
-        <MultipleSelector
-          value={characters?.map((char) => ({ value: char, label: char }))}
-          onChange={(options) => {
-            const updatedCharacters = options.map((option) => option.value)
-            setValue("preferences.characters", updatedCharacters, {
-              shouldValidate: true
-            })
-          }}
-          defaultOptions={[]}
-          placeholder="Lägg till figurer"
-          creatable
-        />
-        <FormDescription className={cn(isOpen ? "opacity-100" : "opacity-0")}>
-          <span className="flex gap-x-2 items-center">
-            Exempel
-            {
-              ["dinosaurier", "prinsessor", "enhörningar"]
-                .map((item, idx) => (
-                  <Badge key={item + idx} variant="outline">{item}</Badge>
-                ))
-            }
-          </span>
-        </FormDescription>
-      </div>
-    </div>
-  )
-}
-
 
 type Props = {
   setIsloading: (value: boolean) => void
@@ -171,12 +140,15 @@ export default function CreateBookForm(props: Props) {
       : DEFAULT_CART_ITEM
   })
 
+  const [charactersInput, setCharactersInput] = useState("")
+
   useEffect(() => {
     if (selectedPreference) {
-      form.setValue("preferences.characters", selectedPreference.characters)
+      form.setValue("preferences.characters", parseCharactersInput(charactersInput))
       form.setValue("preferences.theme", selectedPreference.theme)
       form.setValue("preferences.title", selectedPreference.title)
       form.setValue("preferences.style", selectedPreference.style)
+      //setCharactersInput(selectedPreference.characters.join(", "))
     }
   }, [selectedPreference])
 
@@ -184,6 +156,16 @@ export default function CreateBookForm(props: Props) {
   const { setValue, watch } = form
 
   const characters = watch("preferences.characters") // Watch the current value of characters
+
+  useEffect(() => {
+    // Only update input when characters was updated programmatically, not by user typing
+    if (Array.isArray(characters) && charactersInput.length === 0) {
+      const joined = characters.join(", ")
+      if (joined !== charactersInput) {
+        setCharactersInput(joined)
+      }
+    }
+  }, [characters])
 
   const { mutateAsync, isPending } = useGenerateImage()
 
@@ -255,7 +237,7 @@ export default function CreateBookForm(props: Props) {
       <div className="prose">
         <h3>Tillagt i varukorgen</h3>
         <span>
-          {cart.data.quantity} st målarbok om {cart.data.preferences.characters}{" "}
+          {cart.data.quantity} st målarbok om {charactersInput}{" "}
           i {cart.data.preferences.theme} tillagd i varukorgen
         </span>
       </div>
@@ -308,7 +290,23 @@ export default function CreateBookForm(props: Props) {
           name="preferences.characters"
           render={() => (
             <FormItem>
-              <MultiSelector setValue={setValue} characters={characters ? characters : []}/>
+              <InputWithDescription
+                field={{
+                  value: charactersInput,
+                  onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+                    const value = e.target.value
+                    setCharactersInput(value)
+                    const parsed = parseCharactersInput(value)
+
+                    setValue("preferences.characters", parsed, { shouldValidate: true })
+                  },
+                  onBlur: () => {},
+                  name: "preferences.characters"
+                }}
+                label="Figurer"
+                description={fieldDescriptions.characters}
+                disabled={isPending}
+              />
               <FormMessage />
             </FormItem>
           )}

@@ -29,11 +29,13 @@ export default function CartSummary() {
               <h3 className="font-medium">{item.preferences.title}</h3>
               <h3 className="font-medium">{item.preferences.theme}</h3>
               <h3 className="flex gap-x-1 font-medium">
+                <div className="flex flex-wrap gap-1">
                 {item.preferences.characters?.map((char, idx) => (
                   <Badge key={`${char}-${idx}`} variant="outline">
                     {char}
                   </Badge>
                 ))}
+                </div>
               </h3>
             </div>
             <p className="text-sm text-gray-500">

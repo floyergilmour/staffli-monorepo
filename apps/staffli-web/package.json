@@ -15,7 +15,6 @@
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
     "@mdx-js/react": "^3.1.0",
-    "@mdx-js/rollup": "^3.1.0",
     "@propelauth/react": "^2.0.29",
     "@staffli/commons": "workspace:*",
     "@staffli/staffli-backend": "workspace:*",
@@ -51,6 +50,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.19.0",
+    "@mdx-js/rollup": "^3.1.0",
     "@tanstack/router-devtools": "^1.90.0",
     "@tanstack/router-plugin": "^1.87.13",
     "@types/node": "^22.13.4",
