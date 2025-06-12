@@ -91,7 +91,7 @@ export default function ContactForm(): JSX.Element {
           type="submit"
           size="lg"
 
-          disabled={form.formState.isValid}
+          disabled={!form.formState.isValid}
         >
           Skicka
           <ChevronRight className="ml-2 h-4 w-4" />
