@@ -22,7 +22,7 @@ const navigation: NavigationConfig = {
   social: [
     {
       name: 'Facebook',
-      href: 'https://www.facebook.com/profile.php?id=61573804084238/',
+      href: 'https://www.facebook.com/share/14JHPqaURnm/',
       icon: (props: React.SVGProps<SVGSVGElement>) => (
         <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
           <path
