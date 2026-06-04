@@ -27,6 +27,6 @@
     "@types/react": "^18.2.46",
     "autoprefixer": "^10.4.17",
     "typescript": "5.7.2",
-    "vitest": "^3.1.2"
+    "vitest": "^4.1.0"
   }
 }
