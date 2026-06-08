@@ -74,7 +74,7 @@
     "@types/react": "^18.2.46",
     "autoprefixer": "^10.4.17",
     "dayjs": "^1.11.11",
-    "postcss": "^8.4.33",
+    "postcss": "^8.5.10",
     "tailwindcss": "^3.4.1",
     "typescript": "5.7.2"
   }
